@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>PaperDesk Tablet</title>
+  <style>
+    :root {
+      --bg: #0B1220;
+      --surface: #131E33;
+      --surface-alt: #1A2842;
+      --border: rgba(203, 213, 225, 0.12);
+      --text: #F1F6FC;
+      --text-2: #C8D6E8;
+      --muted: #889CB8;
+      --accent: #0EA5E9;
+      --accent-contrast: #071B2A;
+      --secondary: #38BDF8;
+      --warm: #F59E0B;
+      --success: #10B981;
+      --danger: #F43F5E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(ellipse 80% 55% at 15% 0%, rgba(14, 165, 233, 0.22), transparent 60%), radial-gradient(ellipse 65% 50% at 90% 100%, rgba(37, 99, 235, 0.18), transparent 62%);
+      color: var(--text);
+    }
+    .app { display: flex; flex-direction: column; height: 100%; }
+    .topbar {
+      height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
+    }
+    .topbar .right { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .grid {
+      flex: 1; min-height: 0; padding: 16px; display: grid; gap: 16px;
+      grid-template-columns: 1.08fr 1fr;
+    }
+    @media (orientation: portrait) {
+      .grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1.1fr; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    .clock-card { background: linear-gradient(155deg, #132A48 0%, #0F1A2E 56%, #13213B 100%); justify-content: space-between; }
+    .time { font-size: clamp(4rem, 9vw, 7.2rem); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+    .ampm { font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-left: 8px; }
+    .world-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+    .world-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .tab {
+      white-space: nowrap; padding: 8px 13px; border-radius: 11px; border: none; font-size: 12px; font-weight: 600;
+      background: var(--surface-alt); color: var(--text-2); cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: var(--accent-contrast); }
+    .panel-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    }
+    .bar { width: 100%; height: 9px; border-radius: 99px; background: var(--bg); overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--success)); }
+    .big-temp { font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .note { margin: 12px 16px 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--warm); background: rgba(245, 158, 11, 0.16); font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div><span id="cityLabel"></span> <span class="muted" id="updatedLabel">· Syncing weather…</span></div>
+      <div class="right">
+        <span class="muted" id="batLabel">BAT --%</span>
+        <button class="btn" onclick="refreshWeather()">Refresh</button>
+        <button class="btn" onclick="toggleOrient()">Rotate</button>
+      </div>
+    </div>
+    <div id="noteBanner" class="note" style="display:none"></div>
+    <div class="grid">
+      <div style="display:flex;flex-direction:column;min-height:0">
+        <div class="card clock-card" style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span id="dateLine" style="font-size:14px;font-weight:600;color:var(--text-2)"></span>
+            <span id="heroTemp" style="font-size:20px;font-weight:700;color:var(--warm)">--°</span>
+          </div>
+          <div style="margin:auto 0">
+            <div><span class="time" id="timeDigits">00:00</span><span class="ampm" id="ampmLabel"></span></div>
+            <div class="muted" id="conditionLine" style="margin-top:8px;font-size:14px"></div>
+          </div>
+          <div id="dayProgressWrap">
+            <div class="bar"><div id="dayBar" style="width:50%"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px" class="muted"><span>Day progress</span><span id="dayPct">50%</span></div>
+          </div>
+        </div>
+        <div class="world-row" id="worldClocks"></div>
+      </div>
+      <div class="card">
+        <div class="tabs" id="tabBar"></div>
+        <div class="panel-body" id="panelBody"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const CFG = {"location":{"name":"San Francisco","region":"California","country":"United States","latitude":37.7749,"longitude":-122.4194,"timezone":"America/Los_Angeles"},"tempUnit":"celsius","windUnit":"kmh","use24Hour":false,"clockTheme":"swiss","tabletPalette":"ocean","tabletDarkMode":true,"deskTasks":[{"id":"t1","text":"Check 3D printer filament spool","done":false},{"id":"t2","text":"Inspect first layer bed adhesion","done":true},{"id":"t3","text":"Finish deep-work sprint session","done":false},{"id":"t4","text":"Read 30 pages on KOReader","done":false}],"deskHabits":[{"id":"h1","name":"Read 30m","todayDone":true,"history":[true,true,true,false,true,true]},{"id":"h2","name":"Workout","todayDone":false,"history":[true,false,true,true,false,true]},{"id":"h3","name":"Hydrate 2L","todayDone":true,"history":[true,true,true,true,true,true]},{"id":"h4","name":"Deep Work","todayDone":false,"history":[false,true,true,true,true,false]}],"calendarEvents":[{"id":"cal-1","title":"Daily Engineering Standup","startTime":"09:30","endTime":"09:50","location":"Google Meet"},{"id":"cal-2","title":"Design Review · Hardware Enclosure","startTime":"11:00","endTime":"12:00","location":"Studio Room B"},{"id":"cal-3","title":"Deep Work Block (No Meetings)","startTime":"14:00","endTime":"16:00","location":"Desk"},{"id":"cal-4","title":"1:1 Sync with Alex","startTime":"16:30","endTime":"17:00","location":"Zoom"}],"haEntities":[{"id":"ha-s1","label":"Office Temp","entityId":"sensor.office_temperature","kind":"sensor","unit":"°C","value":"22.4"},{"id":"ha-s2","label":"Humidity","entityId":"sensor.office_humidity","kind":"sensor","unit":"%","value":"48"},{"id":"ha-t1","label":"Desk Lamp","entityId":"light.desk_lamp","kind":"toggle","isOn":true},{"id":"ha-t2","label":"Studio Lights","entityId":"light.studio_overhead","kind":"toggle","isOn":false},{"id":"ha-t3","label":"Desk Fan","entityId":"fan.office_fan","kind":"toggle","isOn":false},{"id":"ha-t4","label":"Air Purifier","entityId":"switch.air_purifier","kind":"toggle","isOn":true}],"printers":[{"id":"printer-1","name":"Workshop Printer","model":"P1S","enabled":true,"ip":"","serial":"","accessCode":""}],"worldClockCities":[{"id":"canada-tor","label":"CANADA","timezone":"America/Toronto","offsetMinutes":-300,"dstRule":"na"},{"id":"dubai","label":"DUBAI","timezone":"Asia/Dubai","offsetMinutes":240,"dstRule":"none"}],"focusMinutes":25,"focusBreakMinutes":5,"deskNoteText":"","deskNotePinned":false,"notificationsPrivacyMode":true,"webSettingsPort":8088};
+    const TABS = [
+      { id: 'weather', label: 'Weather' },
+      { id: 'calendar', label: 'Agenda' },
+      { id: 'smarthome', label: 'Home' },
+      { id: 'printers', label: 'Printers' },
+      { id: 'tasks', label: 'Tasks' },
+      { id: 'habits', label: 'Habits' },
+      { id: 'focus', label: 'Focus' },
+      { id: 'alerts', label: 'Alerts' },
+    ];
+    let activeTab = 'weather';
+    let weatherData = null;
+    let focusSec = Math.max(60, (CFG.focusMinutes || 25) * 60);
+    let focusRunning = false;
+    let portraitLocked = false;
+    const alerts = [];
+
+    window.__paperDeskReceiveAlert = function(app, title, body) {
+      alerts.unshift({ app, title, body, at: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
+      if (alerts.length > 20) alerts.pop();
+      if (activeTab === 'alerts') renderPanel();
+    };
+
+    window.__paperDeskUpdateBattery = function(pct, charging) {
+      document.getElementById('batLabel').textContent = 'BAT ' + pct + '%' + (charging ? ' ⚡' : '');
+    };
+
+    function toggleOrient() {
+      portraitLocked = !portraitLocked;
+      if (window.AndroidTablet && window.AndroidTablet.setOrientation) {
+        window.AndroidTablet.setOrientation(portraitLocked ? 'portrait' : 'landscape');
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const h24 = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const hStr = CFG.use24Hour ? String(h24).padStart(2, '0') : String(h24 % 12 || 12);
+      document.getElementById('timeDigits').textContent = hStr + ':' + m;
+      document.getElementById('ampmLabel').textContent = CFG.use24Hour ? '' : (h24 >= 12 ? 'PM' : 'AM');
+      document.getElementById('dateLine').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      const pct = Math.round(((h24 * 60 + now.getMinutes()) / 1440) * 100);
+      document.getElementById('dayBar').style.width = pct + '%';
+      document.getElementById('dayPct').textContent = pct + '%';
+      const wc = (CFG.worldClockCities || []).slice(0, 3);
+      document.getElementById('worldClocks').innerHTML = wc.map(c => {
+        let t = '--:--';
+        try { t = now.toLocaleTimeString('en-US', { timeZone: c.timezone, hour: 'numeric', minute: '2-digit', hour12: !CFG.use24Hour }); } catch {}
+        return '<div class="world-item"><div class="muted">' + c.label + '</div><div style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums">' + t + '</div></div>';
+      }).join('');
+    }
+
+    function renderTabs() {
+      document.getElementById('tabBar').innerHTML = TABS.map(t =>
+        '<button class="tab ' + (t.id === activeTab ? 'active' : '') + '" onclick="selectTab(\'' + t.id + '\')">' + t.label + '</button>'
+      ).join('');
+    }
+    function selectTab(id) { activeTab = id; renderTabs(); renderPanel(); }
+
+    function toggleTask(idx) { CFG.deskTasks[idx].done = !CFG.deskTasks[idx].done; renderPanel(); }
+    function toggleHabit(idx) { CFG.deskHabits[idx].todayDone = !CFG.deskHabits[idx].todayDone; renderPanel(); }
+    function toggleHome(idx) { CFG.haEntities[idx].isOn = !CFG.haEntities[idx].isOn; renderPanel(); }
+
+    function renderPanel() {
+      const body = document.getElementById('panelBody');
+      if (activeTab === 'weather') {
+        if (!weatherData) {
+          body.innerHTML = '<div class="row"><span class="muted">Fetching live Open-Meteo weather…</span></div>';
+          return;
+        }
+        const cur = weatherData.current;
+        const unit = CFG.tempUnit === 'fahrenheit' ? '°F' : '°C';
+        const rows = (weatherData.daily.time || []).slice(0, 6).map((dt, i) => {
+          const day = new Date(dt + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+          return '<div class="row"><strong>' + day + '</strong><span style="font-variant-numeric:tabular-nums">' + Math.round(weatherData.daily.temperature_2m_min[i]) + '° / <strong>' + Math.round(weatherData.daily.temperature_2m_max[i]) + '°</strong></span></div>';
+        }).join('');
+        body.innerHTML = '<div class="row"><div><div class="big-temp">' + Math.round(cur.temperature_2m) + unit + '</div><div class="muted">Humidity ' + cur.relative_humidity_2m + '% · Wind ' + Math.round(cur.wind_speed_10m) + '</div></div></div>' + rows;
+        return;
+      }
+      if (activeTab === 'calendar') {
+        body.innerHTML = (CFG.calendarEvents || []).map(ev =>
+          '<div class="row"><div><div style="font-weight:600">' + ev.title + '</div><div class="muted">' + (ev.location || '') + '</div></div><span style="font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums">' + ev.startTime + '</span></div>'
+        ).join('') || '<div class="row muted">No events scheduled today.</div>';
+        return;
+      }
+      if (activeTab === 'smarthome') {
+        body.innerHTML = (CFG.haEntities || []).map((e, i) =>
+          e.kind === 'sensor'
+            ? '<div class="row"><span>' + e.label + '</span><strong style="color:var(--accent)">' + (e.value || '--') + (e.unit || '') + '</strong></div>'
+            : '<div class="row" style="cursor:pointer" onclick="toggleHome(' + i + ')"><span>' + e.label + '</span><button class="btn ' + (e.isOn ? 'primary' : '') + '">' + (e.isOn ? 'On' : 'Off') + '</button></div>'
+        ).join('');
+        return;
+      }
+      if (activeTab === 'printers') {
+        body.innerHTML = (CFG.printers || []).map((p, i) => {
+          const pct = i === 0 ? 68 : 100;
+          return '<div class="row" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><strong>' + p.name + ' (' + p.model + ')</strong><span style="color:var(--accent);font-weight:700">' + pct + '%</span></div><div class="bar"><div style="width:' + pct + '%"></div></div></div>';
+        }).join('');
+        return;
+      }
+      if (activeTab === 'tasks') {
+        body.innerHTML = (CFG.deskTasks || []).map((t, i) =>
+          '<div class="row" style="cursor:pointer" onclick="toggleTask(' + i + ')"><span style="' + (t.done ? 'text-decoration:line-through;opacity:0.6' : '') + '">' + t.text + '</span><span style="color:' + (t.done ? 'var(--success)' : 'var(--muted)') + ';font-weight:700">' + (t.done ? 'Done' : 'Open') + '</span></div>'
+        ).join('');
+        return;
+      }
+      if (activeTab === 'habits') {
+        body.innerHTML = (CFG.deskHabits || []).map((h, i) =>
+          '<div class="row" style="cursor:pointer" onclick="toggleHabit(' + i + ')"><strong>' + h.name + '</strong><button class="btn ' + (h.todayDone ? 'primary' : '') + '">' + (h.todayDone ? 'Checked' : 'Check in') + '</button></div>'
+        ).join('');
+        return;
+      }
+      if (activeTab === 'focus') {
+        const mm = String(Math.floor(focusSec / 60)).padStart(2, '0');
+        const ss = String(focusSec % 60).padStart(2, '0');
+        body.innerHTML = '<div class="row" style="flex-direction:column;padding:30px;gap:14px"><div style="font-size:3.6rem;font-weight:800;font-variant-numeric:tabular-nums">' + mm + ':' + ss + '</div><div style="display:flex;gap:10px"><button class="btn primary" onclick="focusRunning=!focusRunning;renderPanel()">' + (focusRunning ? 'Pause' : 'Start') + '</button><button class="btn" onclick="focusRunning=false;focusSec=Math.max(60,(CFG.focusMinutes||25)*60);renderPanel()">Reset</button></div></div>';
+        return;
+      }
+      body.innerHTML = alerts.length
+        ? alerts.map(a => '<div class="row"><div><div style="font-size:11px;color:var(--accent);font-weight:700">' + a.app + '</div><div style="font-weight:600">' + a.title + '</div><div class="muted">' + (CFG.notificationsPrivacyMode ? 'Message hidden' : a.body) + '</div></div><span class="muted">' + a.at + '</span></div>').join('')
+        : '<div class="row muted">No phone alerts received yet.</div>';
+    }
+
+    async function refreshWeather() {
+      try {
+        const unitParam = CFG.tempUnit === 'fahrenheit' ? '&temperature_unit=fahrenheit' : '';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CFG.location.latitude + '&longitude=' + CFG.location.longitude + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto' + unitParam;
+        const res = await fetch(url);
+        weatherData = await res.json();
+        const u = CFG.tempUnit === 'fahrenheit' ? '°F' : '°C';
+        document.getElementById('heroTemp').textContent = Math.round(weatherData.current.temperature_2m) + u;
+        document.getElementById('conditionLine').textContent = CFG.location.name + ' · Humidity ' + weatherData.current.relative_humidity_2m + '%';
+        document.getElementById('updatedLabel').textContent = '· Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        if (activeTab === 'weather') renderPanel();
+      } catch {
+        document.getElementById('updatedLabel').textContent = '· Offline';
+      }
+    }
+
+    document.getElementById('cityLabel').textContent = CFG.location.name;
+    if (CFG.deskNotePinned && CFG.deskNoteText) {
+      const nb = document.getElementById('noteBanner');
+      nb.style.display = 'block';
+      nb.textContent = CFG.deskNoteText;
+    }
+    renderTabs(); renderPanel(); updateClock(); refreshWeather();
+    setInterval(updateClock, 1000);
+    setInterval(() => { if (focusRunning && focusSec > 0) { focusSec--; if (activeTab === 'focus') renderPanel(); } }, 1000);
+    setInterval(refreshWeather, 30 * 60 * 1000);
+  </script>
+</body>
+</html>
