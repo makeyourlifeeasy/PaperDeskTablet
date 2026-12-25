@@ -7,259 +7,1562 @@
   <style>
     :root {
       --bg: #0B1220;
+      --bg-ambient: none;
       --surface: #131E33;
       --surface-alt: #1A2842;
-      --border: rgba(203, 213, 225, 0.12);
+      --border: rgba(203,213,225,0.12);
+      --border-strong: rgba(56,189,248,0.45);
       --text: #F1F6FC;
       --text-2: #C8D6E8;
       --muted: #889CB8;
       --accent: #0EA5E9;
+      --accent-soft: rgba(14,165,233,0.18);
       --accent-contrast: #071B2A;
       --secondary: #38BDF8;
       --warm: #F59E0B;
+      --warm-soft: rgba(245,158,11,0.16);
       --success: #10B981;
       --danger: #F43F5E;
+      --hero-bg: linear-gradient(155deg, #132A48 0%, #0F1A2E 56%, #13213B 100%);
+      --clock-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%; width: 100%; overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      background-image: radial-gradient(ellipse 80% 55% at 15% 0%, rgba(14, 165, 233, 0.22), transparent 60%), radial-gradient(ellipse 65% 50% at 90% 100%, rgba(37, 99, 235, 0.18), transparent 62%);
+      background-image: var(--bg-ambient);
       color: var(--text);
+      transition: background 180ms ease, color 180ms ease;
     }
-    .app { display: flex; flex-direction: column; height: 100%; }
+    button, input, select, textarea { font-family: inherit; }
+    .app { display: flex; flex-direction: column; height: 100%; width: 100%; }
+
+    /* Top Bar */
     .topbar {
-      height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
+      height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; gap: 10px;
+      flex-shrink: 0; background: color-mix(in srgb, var(--surface) 78%, transparent);
+      backdrop-filter: blur(8px);
     }
-    .topbar .right { display: flex; align-items: center; gap: 10px; }
+    .topbar .left { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
+    .topbar .right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .dot-live { width: 8px; height: 8px; border-radius: 99px; background: var(--success); flex-shrink: 0; }
+    .status-chip { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
     .btn {
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
+    .btn:active { transform: scale(0.97); }
     .btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .btn.danger { background: rgba(244,63,94,0.16); color: var(--danger); border-color: rgba(244,63,94,0.35); }
+    .btn.sm { min-height: 30px; padding: 4px 9px; font-size: 11px; border-radius: 8px; }
+    .btn.icon { width: 34px; padding: 0; }
+
+    /* Note Banner */
+    .note {
+      margin: 8px 10px 0; padding: 8px 12px; border-radius: 12px;
+      border: 1px solid var(--warm); background: var(--warm-soft);
+      font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+
+    /* Main Grid */
     .grid {
-      flex: 1; min-height: 0; padding: 16px; display: grid; gap: 16px;
-      grid-template-columns: 1.08fr 1fr;
+      flex: 1; min-height: 0; padding: 10px; display: grid; gap: 10px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
     }
+    .grid.clock-only { grid-template-columns: 1fr; }
     @media (orientation: portrait) {
-      .grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1.1fr; }
+      .grid:not(.clock-only) { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1.05fr); }
     }
+    .left-col { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 14px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
-    .clock-card { background: linear-gradient(155deg, #132A48 0%, #0F1A2E 56%, #13213B 100%); justify-content: space-between; }
-    .time { font-size: clamp(4rem, 9vw, 7.2rem); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
-    .ampm { font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-left: 8px; }
-    .world-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
-    .world-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .clock-card {
+      flex: 1; min-height: 0; background: var(--hero-bg); border: 1px solid var(--border-strong);
+      border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative; overflow: hidden;
+    }
+
+    /* Giant Typography */
+    .cfont { font-family: var(--clock-font); font-variant-numeric: tabular-nums; }
+    .time-hero {
+      font-family: var(--clock-font); font-size: clamp(4.9rem, 11.2vw, 9.6rem);
+      font-weight: 800; line-height: 0.84; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;
+    }
+    .clock-only .time-hero { font-size: clamp(6.8rem, 17vw, 14.5rem); }
+    .time-med {
+      font-family: var(--clock-font); font-size: clamp(3.6rem, 7.6vw, 6.8rem);
+      font-weight: 800; line-height: 0.88; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+    }
+    .clock-only .time-med { font-size: clamp(5.2rem, 12vw, 9.8rem); }
+    .ampm { font-size: clamp(1rem, 2.2vw, 1.6rem); font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+    .sec-big { font-size: clamp(1.2rem, 2.8vw, 2.2rem); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 12px; }
+
+    /* Telemetry Strip inside clock cards */
+    .telemetry-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      padding-top: 10px; border-top: 1px solid var(--border); flex-shrink: 0;
+    }
+    .tele-cell {
+      background: color-mix(in srgb, var(--surface) 62%, transparent);
+      border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; min-width: 0;
+    }
+    .tele-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .tele-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Bottom 4-Tile Glance Strip */
+    .glance-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex-shrink: 0;
+    }
+    @media (max-width: 680px) { .glance-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .glance-tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 9px 12px; text-align: left; color: var(--text); min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+    }
+    button.glance-tile { cursor: pointer; }
+    button.glance-tile:active { transform: scale(0.98); }
+    .glance-tile.highlight { border-color: var(--border-strong); background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface)); }
+    .glance-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+    .glance-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .glance-sub { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Specialized Clocks */
+    .word-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(11, 1fr); align-items: center;
+      font-family: ui-monospace, "Cascadia Mono", monospace; text-align: center; font-weight: 800;
+      font-size: clamp(1rem, 2.35vw, 1.85rem); line-height: 1.05; letter-spacing: 0.04em;
+    }
+    .word-on { color: var(--accent); text-shadow: 0 0 18px var(--accent-soft); }
+    .word-off { color: var(--muted); opacity: 0.22; }
+    .cal-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+      align-content: stretch;
+    }
+    .cal-cell {
+      display: flex; align-items: center; justify-content: center; border-radius: 10px;
+      background: color-mix(in srgb, var(--surface) 45%, transparent); min-height: 30px;
+    }
+    .cal-cell.head { background: transparent; font-size: 10px; font-weight: 800; color: var(--muted); min-height: 20px; }
+    .cal-cell.today { background: var(--accent); color: var(--accent-contrast); font-weight: 900; box-shadow: 0 4px 16px var(--accent-soft); }
+    .cal-cell.dim { background: transparent; opacity: 0.28; }
+
+    /* Right Panel */
+    .tabs {
+      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 9px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; padding: 8px 13px; border-radius: 11px; border: none; font-size: 12px; font-weight: 600;
-      background: var(--surface-alt); color: var(--text-2); cursor: pointer;
+      white-space: nowrap; padding: 7px 11px; border-radius: 10px; border: none; font-size: 12px; font-weight: 700;
+      background: var(--surface-alt); color: var(--text-2); cursor: pointer; min-height: 34px;
     }
     .tab.active { background: var(--accent); color: var(--accent-contrast); }
-    .panel-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .panel-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 2px; }
+    .panel-body::-webkit-scrollbar, .modal-body::-webkit-scrollbar { width: 5px; }
+    .panel-body::-webkit-scrollbar-thumb, .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
     .row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px;
     }
-    .bar { width: 100%; height: 9px; border-radius: 99px; background: var(--bg); overflow: hidden; margin-top: 6px; }
+    .row-col {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .bar { width: 100%; height: 9px; border-radius: 99px; background: var(--bg); overflow: hidden; }
     .bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--success)); }
-    .big-temp { font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .note { margin: 12px 16px 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--warm); background: rgba(245, 158, 11, 0.16); font-size: 13px; font-weight: 600; }
+    .big-temp { font-size: 2.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .hourly-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .hour-box {
+      flex: 1; min-width: 58px; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .habit-dots { display: flex; gap: 5px; align-items: center; }
+    .hdot { width: 11px; height: 11px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); }
+    .hdot.on { background: var(--success); border-color: var(--success); }
+    .toggle-tile {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      border-radius: 14px; padding: 12px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
+    }
+    .toggle-tile.on { background: var(--accent-soft); border-color: var(--accent); }
+    .media-hero {
+      border-radius: 18px; padding: 18px; color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, #1E293B 55%, var(--secondary) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 210px;
+    }
+
+    /* Fullscreen Overlays */
+    .overlay-full {
+      position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 28px;
+    }
+    .overlay-full.open { display: flex; }
+    .sticky-overlay { background: linear-gradient(145deg, #F59E0B, #EA580C); color: #1C1003; }
+    .alert-overlay { background: rgba(6,10,18,0.82); backdrop-filter: blur(8px); }
+    .alert-card {
+      width: 100%; max-width: 480px; background: var(--surface); border: 2px solid var(--accent);
+      border-radius: 26px; padding: 28px; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+    }
+    .photo-overlay { background: #0B1220; padding: 0; justify-content: flex-end; align-items: stretch; }
+    .photo-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo-clock {
+      position: absolute; z-index: 2; padding: 18px 24px; border-radius: 20px;
+      background: rgba(8,14,24,0.68); backdrop-filter: blur(8px); color: #F8FAFC;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    /* Settings Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.68); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 820px; max-height: 92vh; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 24px; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,0.52);
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    }
+    .modal-tabs { display: flex; gap: 5px; padding: 10px 18px 0; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+    .modal-tabs::-webkit-scrollbar { display: none; }
+    .modal-body {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sec-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 7px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 600px) { .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .swatch-btn {
+      border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text);
+      border-radius: 12px; padding: 9px 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .swatch-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 99px; border: 2px solid rgba(255,255,255,0.3); }
+    .chip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 600px) { .chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chip-btn {
+      border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text);
+      border-radius: 11px; padding: 9px 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .chip-btn.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+      font-size: 13px; font-weight: 600;
+    }
+    .pill-switch {
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 800; cursor: pointer; min-width: 58px;
+    }
+    .pill-switch.on { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .field-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .inp, .sel {
+      flex: 1; min-width: 110px; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px;
+    }
+    .inp-sm { flex: 0 0 92px; min-width: 78px; }
+    .inp-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
+    .slider-wrap { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; }
+    input[type="range"] { flex: 1; accent-color: var(--accent); height: 24px; }
+    .sub-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 120;
+      background: var(--accent); color: var(--accent-contrast); padding: 9px 16px; border-radius: 99px;
+      font-size: 12px; font-weight: 800; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div><span id="cityLabel"></span> <span class="muted" id="updatedLabel">· Syncing weather…</span></div>
+  <div id="app" class="app">
+    <div id="topbar" class="topbar">
+      <div class="left">
+        <span class="dot-live"></span>
+        <span id="cityLabel" style="font-weight:800"></span>
+        <span id="updatedLabel" class="muted">· Live</span>
+        <span id="badgeCycle" class="muted" style="display:none">· Cycle</span>
+        <span id="badgeNight" class="muted" style="display:none">· Night</span>
+        <span id="badgeSaver" class="muted" style="display:none">· Saver</span>
+      </div>
       <div class="right">
-        <span class="muted" id="batLabel">BAT --%</span>
-        <button class="btn" onclick="refreshWeather()">Refresh</button>
-        <button class="btn" onclick="toggleOrient()">Rotate</button>
+        <span id="weatherTopChip" class="status-chip"></span>
+        <span id="batLabel" class="status-chip" style="color:var(--success)">100%</span>
+        <button class="btn icon" id="themeQuickBtn" title="Toggle Dark/Light" onclick="toggleDarkMode()">☾</button>
+        <button class="btn icon" id="fsBtn" title="Clock Only" onclick="toggleFullscreen()">⤢</button>
+        <button class="btn primary" onclick="openSettings('themes')">⚙ Settings</button>
       </div>
     </div>
-    <div id="noteBanner" class="note" style="display:none"></div>
-    <div class="grid">
-      <div style="display:flex;flex-direction:column;min-height:0">
-        <div class="card clock-card" style="flex:1">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span id="dateLine" style="font-size:14px;font-weight:600;color:var(--text-2)"></span>
-            <span id="heroTemp" style="font-size:20px;font-weight:700;color:var(--warm)">--°</span>
-          </div>
-          <div style="margin:auto 0">
-            <div><span class="time" id="timeDigits">00:00</span><span class="ampm" id="ampmLabel"></span></div>
-            <div class="muted" id="conditionLine" style="margin-top:8px;font-size:14px"></div>
-          </div>
-          <div id="dayProgressWrap">
-            <div class="bar"><div id="dayBar" style="width:50%"></div></div>
-            <div style="display:flex;justify-content:space-between;margin-top:5px" class="muted"><span>Day progress</span><span id="dayPct">50%</span></div>
-          </div>
-        </div>
-        <div class="world-row" id="worldClocks"></div>
+
+    <div id="noteBanner" class="note" style="display:none">
+      <span id="noteText"></span>
+      <button class="btn sm" onclick="clearNote()">Clear</button>
+    </div>
+
+    <div id="mainGrid" class="grid">
+      <div class="left-col">
+        <div id="clockCard" class="clock-card"></div>
+        <div id="glanceRow" class="glance-row"></div>
       </div>
-      <div class="card">
-        <div class="tabs" id="tabBar"></div>
-        <div class="panel-body" id="panelBody"></div>
+      <div id="rightCard" class="card">
+        <div id="tabsRow" class="tabs"></div>
+        <div id="panelBody" class="panel-body"></div>
       </div>
     </div>
   </div>
+
+  <!-- Photo Frame Mode Overlay -->
+  <div id="photoOverlay" class="overlay-full photo-overlay" onclick="exitPhotoFrame()">
+    <div id="photoArtWrap" style="position:absolute;inset:0"></div>
+    <div id="photoClockBox" class="photo-clock"></div>
+    <div style="position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(transparent,rgba(0,0,0,0.72));color:#fff">
+      <span id="photoCaptionText" style="font-size:12px;font-weight:800;letter-spacing:0.12em"></span>
+      <button class="btn sm primary" onclick="event.stopPropagation();exitPhotoFrame()">Exit Art Frame</button>
+    </div>
+  </div>
+
+  <!-- Giant Sticky Desk Sign Overlay -->
+  <div id="stickyOverlay" class="overlay-full sticky-overlay" onclick="dismissSticky()">
+    <div style="font-size:13px;font-weight:900;letter-spacing:0.22em;opacity:0.75;margin-bottom:14px">DESK SIGN · TAP TO DISMISS</div>
+    <div id="stickyTitleEl" style="font-size:clamp(3.2rem,10vw,7.4rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em"></div>
+    <div id="stickySubEl" style="font-size:clamp(1.1rem,3vw,2rem);font-weight:800;margin-top:18px;opacity:0.86"></div>
+  </div>
+
+  <!-- Alert Popup Overlay -->
+  <div id="alertOverlay" class="overlay-full alert-overlay" onclick="dismissAlert()">
+    <div class="alert-card" onclick="event.stopPropagation()">
+      <div id="alertBadge" class="eyebrow" style="margin-bottom:8px">ALERT</div>
+      <div id="alertTitle" style="font-size:28px;font-weight:900;line-height:1.1"></div>
+      <div id="alertSub" class="muted" style="font-size:15px;margin-top:10px;color:var(--text-2)"></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:20px">
+        <button id="alertActionBtn" class="btn primary" style="display:none" onclick="runAlertAction()">Open</button>
+        <button class="btn" onclick="dismissAlert()">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Settings Drawer -->
+  <div id="settingsBg" class="modal-bg" onclick="if(event.target===this)closeSettings()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:16px;font-weight:800">Tablet Settings</div>
+          <div class="muted">All changes save automatically on this tablet</div>
+        </div>
+        <button class="btn sm" onclick="closeSettings()">Done</button>
+      </div>
+      <div class="modal-tabs" id="settingsTabs"></div>
+      <div class="modal-body" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
   <script>
-    const CFG = {"location":{"name":"San Francisco","region":"California","country":"United States","latitude":37.7749,"longitude":-122.4194,"timezone":"America/Los_Angeles"},"tempUnit":"celsius","windUnit":"kmh","use24Hour":false,"clockTheme":"swiss","tabletPalette":"ocean","tabletDarkMode":true,"deskTasks":[{"id":"t1","text":"Check 3D printer filament spool","done":false},{"id":"t2","text":"Inspect first layer bed adhesion","done":true},{"id":"t3","text":"Finish deep-work sprint session","done":false},{"id":"t4","text":"Read 30 pages on KOReader","done":false}],"deskHabits":[{"id":"h1","name":"Read 30m","todayDone":true,"history":[true,true,true,false,true,true]},{"id":"h2","name":"Workout","todayDone":false,"history":[true,false,true,true,false,true]},{"id":"h3","name":"Hydrate 2L","todayDone":true,"history":[true,true,true,true,true,true]},{"id":"h4","name":"Deep Work","todayDone":false,"history":[false,true,true,true,true,false]}],"calendarEvents":[{"id":"cal-1","title":"Daily Engineering Standup","startTime":"09:30","endTime":"09:50","location":"Google Meet"},{"id":"cal-2","title":"Design Review · Hardware Enclosure","startTime":"11:00","endTime":"12:00","location":"Studio Room B"},{"id":"cal-3","title":"Deep Work Block (No Meetings)","startTime":"14:00","endTime":"16:00","location":"Desk"},{"id":"cal-4","title":"1:1 Sync with Alex","startTime":"16:30","endTime":"17:00","location":"Zoom"}],"haEntities":[{"id":"ha-s1","label":"Office Temp","entityId":"sensor.office_temperature","kind":"sensor","unit":"°C","value":"22.4"},{"id":"ha-s2","label":"Humidity","entityId":"sensor.office_humidity","kind":"sensor","unit":"%","value":"48"},{"id":"ha-t1","label":"Desk Lamp","entityId":"light.desk_lamp","kind":"toggle","isOn":true},{"id":"ha-t2","label":"Studio Lights","entityId":"light.studio_overhead","kind":"toggle","isOn":false},{"id":"ha-t3","label":"Desk Fan","entityId":"fan.office_fan","kind":"toggle","isOn":false},{"id":"ha-t4","label":"Air Purifier","entityId":"switch.air_purifier","kind":"toggle","isOn":true}],"printers":[{"id":"printer-1","name":"Workshop Printer","model":"P1S","enabled":true,"ip":"","serial":"","accessCode":""}],"worldClockCities":[{"id":"canada-tor","label":"CANADA","timezone":"America/Toronto","offsetMinutes":-300,"dstRule":"na"},{"id":"dubai","label":"DUBAI","timezone":"Asia/Dubai","offsetMinutes":240,"dstRule":"none"}],"focusMinutes":25,"focusBreakMinutes":5,"deskNoteText":"","deskNotePinned":false,"notificationsPrivacyMode":true,"webSettingsPort":8088};
-    const TABS = [
-      { id: 'weather', label: 'Weather' },
-      { id: 'calendar', label: 'Agenda' },
-      { id: 'smarthome', label: 'Home' },
-      { id: 'printers', label: 'Printers' },
-      { id: 'tasks', label: 'Tasks' },
-      { id: 'habits', label: 'Habits' },
-      { id: 'focus', label: 'Focus' },
-      { id: 'alerts', label: 'Alerts' },
-    ];
-    let activeTab = 'weather';
-    let weatherData = null;
-    let focusSec = Math.max(60, (CFG.focusMinutes || 25) * 60);
-    let focusRunning = false;
-    let portraitLocked = false;
-    const alerts = [];
+    const DEFAULT_CFG = {"location":{"name":"San Francisco","region":"California","country":"United States","latitude":37.7749,"longitude":-122.4194,"timezone":"America/Los_Angeles"},"tempUnit":"celsius","windUnit":"kmh","use24Hour":false,"clockFont":"condensed","clockTheme":"swiss","weatherReactiveArt":true,"clockFullscreen":false,"showFullscreenTelemetry":true,"galleryMode":false,"showStatusStrip":true,"showForecast":true,"showHourly":true,"showFeelsLike":true,"weatherRefreshMinutes":30,"showWorldClock":true,"worldClockCities":[{"id":"canada-tor","label":"CANADA","timezone":"America/Toronto","offsetMinutes":-300,"dstRule":"na"},{"id":"dubai","label":"DUBAI","timezone":"Asia/Dubai","offsetMinutes":240,"dstRule":"none"}],"tabletPalette":"ocean","tabletDarkMode":true,"tabletBrightness":100,"tabletOrientation":"landscape","defaultRightPanel":"weather","autoCycleTabs":true,"autoCycleSeconds":60,"enabledTabs":{"weather":true,"calendar":true,"smarthome":true,"printers":true,"aqi":true,"tasks":true,"habits":true,"focus":true,"quote":true,"media":true,"notifications":true},"printers":[{"id":"printer-1","name":"Workshop Printer","model":"P1S","enabled":true,"ip":"","serial":"","accessCode":""}],"printerRefreshSeconds":60,"autoSwitchPrintersOnPrint":true,"showPrintAlerts":true,"haUrl":"http://homeassistant.local:8123","haToken":"","haEntities":[{"id":"ha-s1","label":"Office Temp","entityId":"sensor.office_temperature","kind":"sensor","unit":"°C","value":"22.4"},{"id":"ha-s2","label":"Humidity","entityId":"sensor.office_humidity","kind":"sensor","unit":"%","value":"48"},{"id":"ha-t1","label":"Desk Lamp","entityId":"light.desk_lamp","kind":"toggle","isOn":true},{"id":"ha-t2","label":"Studio Lights","entityId":"light.studio_overhead","kind":"toggle","isOn":false},{"id":"ha-t3","label":"Desk Fan","entityId":"fan.office_fan","kind":"toggle","isOn":false},{"id":"ha-t4","label":"Air Purifier","entityId":"switch.air_purifier","kind":"toggle","isOn":true}],"calendarEvents":[{"id":"cal-1","title":"Daily Engineering Standup","startTime":"09:30","endTime":"09:50","location":"Google Meet"},{"id":"cal-2","title":"Design Review · Hardware Enclosure","startTime":"11:00","endTime":"12:00","location":"Studio Room B"},{"id":"cal-3","title":"Deep Work Block (No Meetings)","startTime":"14:00","endTime":"16:00","location":"Desk"},{"id":"cal-4","title":"1:1 Sync with Alex","startTime":"16:30","endTime":"17:00","location":"Zoom"}],"deskTasks":[{"id":"t1","text":"Check 3D printer filament spool","done":false},{"id":"t2","text":"Inspect first layer bed adhesion","done":true},{"id":"t3","text":"Finish deep-work sprint session","done":false},{"id":"t4","text":"Read 30 pages on KOReader","done":false}],"deskHabits":[{"id":"h1","name":"Read 30m","todayDone":true,"history":[true,true,true,false,true,true]},{"id":"h2","name":"Workout","todayDone":false,"history":[true,false,true,true,false,true]},{"id":"h3","name":"Hydrate 2L","todayDone":true,"history":[true,true,true,true,true,true]},{"id":"h4","name":"Deep Work","todayDone":false,"history":[false,true,true,true,true,false]}],"focusMinutes":25,"focusBreakMinutes":5,"showFocusPopup":true,"quoteCategory":"stoic","customQuoteText":"","customQuoteAuthor":"","deskNoteText":"","deskNotePinned":false,"giantStickyTitle":"IN A MEETING","giantStickySubtitle":"DO NOT DISTURB · BACK SHORTLY","giantStickyActive":false,"nightScheduleMode":"manual","nightStartHour":22,"nightEndHour":6,"autoNightInvert":true,"autoFrontlightDim":true,"dayFrontlight":10,"nightFrontlight":2,"batterySaverMode":"manual","batterySaverThreshold":20,"batterySaverAtNight":true,"artFramePreset":"fuji","artFrameCaption":"PLATE IV · DESK ARCHIVE","artFrameClockPosition":"bottom-right","photoFrameMode":false,"photoFrameShowClock":true,"showPhoneBattery":true,"phoneBatteryFullAlert":true,"phoneBatteryLowAlert":true,"phoneBatteryLowThreshold":15,"wellnessRemindersEnabled":true,"wellnessIntervalMinutes":60,"wellnessStartHour":9,"wellnessEndHour":21,"wellnessWaterEnabled":true,"wellnessStretchEnabled":true,"wellnessPostureEnabled":true,"wellnessEyesEnabled":false,"wellnessCustomText":"","notificationsEnabled":true,"notificationsPrivacyMode":true,"notificationsBlockOtp":true,"notificationsShowBanner":true,"notificationsDnd":false,"notificationsExpireMinutes":30,"popupDurationSeconds":10,"showCallOverlay":true,"showMeetingOverlay":true,"webSettingsPort":8088};
+    const STORAGE_KEY = 'paperdesk_tablet_cfg_v3';
 
-    window.__paperDeskReceiveAlert = function(app, title, body) {
-      alerts.unshift({ app, title, body, at: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) });
-      if (alerts.length > 20) alerts.pop();
-      if (activeTab === 'alerts') renderPanel();
-    };
-
-    window.__paperDeskUpdateBattery = function(pct, charging) {
-      document.getElementById('batLabel').textContent = 'BAT ' + pct + '%' + (charging ? ' ⚡' : '');
-    };
-
-    function toggleOrient() {
-      portraitLocked = !portraitLocked;
-      if (window.AndroidTablet && window.AndroidTablet.setOrientation) {
-        window.AndroidTablet.setOrientation(portraitLocked ? 'portrait' : 'landscape');
+    function loadCfg() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CFG));
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CFG)), parsed, {
+          location: Object.assign({}, DEFAULT_CFG.location, parsed.location || {}),
+          enabledTabs: Object.assign({}, DEFAULT_CFG.enabledTabs, parsed.enabledTabs || {}),
+          printers: Array.isArray(parsed.printers) ? parsed.printers : DEFAULT_CFG.printers,
+          haEntities: Array.isArray(parsed.haEntities) ? parsed.haEntities : DEFAULT_CFG.haEntities,
+          calendarEvents: Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : DEFAULT_CFG.calendarEvents,
+          deskTasks: Array.isArray(parsed.deskTasks) ? parsed.deskTasks : DEFAULT_CFG.deskTasks,
+          deskHabits: Array.isArray(parsed.deskHabits) ? parsed.deskHabits : DEFAULT_CFG.deskHabits,
+          worldClockCities: Array.isArray(parsed.worldClockCities) ? parsed.worldClockCities : DEFAULT_CFG.worldClockCities,
+        });
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_CFG));
       }
     }
 
-    function updateClock() {
-      const now = new Date();
-      const h24 = now.getHours();
-      const m = String(now.getMinutes()).padStart(2, '0');
-      const hStr = CFG.use24Hour ? String(h24).padStart(2, '0') : String(h24 % 12 || 12);
-      document.getElementById('timeDigits').textContent = hStr + ':' + m;
-      document.getElementById('ampmLabel').textContent = CFG.use24Hour ? '' : (h24 >= 12 ? 'PM' : 'AM');
-      document.getElementById('dateLine').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-      const pct = Math.round(((h24 * 60 + now.getMinutes()) / 1440) * 100);
-      document.getElementById('dayBar').style.width = pct + '%';
-      document.getElementById('dayPct').textContent = pct + '%';
-      const wc = (CFG.worldClockCities || []).slice(0, 3);
-      document.getElementById('worldClocks').innerHTML = wc.map(c => {
-        let t = '--:--';
-        try { t = now.toLocaleTimeString('en-US', { timeZone: c.timezone, hour: 'numeric', minute: '2-digit', hour12: !CFG.use24Hour }); } catch {}
-        return '<div class="world-item"><div class="muted">' + c.label + '</div><div style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums">' + t + '</div></div>';
-      }).join('');
+    let CFG = loadCfg();
+    function saveCfg() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(CFG)); } catch {}
     }
 
+    const PALETTES = {
+      ocean: { label: 'Ocean', dot: '#0EA5E9',
+        dark:  { bg:'#0B1220', surface:'#131E33', surfaceAlt:'#1A2842', border:'rgba(203,213,225,0.12)', borderStrong:'rgba(56,189,248,0.48)', text:'#F1F6FC', text2:'#C8D6E8', muted:'#889CB8', accent:'#0EA5E9', accentSoft:'rgba(14,165,233,0.18)', accentContrast:'#071B2A', secondary:'#38BDF8', warm:'#F59E0B', warmSoft:'rgba(245,158,11,0.16)', success:'#10B981', danger:'#F43F5E', hero:'linear-gradient(155deg,#132A48 0%,#0F1A2E 56%,#13213B 100%)', ambient:'none' },
+        light: { bg:'#EEF4FB', surface:'#FFFFFF', surfaceAlt:'#E3ECF6', border:'rgba(15,23,42,0.10)', borderStrong:'rgba(2,132,199,0.34)', text:'#0F172A', text2:'#334155', muted:'#64748B', accent:'#0284C7', accentSoft:'rgba(2,132,199,0.12)', accentContrast:'#FFFFFF', secondary:'#0EA5E9', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#EDF6FF 65%,#E4F0FC 100%)', ambient:'none' }
+      },
+      sunset: { label: 'Sunset', dot: '#F97316',
+        dark:  { bg:'#140F17', surface:'#211826', surfaceAlt:'#2C2032', border:'rgba(255,220,200,0.11)', borderStrong:'rgba(251,146,60,0.46)', text:'#FFF7ED', text2:'#F0D9C8', muted:'#B69C96', accent:'#F97316', accentSoft:'rgba(249,115,22,0.18)', accentContrast:'#1C0C02', secondary:'#FB7185', warm:'#FBBF24', warmSoft:'rgba(251,191,36,0.16)', success:'#34D399', danger:'#F43F5E', hero:'linear-gradient(155deg,#351B27 0%,#1E1420 58%,#2C1C1C 100%)', ambient:'none' },
+        light: { bg:'#FDF5EE', surface:'#FFFFFF', surfaceAlt:'#F8E9DD', border:'rgba(124,45,18,0.10)', borderStrong:'rgba(234,88,12,0.32)', text:'#1C1917', text2:'#44403C', muted:'#78716C', accent:'#EA580C', accentSoft:'rgba(234,88,12,0.12)', accentContrast:'#FFFFFF', secondary:'#E11D48', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#FFF3EA 62%,#FDE8DC 100%)', ambient:'none' }
+      },
+      forest: { label: 'Forest', dot: '#10B981',
+        dark:  { bg:'#0B1410', surface:'#12201A', surfaceAlt:'#1A2E25', border:'rgba(180,230,205,0.11)', borderStrong:'rgba(52,211,153,0.42)', text:'#ECFDF5', text2:'#C2E5D5', muted:'#80A394', accent:'#10B981', accentSoft:'rgba(16,185,129,0.18)', accentContrast:'#052016', secondary:'#2DD4BF', warm:'#F59E0B', warmSoft:'rgba(245,158,11,0.16)', success:'#34D399', danger:'#F43F5E', hero:'linear-gradient(155deg,#133025 0%,#0E1A15 58%,#132620 100%)', ambient:'none' },
+        light: { bg:'#EFF7F3', surface:'#FFFFFF', surfaceAlt:'#E1EFE8', border:'rgba(6,78,59,0.10)', borderStrong:'rgba(5,150,105,0.30)', text:'#0F1E18', text2:'#334B41', muted:'#5F7B70', accent:'#059669', accentSoft:'rgba(5,150,105,0.12)', accentContrast:'#FFFFFF', secondary:'#0D9488', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#EBFBF3 65%,#E1F5EC 100%)', ambient:'none' }
+      },
+      aurora: { label: 'Aurora', dot: '#8B5CF6',
+        dark:  { bg:'#0C0F1D', surface:'#15192E', surfaceAlt:'#1E2440', border:'rgba(196,181,253,0.12)', borderStrong:'rgba(167,139,250,0.48)', text:'#F5F3FF', text2:'#D6CEF7', muted:'#938FB8', accent:'#8B5CF6', accentSoft:'rgba(139,92,246,0.20)', accentContrast:'#120926', secondary:'#22D3EE', warm:'#FBBF24', warmSoft:'rgba(251,191,36,0.16)', success:'#34D399', danger:'#FB7185', hero:'linear-gradient(155deg,#251B48 0%,#12152A 58%,#12283C 100%)', ambient:'radial-gradient(circle at 12% 10%, rgba(139,92,246,0.20), transparent 44%), radial-gradient(circle at 88% 12%, rgba(34,211,238,0.16), transparent 42%)' },
+        light: { bg:'#F3F1FC', surface:'#FFFFFF', surfaceAlt:'#E8E3FA', border:'rgba(76,29,149,0.10)', borderStrong:'rgba(124,58,237,0.30)', text:'#171429', text2:'#3C3657', muted:'#6E688A', accent:'#7C3AED', accentSoft:'rgba(124,58,237,0.12)', accentContrast:'#FFFFFF', secondary:'#0891B2', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#F2EEFF 60%,#E7F7FA 100%)', ambient:'none' }
+      },
+      paper: { label: 'Editorial', dot: '#C2410C',
+        dark:  { bg:'#141210', surface:'#1E1B18', surfaceAlt:'#282420', border:'rgba(231,222,208,0.11)', borderStrong:'rgba(234,138,72,0.40)', text:'#F5EFE6', text2:'#D9CEC0', muted:'#9C8F7F', accent:'#E07A3F', accentSoft:'rgba(224,122,63,0.18)', accentContrast:'#1C0F06', secondary:'#3F8A7B', warm:'#EAB308', warmSoft:'rgba(234,179,8,0.16)', success:'#34A87E', danger:'#E55B65', hero:'linear-gradient(155deg,#27221C 0%,#1A1714 60%,#231D19 100%)', ambient:'none' },
+        light: { bg:'#F5EFE6', surface:'#FBF8F3', surfaceAlt:'#ECE4D8', border:'rgba(68,54,40,0.12)', borderStrong:'rgba(194,65,12,0.30)', text:'#1C1915', text2:'#443C34', muted:'#786C5F', accent:'#C2410C', accentSoft:'rgba(194,65,12,0.11)', accentContrast:'#FFFFFF', secondary:'#0F766E', warm:'#B45309', warmSoft:'rgba(180,83,9,0.11)', success:'#15803D', danger:'#BE123C', hero:'linear-gradient(155deg,#FFFCF8 0%,#F7EFE5 62%,#EFE4D6 100%)', ambient:'none' }
+      }
+    };
+
+    const CLOCK_FACES = [
+      { id:'mountains', label:'Mountains' },
+      { id:'celestial', label:'Celestial' },
+      { id:'swiss', label:'Swiss Dial' },
+      { id:'braun', label:'Braun Classic' },
+      { id:'bauhaus', label:'Bauhaus' },
+      { id:'hybrid', label:'Hybrid Split' },
+      { id:'orbital', label:'Orbital' },
+      { id:'wordclock', label:'Word Clock' },
+      { id:'calendar', label:'Calendar' },
+      { id:'radial', label:'Radial Ring' },
+      { id:'stackrings', label:'Stack Rings' },
+      { id:'calticks', label:'Cal Ticks' },
+      { id:'bento', label:'Bento Grid' },
+      { id:'scallop', label:'Scallop Dial' },
+      { id:'utility', label:'Utility Pro' },
+      { id:'printdash', label:'Print Dash' },
+    ];
+
+    const ALL_TABS = [
+      { id:'weather', label:'Weather', lock:true },
+      { id:'calendar', label:'Agenda' },
+      { id:'smarthome', label:'Home' },
+      { id:'printers', label:'Printers' },
+      { id:'aqi', label:'AQI' },
+      { id:'tasks', label:'Tasks' },
+      { id:'habits', label:'Habits' },
+      { id:'focus', label:'Focus' },
+      { id:'quote', label:'Quote' },
+      { id:'media', label:'Music' },
+      { id:'notifications', label:'Alerts' },
+    ];
+
+    const PRESET_CITIES = [
+      { name:'San Francisco', region:'California', country:'United States', latitude:37.7749, longitude:-122.4194, timezone:'America/Los_Angeles' },
+      { name:'New York', region:'New York', country:'United States', latitude:40.7128, longitude:-74.006, timezone:'America/New_York' },
+      { name:'London', region:'England', country:'United Kingdom', latitude:51.5072, longitude:-0.1276, timezone:'Europe/London' },
+      { name:'Bengaluru', region:'Karnataka', country:'India', latitude:12.9716, longitude:77.5946, timezone:'Asia/Kolkata' },
+      { name:'Tokyo', region:'Tokyo', country:'Japan', latitude:35.6762, longitude:139.6503, timezone:'Asia/Tokyo' },
+      { name:'Dubai', region:'Dubai', country:'UAE', latitude:25.2048, longitude:55.2708, timezone:'Asia/Dubai' },
+    ];
+
+    const WORLD_PRESETS = [
+      { id:'canada-tor', label:'TORONTO', timezone:'America/Toronto', offsetMinutes:-300, dstRule:'na' },
+      { id:'dubai', label:'DUBAI', timezone:'Asia/Dubai', offsetMinutes:240, dstRule:'none' },
+      { id:'london', label:'LONDON', timezone:'Europe/London', offsetMinutes:0, dstRule:'eu' },
+      { id:'new-york', label:'NEW YORK', timezone:'America/New_York', offsetMinutes:-300, dstRule:'na' },
+      { id:'india', label:'INDIA', timezone:'Asia/Kolkata', offsetMinutes:330, dstRule:'none' },
+      { id:'tokyo', label:'TOKYO', timezone:'Asia/Tokyo', offsetMinutes:540, dstRule:'none' },
+      { id:'singapore', label:'SINGAPORE', timezone:'Asia/Singapore', offsetMinutes:480, dstRule:'none' },
+      { id:'berlin', label:'BERLIN', timezone:'Europe/Berlin', offsetMinutes:60, dstRule:'eu' },
+      { id:'sydney', label:'SYDNEY', timezone:'Australia/Sydney', offsetMinutes:600, dstRule:'au' },
+    ];
+
+    const QUOTES = {
+      stoic: [
+        { t:'You have power over your mind — not outside events. Realize this, and you will find strength.', a:'Marcus Aurelius' },
+        { t:'We suffer more often in imagination than in reality.', a:'Seneca' },
+        { t:'Waste no more time arguing what a good person should be. Be one.', a:'Marcus Aurelius' },
+      ],
+      word: [
+        { t:'Apricity — the warmth of the sun in winter.', a:'Word of the Day' },
+        { t:'Sonder — the realization that every passerby lives a vivid, complex life.', a:'Word of the Day' },
+        { t:'Vellichor — the strange wistfulness of used bookshops.', a:'Word of the Day' },
+      ],
+      literary: [
+        { t:'I took a deep breath and listened to the old brag of my heart: I am, I am, I am.', a:'Sylvia Plath' },
+        { t:'Not all those who wander are lost.', a:'J.R.R. Tolkien' },
+        { t:'Simplicity is about subtracting the obvious and adding the meaningful.', a:'John Maeda' },
+      ],
+    };
+
+    const PRINTER_MODELS = ['P1S','P1P','X1C','X1E','A1','A1 Mini','P2S','X2D','H2D','Custom'];
+    const FONT_MAP = {
+      condensed: '"Arial Narrow", "Roboto Condensed", "Barlow Condensed", system-ui, sans-serif',
+      geometric: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      mono: 'ui-monospace, "Cascadia Mono", "SFMono-Regular", monospace',
+      serif: 'Georgia, "Times New Roman", serif',
+    };
+
+    const SAMPLE_TRACKS = [
+      { title:'Night Drive Synth', artist:'Midnight Circuit', app:'Spotify' },
+      { title:'Rain on Studio Glass', artist:'Lofi Archive', app:'YouTube Music' },
+      { title:'Quiet Horizons', artist:'Ambient Desk', app:'Apple Music' },
+    ];
+
+    const PRINTER_DEMO = [
+      { job:'Enclosure_Top_v4.gcode', pct:68, state:'PRINTING', nozzle:215, bed:60, chamber:38, rem:'42m left', layer:'148 / 218', fil:'PLA Matte Black' },
+      { job:'Cable_Clip_Set.gcode', pct:100, state:'COMPLETE', nozzle:32, bed:28, chamber:26, rem:'Done', layer:'64 / 64', fil:'PETG Grey' },
+      { job:'Stand_Bracket_L.gcode', pct:24, state:'PAUSED', nozzle:180, bed:55, chamber:31, rem:'1h 18m', layer:'52 / 215', fil:'PLA+ Orange' },
+      { job:'Desk_Tray_V2.gcode', pct:0, state:'IDLE', nozzle:25, bed:24, chamber:24, rem:'Ready', layer:'0 / 0', fil:'PLA White' },
+    ];
+
+    let activeTab = CFG.defaultRightPanel || 'weather';
+    let settingsTab = 'themes';
+    let weatherData = null;
+    let aqiData = null;
+    let quoteIdx = 0;
+    let focusSec = (CFG.focusMinutes || 25) * 60;
+    let focusMode = 'work';
+    let focusRunning = false;
+    let cycleTimer = null;
+    let weatherTimer = null;
+    let alertTimer = null;
+    let lastAlertAction = null;
+    let lastWellnessAt = Date.now();
+    let batteryPct = 100;
+    let batteryCharging = false;
+    let mediaPlaying = true;
+    let mediaIdx = 0;
+    let notifications = [
+      { id:'n1', app:'Messages', title:'Alex Rivera', body:'Can we move the review 15 min earlier?', time:'2m ago' },
+      { id:'n2', app:'Printer', title:'Workshop Printer', body:'Print reached 68% · layer 148/218', time:'6m ago' },
+    ];
+    let cityResults = [];
+    let searchStatus = '';
+    let showSecrets = {};
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function isInHourWindow(hour, start, end) {
+      if (start === end) return false;
+      if (start < end) return hour >= start && hour < end;
+      return hour >= start || hour < end;
+    }
+    function isNightNow() {
+      if (CFG.nightScheduleMode !== 'auto') return false;
+      return isInHourWindow(new Date().getHours(), Number(CFG.nightStartHour ?? 22), Number(CFG.nightEndHour ?? 6));
+    }
+    function isBatterySaverNow() {
+      if (CFG.batterySaverMode !== 'auto') return false;
+      const lowBat = batteryPct <= Number(CFG.batterySaverThreshold ?? 20) && !batteryCharging;
+      const night = CFG.batterySaverAtNight && isNightNow();
+      return lowBat || night;
+    }
+    function effectiveDark() {
+      if (isNightNow() && CFG.autoNightInvert) return true;
+      return CFG.tabletDarkMode !== false;
+    }
+    function effectiveBrightness() {
+      if (isNightNow() && CFG.autoFrontlightDim) return Math.max(15, Math.min(100, Number(CFG.nightFrontlight ?? 35)));
+      return Math.max(15, Math.min(100, Number(CFG.tabletBrightness ?? CFG.dayFrontlight ?? 100)));
+    }
+
+    function applyTheme() {
+      const p = PALETTES[CFG.tabletPalette] || PALETTES.ocean;
+      const t = effectiveDark() ? p.dark : p.light;
+      const r = document.documentElement.style;
+      r.setProperty('--bg', t.bg);
+      r.setProperty('--bg-ambient', t.ambient);
+      r.setProperty('--surface', t.surface);
+      r.setProperty('--surface-alt', t.surfaceAlt);
+      r.setProperty('--border', t.border);
+      r.setProperty('--border-strong', t.borderStrong);
+      r.setProperty('--text', t.text);
+      r.setProperty('--text-2', t.text2);
+      r.setProperty('--muted', t.muted);
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--accent-soft', t.accentSoft);
+      r.setProperty('--accent-contrast', t.accentContrast);
+      r.setProperty('--secondary', t.secondary);
+      r.setProperty('--warm', t.warm);
+      r.setProperty('--warm-soft', t.warmSoft);
+      r.setProperty('--success', t.success);
+      r.setProperty('--danger', t.danger);
+      r.setProperty('--hero-bg', t.hero);
+      r.setProperty('--clock-font', FONT_MAP[CFG.clockFont] || FONT_MAP.condensed);
+
+      const br = effectiveBrightness();
+      const hasNative = window.AndroidTablet && typeof window.AndroidTablet.setBrightness === 'function';
+      if (hasNative) {
+        try { window.AndroidTablet.setBrightness(br); } catch {}
+        document.body.style.filter = '';
+      } else {
+        document.body.style.filter = br < 99 ? ('brightness(' + (br / 100) + ')') : '';
+      }
+      if (window.AndroidTablet && typeof window.AndroidTablet.setOrientation === 'function') {
+        try { window.AndroidTablet.setOrientation(CFG.tabletOrientation || 'landscape'); } catch {}
+      }
+
+      const tb = document.getElementById('themeQuickBtn');
+      if (tb) tb.textContent = effectiveDark() ? '☾' : '☀';
+      const grid = document.getElementById('mainGrid');
+      const right = document.getElementById('rightCard');
+      const glance = document.getElementById('glanceRow');
+      const topbar = document.getElementById('topbar');
+      grid.classList.toggle('clock-only', Boolean(CFG.clockFullscreen));
+      right.style.display = CFG.clockFullscreen ? 'none' : 'flex';
+      glance.style.display = (CFG.showWorldClock && !CFG.galleryMode) ? 'grid' : 'none';
+      topbar.style.display = CFG.showStatusStrip === false ? 'none' : 'flex';
+      document.getElementById('badgeCycle').style.display = CFG.autoCycleTabs ? 'inline' : 'none';
+      document.getElementById('badgeNight').style.display = isNightNow() ? 'inline' : 'none';
+      document.getElementById('badgeSaver').style.display = isBatterySaverNow() ? 'inline' : 'none';
+      document.getElementById('cityLabel').textContent = CFG.location.name;
+
+      const note = document.getElementById('noteBanner');
+      if (CFG.deskNotePinned && CFG.deskNoteText) {
+        note.style.display = 'flex';
+        document.getElementById('noteText').textContent = '📌 ' + CFG.deskNoteText;
+      } else note.style.display = 'none';
+
+      document.getElementById('stickyOverlay').classList.toggle('open', Boolean(CFG.giantStickyActive));
+      document.getElementById('stickyTitleEl').textContent = CFG.giantStickyTitle || 'IN A MEETING';
+      document.getElementById('stickySubEl').textContent = CFG.giantStickySubtitle || '';
+
+      renderPhotoFrameOverlay();
+      updateBatteryUi();
+    }
+
+    function updateBatteryUi() {
+      const el = document.getElementById('batLabel');
+      if (!el) return;
+      el.style.display = CFG.showPhoneBattery ? 'inline-flex' : 'none';
+      el.textContent = (batteryCharging ? '⚡ ' : '') + batteryPct + '%';
+      el.style.color = batteryPct <= (CFG.phoneBatteryLowThreshold || 15) ? 'var(--danger)' : (batteryCharging ? 'var(--accent)' : 'var(--success)');
+    }
+
+    window.__paperDeskUpdateBattery = function(pct, charging) {
+      const prev = batteryPct;
+      batteryPct = Math.max(0, Math.min(100, Math.round(pct)));
+      batteryCharging = Boolean(charging);
+      updateBatteryUi();
+      if (CFG.phoneBatteryLowAlert && batteryPct <= (CFG.phoneBatteryLowThreshold || 15) && prev > (CFG.phoneBatteryLowThreshold || 15) && !batteryCharging) {
+        showAlert('BATTERY LOW', batteryPct + '% Remaining', 'Plug in your tablet charger soon.', null, null);
+      }
+      if (CFG.phoneBatteryFullAlert && batteryPct >= 100 && prev < 100 && batteryCharging) {
+        showAlert('BATTERY FULL', 'Charged to 100%', 'Ready to unplug from power.', null, null);
+      }
+    };
+
+    function showAlert(badge, title, sub, actionLabel, actionTab) {
+      if (CFG.notificationsDnd && badge !== 'WELLNESS') return;
+      document.getElementById('alertBadge').textContent = badge;
+      document.getElementById('alertTitle').textContent = title;
+      document.getElementById('alertSub').textContent = sub || '';
+      const ab = document.getElementById('alertActionBtn');
+      if (actionLabel && actionTab) {
+        ab.style.display = 'inline-flex';
+        ab.textContent = actionLabel;
+        lastAlertAction = actionTab;
+      } else {
+        ab.style.display = 'none';
+        lastAlertAction = null;
+      }
+      document.getElementById('alertOverlay').classList.add('open');
+      clearTimeout(alertTimer);
+      alertTimer = setTimeout(dismissAlert, Math.max(4, Number(CFG.popupDurationSeconds || 10)) * 1000);
+    }
+    function dismissAlert() {
+      document.getElementById('alertOverlay').classList.remove('open');
+      clearTimeout(alertTimer);
+    }
+    function runAlertAction() {
+      if (lastAlertAction) { activeTab = lastAlertAction; renderTabs(); renderPanel(); }
+      dismissAlert();
+    }
+    function dismissSticky() { CFG.giantStickyActive = false; saveCfg(); applyTheme(); }
+
+    function toggleDarkMode() { CFG.tabletDarkMode = !effectiveDark(); saveCfg(); applyTheme(); }
+    function toggleFullscreen() { CFG.clockFullscreen = !CFG.clockFullscreen; saveCfg(); applyTheme(); updateClock(); }
+    function clearNote() { CFG.deskNotePinned = false; CFG.deskNoteText = ''; saveCfg(); applyTheme(); }
+
+    function weatherText(code) {
+      const m = {0:'Clear',1:'Mainly Clear',2:'Partly Cloudy',3:'Overcast',45:'Foggy',48:'Fog',51:'Drizzle',53:'Drizzle',61:'Light Rain',63:'Rain',65:'Heavy Rain',71:'Snow',73:'Snow',80:'Showers',95:'Thunderstorm'};
+      return m[code] || 'Clear';
+    }
+    function weatherEmoji(code) {
+      if (code >= 95) return '⛈';
+      if (code >= 71) return '❄';
+      if (code >= 51) return '🌧';
+      if (code >= 45) return '🌫';
+      if (code >= 2) return '⛅';
+      return '☀';
+    }
+    function unitSuffix() { return CFG.tempUnit === 'fahrenheit' ? '°F' : '°C'; }
+    function windSuffix() { return CFG.windUnit === 'mph' ? 'mph' : 'km/h'; }
+    function fmtWind(kmh) {
+      if (kmh == null) return '—';
+      const v = CFG.windUnit === 'mph' ? kmh * 0.621371 : kmh;
+      return Math.round(v) + ' ' + windSuffix();
+    }
+    function fmtTimeParts(d) {
+      const h24 = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const s = String(d.getSeconds()).padStart(2, '0');
+      if (CFG.use24Hour) return { h: String(h24).padStart(2, '0'), m, s, ap: '', h24 };
+      const h12 = h24 % 12 || 12;
+      return { h: String(h12), m, s, ap: h24 >= 12 ? 'PM' : 'AM', h24 };
+    }
+    function fmtWorldClock(city) {
+      try {
+        return new Date().toLocaleTimeString([], { timeZone: city.timezone, hour: '2-digit', minute: '2-digit', hour12: !CFG.use24Hour });
+      } catch {
+        const utc = Date.now() + new Date().getTimezoneOffset() * 60000;
+        const d = new Date(utc + (city.offsetMinutes || 0) * 60000);
+        const tp = fmtTimeParts(d);
+        return tp.h + ':' + tp.m + (tp.ap ? ' ' + tp.ap : '');
+      }
+    }
+    function dayProgressPct(d) {
+      return Math.round(((d.getHours() * 60 + d.getMinutes()) / 1440) * 100);
+    }
+
+    function metricsStripHtml(d) {
+      if (CFG.clockFullscreen && !CFG.showFullscreenTelemetry) return '';
+      const cur = weatherData && weatherData.current;
+      const feels = cur ? Math.round(cur.apparent_temperature != null ? cur.apparent_temperature : cur.temperature_2m) + '°' : '—';
+      const hum = cur ? Math.round(cur.relative_humidity_2m) + '%' : '—';
+      const wind = cur ? fmtWind(cur.wind_speed_10m) : '—';
+      const aqi = aqiData && aqiData.current ? 'AQI ' + Math.round(aqiData.current.us_aqi) : (dayProgressPct(d) + '% Day');
+      return '<div class="telemetry-strip">' +
+        '<div class="tele-cell"><div class="tele-label">Feels Like</div><div class="tele-val">' + esc(feels) + '</div></div>' +
+        '<div class="tele-cell"><div class="tele-label">Humidity</div><div class="tele-val">' + esc(hum) + '</div></div>' +
+        '<div class="tele-cell"><div class="tele-label">Wind</div><div class="tele-val">' + esc(wind) + '</div></div>' +
+        '<div class="tele-cell"><div class="tele-label">' + (aqiData && aqiData.current ? 'Air' : 'Progress') + '</div><div class="tele-val">' + esc(aqi) + '</div></div>' +
+      '</div>';
+    }
+
+    function renderAnalogSvg(d, opts) {
+      opts = opts || {};
+      const sz = opts.size || 240;
+      const hr = (d.getHours() % 12) * 30 + d.getMinutes() * 0.5;
+      const mn = d.getMinutes() * 6 + d.getSeconds() * 0.1;
+      const sc = d.getSeconds() * 6;
+      const ringColor = opts.ring || 'var(--accent)';
+      const bg = opts.bg || 'color-mix(in srgb, var(--surface) 78%, transparent)';
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const major = i % 5 === 0;
+        const a = i * 6;
+        ticks += '<line x1="100" y1="' + (major ? 14 : 18) + '" x2="100" y2="' + (major ? 25 : 22) + '" stroke="' + (major ? 'var(--text)' : 'var(--muted)') + '" stroke-width="' + (major ? (opts.bold ? 3.4 : 2.6) : 1.1) + '" stroke-linecap="round" opacity="' + (major ? 0.95 : 0.45) + '" transform="rotate(' + a + ' 100 100)"/>';
+      }
+      if (opts.bauhaus) {
+        ticks += '<circle cx="100" cy="40" r="6" fill="var(--warm)"/><rect x="150" y="94" width="12" height="12" fill="var(--secondary)"/><polygon points="100,152 93,164 107,164" fill="var(--accent)"/>';
+      }
+      if (opts.scallop) {
+        ticks = '<circle cx="100" cy="100" r="88" fill="none" stroke="' + ringColor + '" stroke-width="5" stroke-dasharray="10 6" opacity="0.5"/>' + ticks;
+      }
+      return '<svg viewBox="0 0 200 200" style="width:min(' + sz + 'px, 100%);height:min(' + sz + 'px, 100%);display:block;margin:auto;flex-shrink:1">' +
+        '<circle cx="100" cy="100" r="93" fill="' + bg + '" stroke="' + ringColor + '" stroke-width="' + (opts.stroke || 3) + '"/>' +
+        ticks +
+        '<line x1="100" y1="100" x2="100" y2="50" stroke="var(--text)" stroke-width="' + (opts.bold ? 7 : 5.5) + '" stroke-linecap="round" transform="rotate(' + hr + ' 100 100)"/>' +
+        '<line x1="100" y1="100" x2="100" y2="28" stroke="var(--text-2)" stroke-width="' + (opts.bold ? 4.8 : 3.8) + '" stroke-linecap="round" transform="rotate(' + mn + ' 100 100)"/>' +
+        '<line x1="100" y1="112" x2="100" y2="24" stroke="' + (opts.secColor || 'var(--accent)') + '" stroke-width="2.2" stroke-linecap="round" transform="rotate(' + sc + ' 100 100)"/>' +
+        '<circle cx="100" cy="100" r="5.5" fill="' + (opts.secColor || 'var(--accent)') + '"/>' +
+      '</svg>';
+    }
+
+    function renderWordClock(d) {
+      const rows = ['ITLISASAMPM','ACQUARTERDC','TWENTYFIVEX','HALFSTENFTO','PASTERUNINE','ONESIXTHREE','FOURFIVETWO','EIGHTELEVEN','SEVENTWELVE','TENSEOCLOCK'];
+      let h = d.getHours() % 12;
+      const m = d.getMinutes();
+      if (m >= 35) h = (h + 1) % 12;
+      const words = new Set(['IT','IS']);
+      if (m < 5) words.add('OCLOCK');
+      else if (m < 10) { words.add('FIVE_M'); words.add('PAST'); }
+      else if (m < 15) { words.add('TEN_M'); words.add('PAST'); }
+      else if (m < 20) { words.add('QUARTER'); words.add('PAST'); }
+      else if (m < 25) { words.add('TWENTY'); words.add('PAST'); }
+      else if (m < 30) { words.add('TWENTY'); words.add('FIVE_M'); words.add('PAST'); }
+      else if (m < 35) { words.add('HALF'); words.add('PAST'); }
+      else if (m < 40) { words.add('TWENTY'); words.add('FIVE_M'); words.add('TO'); }
+      else if (m < 45) { words.add('TWENTY'); words.add('TO'); }
+      else if (m < 50) { words.add('QUARTER'); words.add('TO'); }
+      else if (m < 55) { words.add('TEN_M'); words.add('TO'); }
+      else { words.add('FIVE_M'); words.add('TO'); }
+      const hMap = {0:'TWELVE',1:'ONE',2:'TWO',3:'THREE',4:'FOUR',5:'FIVE',6:'SIX',7:'SEVEN',8:'EIGHT',9:'NINE',10:'TEN',11:'ELEVEN'};
+      words.add(hMap[h]);
+      const spans = [
+        [0,0,2,'IT'],[0,3,5,'IS'],[1,2,9,'QUARTER'],[2,0,6,'TWENTY'],[2,6,10,'FIVE_M'],
+        [3,0,4,'HALF'],[3,5,8,'TEN_M'],[3,9,11,'TO'],[4,0,4,'PAST'],[4,7,11,'NINE'],
+        [5,0,3,'ONE'],[5,3,6,'SIX'],[5,6,11,'THREE'],[6,0,4,'FOUR'],[6,4,8,'FIVE'],[6,8,11,'TWO'],
+        [7,0,5,'EIGHT'],[7,5,11,'ELEVEN'],[8,0,5,'SEVEN'],[8,5,11,'TWELVE'],[9,0,3,'TEN'],[9,5,11,'OCLOCK']
+      ];
+      const onMap = {};
+      spans.forEach(s => { if (words.has(s[3])) { for (let c = s[1]; c < s[2]; c++) onMap[s[0]+'-'+c] = true; } });
+      let html = '<div class="word-grid">';
+      for (let r = 0; r < rows.length; r++) {
+        for (let c = 0; c < rows[r].length; c++) {
+          html += '<span class="' + (onMap[r+'-'+c] ? 'word-on' : 'word-off') + '">' + rows[r][c] + '</span>';
+        }
+      }
+      return html + '</div>';
+    }
+
+    function renderClockFace(d) {
+      const tp = fmtTimeParts(d);
+      const dateStr = d.toLocaleDateString(undefined, { weekday:'long', month:'short', day:'numeric' });
+      const cur = weatherData && weatherData.current;
+      const tempStr = cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—';
+      const condStr = cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Syncing weather';
+      const theme = CFG.clockTheme || 'mountains';
+      const dialSz = CFG.clockFullscreen ? 310 : 245;
+
+      const weatherPill = '<div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--text-2);background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid var(--border);padding:5px 11px;border-radius:99px">' + esc(condStr) + ' · <span style="color:var(--text);font-weight:900">' + esc(tempStr) + '</span></div>';
+
+      if (theme === 'wordclock') {
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          renderWordClock(d) + metricsStripHtml(d);
+      }
+
+      if (theme === 'swiss' || theme === 'braun' || theme === 'bauhaus' || theme === 'scallop') {
+        const opts = theme === 'braun' ? { size:dialSz, bold:true, secColor:'var(--warm)' }
+          : theme === 'bauhaus' ? { size:dialSz, bauhaus:true, ring:'var(--secondary)' }
+          : theme === 'scallop' ? { size:dialSz, scallop:true, ring:'var(--accent)' }
+          : { size:dialSz, ring:'var(--accent)', secColor:'var(--danger)' };
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:6px 0;flex-wrap:wrap">' +
+            renderAnalogSvg(d, opts) +
+            '<div style="text-align:center"><div class="time-med">' + tp.h + ':' + tp.m + '</div><div style="display:flex;justify-content:center;gap:10px;margin-top:6px"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'hybrid') {
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">' +
+            renderAnalogSvg(d, { size: dialSz - 15 }) +
+            '<div><div class="eyebrow" style="margin-bottom:6px">' + esc(CFG.location.name) + '</div><div class="time-med">' + tp.h + '<br/>' + tp.m + '</div><div style="display:flex;gap:8px;margin-top:8px;align-items:baseline"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'calendar') {
+        const y = d.getFullYear(), mo = d.getMonth(), today = d.getDate();
+        const firstDay = new Date(y, mo, 1).getDay();
+        const dim = new Date(y, mo + 1, 0).getDate();
+        let cells = ['S','M','T','W','T','F','S'].map(x => '<div class="cal-cell head">' + x + '</div>').join('');
+        for (let i = 0; i < firstDay; i++) cells += '<div class="cal-cell dim"></div>';
+        for (let day = 1; day <= dim; day++) cells += '<div class="cal-cell' + (day === today ? ' today' : '') + '">' + day + '</div>';
+        return '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">' +
+            '<div><div class="eyebrow">' + esc(d.toLocaleDateString(undefined,{month:'long',year:'numeric'})) + '</div><div class="time-med">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+            weatherPill +
+          '</div>' +
+          '<div class="cal-grid" style="margin:10px 0">' + cells + '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'orbital' || theme === 'radial' || theme === 'stackrings') {
+        const secPct = (d.getSeconds() / 60) * 100;
+        const minPct = (d.getMinutes() / 60) * 100;
+        const hrPct = ((d.getHours() % 12) / 12) * 100;
+        const r1 = 2 * Math.PI * 84, r2 = 2 * Math.PI * 66, r3 = 2 * Math.PI * 48;
+        const ringSvg = '<svg viewBox="0 0 200 200" style="width:min(' + dialSz + 'px,100%);height:min(' + dialSz + 'px,100%);flex-shrink:0">' +
+          '<circle cx="100" cy="100" r="84" fill="none" stroke="var(--border)" stroke-width="11"/>' +
+          '<circle cx="100" cy="100" r="84" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r1.toFixed(1) + '" stroke-dashoffset="' + (r1*(1-secPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
+          '<circle cx="100" cy="100" r="66" fill="none" stroke="var(--border)" stroke-width="11"/>' +
+          '<circle cx="100" cy="100" r="66" fill="none" stroke="var(--secondary)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r2.toFixed(1) + '" stroke-dashoffset="' + (r2*(1-minPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
+          '<circle cx="100" cy="100" r="48" fill="none" stroke="var(--border)" stroke-width="11"/>' +
+          '<circle cx="100" cy="100" r="48" fill="none" stroke="var(--warm)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r3.toFixed(1) + '" stroke-dashoffset="' + (r3*(1-hrPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
+          '<text x="100" y="106" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="900">' + Math.round(dayProgressPct(d)) + '%</text>' +
+        '</svg>';
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap">' +
+            ringSvg +
+            '<div><div class="time-hero" style="font-size:clamp(4.4rem,9vw,8rem)">' + tp.h + ':' + tp.m + '</div><div style="display:flex;gap:10px;margin-top:6px;align-items:baseline"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'bento') {
+        const nextEv = CFG.calendarEvents[0];
+        const doneCount = CFG.deskTasks.filter(x => x.done).length;
+        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;display:flex;align-items:center;justify-content:center"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div style="display:flex;flex-direction:column;margin-left:10px;gap:2px"><span class="ampm">' + (tp.ap || '24H') + '</span><span class="sec-big">' + tp.s + '</span></div></div>' +
+          '<div class="grid3" style="flex-shrink:0">' +
+            '<div class="tele-cell"><div class="tele-label">Next Event</div><div class="tele-val">' + esc(nextEv ? nextEv.startTime : 'Clear') + '</div><div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(nextEv ? nextEv.title : 'No meetings') + '</div></div>' +
+            '<div class="tele-cell"><div class="tele-label">Tasks</div><div class="tele-val">' + doneCount + ' / ' + CFG.deskTasks.length + '</div><div class="muted" style="font-size:11px">Completed today</div></div>' +
+            '<div class="tele-cell"><div class="tele-label">Day Used</div><div class="tele-val">' + dayProgressPct(d) + '%</div><div class="muted" style="font-size:11px">' + (24 - d.getHours()) + 'h remaining</div></div>' +
+          '</div>';
+      }
+
+      if (theme === 'printdash') {
+        const p0 = (CFG.printers && CFG.printers[0]) || { name:'Workshop Printer', model:'P1S' };
+        const pd = PRINTER_DEMO[0];
+        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">3D Print Studio · ' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">' +
+            '<div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px"><div class="time-hero">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div><span style="font-size:28px;font-weight:900;color:var(--success)">' + pd.pct + '%</span></div>' +
+            '<div class="sub-card" style="background:color-mix(in srgb,var(--surface) 75%,transparent)">' +
+              '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>' + esc(p0.name) + ' (' + esc(p0.model) + ')</span><span style="color:var(--accent)">' + esc(pd.rem) + '</span></div>' +
+              '<div class="bar"><div style="width:' + pd.pct + '%"></div></div>' +
+              '<div class="muted" style="font-size:12px">' + esc(pd.job) + ' · Nozzle ' + pd.nozzle + '° · Bed ' + pd.bed + '° · Layer ' + pd.layer + '</div>' +
+            '</div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'calticks') {
+        let bars = '';
+        for (let i = 0; i < 60; i++) {
+          const active = i <= d.getSeconds();
+          bars += '<div style="flex:1;height:' + (i % 5 === 0 ? '20px' : '11px') + ';border-radius:3px;background:' + (active ? 'var(--accent)' : 'var(--border)') + '"></div>';
+        }
+        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">' +
+            '<div style="display:flex;align-items:baseline;gap:12px"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><span class="sec-big">' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div>' +
+            '<div style="display:flex;align-items:flex-end;gap:3px;height:24px">' + bars + '</div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      if (theme === 'utility') {
+        const hi = weatherData && weatherData.daily ? Math.round(weatherData.daily.temperature_2m_max[0]) + '°' : '—';
+        const lo = weatherData && weatherData.daily ? Math.round(weatherData.daily.temperature_2m_min[0]) + '°' : '—';
+        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Utility · ' + esc(CFG.location.name) + '</span><span class="muted" style="font-weight:700">H ' + hi + ' · L ' + lo + '</span></div>' +
+          '<div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+            '<div><div class="time-hero">' + tp.h + ':' + tp.m + '</div><div style="margin-top:6px;font-size:16px;font-weight:700;color:var(--text-2)">' + esc(dateStr) + '</div></div>' +
+            '<div style="text-align:right"><div style="font-size:48px;line-height:1">' + (cur ? weatherEmoji(cur.weather_code) : '☀') + '</div><div style="font-size:32px;font-weight:900">' + esc(tempStr) + '</div><div class="muted">' + esc(cur ? weatherText(cur.weather_code) : 'Live') + '</div></div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      // Default hero: mountains or celestial
+      const bgDecor = theme === 'celestial'
+        ? '<svg viewBox="0 0 600 220" preserveAspectRatio="none" style="position:absolute;inset:auto 0 0 0;width:100%;height:48%;opacity:0.26;pointer-events:none"><circle cx="480" cy="60" r="36" fill="var(--warm)"/><circle cx="110" cy="40" r="2.5" fill="var(--text)"/><circle cx="210" cy="64" r="2" fill="var(--text)"/><circle cx="330" cy="30" r="3" fill="var(--accent)"/><path d="M0,180 Q160,120 320,165 T600,150 L600,220 L0,220 Z" fill="var(--accent)" opacity="0.55"/></svg>'
+        : '<svg viewBox="0 0 600 200" preserveAspectRatio="none" style="position:absolute;inset:auto 0 0 0;width:100%;height:46%;opacity:0.24;pointer-events:none"><path d="M0,200 L0,130 L105,70 L215,135 L335,45 L455,125 L540,80 L600,115 L600,200 Z" fill="var(--accent)"/><path d="M0,200 L0,155 L145,105 L285,160 L410,95 L600,155 L600,200 Z" fill="var(--secondary)" opacity="0.65"/></svg>';
+      return (CFG.weatherReactiveArt ? bgDecor : '') +
+        '<div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+        '<div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0">' +
+          '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div style="display:flex;flex-direction:column;gap:2px"><span class="ampm">' + (tp.ap || '24H') + '</span><span class="sec-big">' + tp.s + '</span></div></div>' +
+          '<div style="font-size:15px;font-weight:700;color:var(--text-2);margin-top:8px">' + esc(CFG.location.name) + (CFG.location.region ? ', ' + esc(CFG.location.region) : '') + ' · ' + esc(cur ? weatherText(cur.weather_code) : 'Ready') + '</div>' +
+        '</div>' +
+        '<div style="position:relative;z-index:2">' + metricsStripHtml(d) + '</div>';
+    }
+
+    function renderGlanceStrip() {
+      const el = document.getElementById('glanceRow');
+      if (!el || !CFG.showWorldClock || CFG.galleryMode) return;
+      const wcs = (CFG.worldClockCities || []).slice(0, 2);
+      const nextEv = (CFG.calendarEvents || [])[0];
+      const p0 = (CFG.printers || []).find(p => p.enabled);
+      let html = '';
+      wcs.forEach(c => {
+        html += '<div class="glance-tile"><div class="glance-label"><span>' + esc(c.label) + '</span><span>WC</span></div><div class="glance-val">' + esc(fmtWorldClock(c)) + '</div><div class="glance-sub">' + esc(c.timezone || '') + '</div></div>';
+      });
+      html += '<button class="glance-tile highlight" onclick="jumpTab(\'calendar\')"><div class="glance-label"><span>Next Event</span><span>→</span></div><div class="glance-val">' + esc(nextEv ? nextEv.startTime : 'Clear') + '</div><div class="glance-sub">' + esc(nextEv ? nextEv.title : 'No agenda items') + '</div></button>';
+      if (p0) {
+        html += '<button class="glance-tile" onclick="jumpTab(\'printers\')"><div class="glance-label"><span>' + esc(p0.name) + '</span><span style="color:var(--success)">68%</span></div><div class="glance-val">42m left</div><div class="bar" style="height:5px;margin-top:2px"><div style="width:68%"></div></div></button>';
+      } else {
+        const done = (CFG.deskTasks || []).filter(t => t.done).length;
+        html += '<button class="glance-tile" onclick="jumpTab(\'tasks\')"><div class="glance-label"><span>Desk Tasks</span><span>→</span></div><div class="glance-val">' + done + ' / ' + (CFG.deskTasks || []).length + '</div><div class="glance-sub">Tap to view list</div></button>';
+      }
+      el.innerHTML = html;
+    }
+
+    function jumpTab(id) {
+      if (CFG.clockFullscreen) { CFG.clockFullscreen = false; saveCfg(); applyTheme(); }
+      activeTab = id;
+      renderTabs();
+      renderPanel();
+    }
+
+    function visibleTabs() {
+      return ALL_TABS.filter(t => t.lock || CFG.enabledTabs[t.id] !== false);
+    }
     function renderTabs() {
-      document.getElementById('tabBar').innerHTML = TABS.map(t =>
-        '<button class="tab ' + (t.id === activeTab ? 'active' : '') + '" onclick="selectTab(\'' + t.id + '\')">' + t.label + '</button>'
+      const vt = visibleTabs();
+      if (!vt.some(t => t.id === activeTab)) activeTab = vt[0] ? vt[0].id : 'weather';
+      document.getElementById('tabsRow').innerHTML = vt.map(t =>
+        '<button class="tab ' + (t.id === activeTab ? 'active' : '') + '" onclick="activeTab=\'' + t.id + '\';renderTabs();renderPanel();">' + esc(t.label) + '</button>'
       ).join('');
     }
-    function selectTab(id) { activeTab = id; renderTabs(); renderPanel(); }
-
-    function toggleTask(idx) { CFG.deskTasks[idx].done = !CFG.deskTasks[idx].done; renderPanel(); }
-    function toggleHabit(idx) { CFG.deskHabits[idx].todayDone = !CFG.deskHabits[idx].todayDone; renderPanel(); }
-    function toggleHome(idx) { CFG.haEntities[idx].isOn = !CFG.haEntities[idx].isOn; renderPanel(); }
 
     function renderPanel() {
       const body = document.getElementById('panelBody');
       if (activeTab === 'weather') {
-        if (!weatherData) {
-          body.innerHTML = '<div class="row"><span class="muted">Fetching live Open-Meteo weather…</span></div>';
-          return;
+        const cur = weatherData && weatherData.current;
+        const daily = weatherData && weatherData.daily;
+        const hourly = weatherData && weatherData.hourly;
+        let html = '<div class="row-col" style="background:var(--hero-bg);border-color:var(--border-strong)">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+            '<div><div class="big-temp">' + (cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—') + '</div>' +
+            '<div style="font-size:14px;font-weight:700;color:var(--text-2);margin-top:4px">' + (cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Tap Sync to fetch live forecast') + '</div></div>' +
+            '<div style="text-align:right;font-size:12px;color:var(--text-2)">' +
+              (CFG.showFeelsLike && cur ? '<div>Feels ' + Math.round(cur.apparent_temperature != null ? cur.apparent_temperature : cur.temperature_2m) + '°</div>' : '') +
+              '<div>Humidity ' + (cur ? Math.round(cur.relative_humidity_2m) + '%' : '—') + '</div>' +
+              '<div>Wind ' + (cur ? fmtWind(cur.wind_speed_10m) : '—') + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+        if (CFG.showHourly && hourly && hourly.time) {
+          const startIdx = Math.max(0, new Date().getHours());
+          html += '<div class="hourly-strip">';
+          for (let i = startIdx; i < Math.min(startIdx + 8, hourly.time.length); i++) {
+            const hr = new Date(hourly.time[i]).getHours();
+            const hLbl = CFG.use24Hour ? (String(hr).padStart(2,'0') + ':00') : ((hr%12||12) + (hr>=12?'p':'a'));
+            html += '<div class="hour-box"><div class="muted" style="font-size:11px">' + hLbl + '</div><div style="font-size:18px;margin:2px 0">' + weatherEmoji(hourly.weather_code[i]) + '</div><div style="font-weight:800">' + Math.round(hourly.temperature_2m[i]) + '°</div></div>';
+          }
+          html += '</div>';
         }
-        const cur = weatherData.current;
-        const unit = CFG.tempUnit === 'fahrenheit' ? '°F' : '°C';
-        const rows = (weatherData.daily.time || []).slice(0, 6).map((dt, i) => {
-          const day = new Date(dt + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
-          return '<div class="row"><strong>' + day + '</strong><span style="font-variant-numeric:tabular-nums">' + Math.round(weatherData.daily.temperature_2m_min[i]) + '° / <strong>' + Math.round(weatherData.daily.temperature_2m_max[i]) + '°</strong></span></div>';
-        }).join('');
-        body.innerHTML = '<div class="row"><div><div class="big-temp">' + Math.round(cur.temperature_2m) + unit + '</div><div class="muted">Humidity ' + cur.relative_humidity_2m + '% · Wind ' + Math.round(cur.wind_speed_10m) + '</div></div></div>' + rows;
-        return;
-      }
-      if (activeTab === 'calendar') {
-        body.innerHTML = (CFG.calendarEvents || []).map(ev =>
-          '<div class="row"><div><div style="font-weight:600">' + ev.title + '</div><div class="muted">' + (ev.location || '') + '</div></div><span style="font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums">' + ev.startTime + '</span></div>'
-        ).join('') || '<div class="row muted">No events scheduled today.</div>';
-        return;
-      }
-      if (activeTab === 'smarthome') {
-        body.innerHTML = (CFG.haEntities || []).map((e, i) =>
-          e.kind === 'sensor'
-            ? '<div class="row"><span>' + e.label + '</span><strong style="color:var(--accent)">' + (e.value || '--') + (e.unit || '') + '</strong></div>'
-            : '<div class="row" style="cursor:pointer" onclick="toggleHome(' + i + ')"><span>' + e.label + '</span><button class="btn ' + (e.isOn ? 'primary' : '') + '">' + (e.isOn ? 'On' : 'Off') + '</button></div>'
-        ).join('');
-        return;
-      }
-      if (activeTab === 'printers') {
-        body.innerHTML = (CFG.printers || []).map((p, i) => {
-          const pct = i === 0 ? 68 : 100;
-          return '<div class="row" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><strong>' + p.name + ' (' + p.model + ')</strong><span style="color:var(--accent);font-weight:700">' + pct + '%</span></div><div class="bar"><div style="width:' + pct + '%"></div></div></div>';
-        }).join('');
-        return;
-      }
-      if (activeTab === 'tasks') {
-        body.innerHTML = (CFG.deskTasks || []).map((t, i) =>
-          '<div class="row" style="cursor:pointer" onclick="toggleTask(' + i + ')"><span style="' + (t.done ? 'text-decoration:line-through;opacity:0.6' : '') + '">' + t.text + '</span><span style="color:' + (t.done ? 'var(--success)' : 'var(--muted)') + ';font-weight:700">' + (t.done ? 'Done' : 'Open') + '</span></div>'
-        ).join('');
-        return;
-      }
-      if (activeTab === 'habits') {
-        body.innerHTML = (CFG.deskHabits || []).map((h, i) =>
-          '<div class="row" style="cursor:pointer" onclick="toggleHabit(' + i + ')"><strong>' + h.name + '</strong><button class="btn ' + (h.todayDone ? 'primary' : '') + '">' + (h.todayDone ? 'Checked' : 'Check in') + '</button></div>'
-        ).join('');
-        return;
-      }
-      if (activeTab === 'focus') {
+
+        if (CFG.showForecast && daily && daily.time) {
+          html += daily.time.slice(0, 7).map((dt, i) => {
+            const dayName = i === 0 ? 'Today' : new Date(dt + 'T12:00:00').toLocaleDateString(undefined, { weekday:'short' });
+            return '<div class="row" style="padding:9px 12px"><span style="font-weight:700;min-width:52px">' + esc(dayName) + '</span><span>' + weatherEmoji(daily.weather_code ? daily.weather_code[i] : 0) + '</span><span style="font-weight:800;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_max[i]) + '° / <span class="muted">' + Math.round(daily.temperature_2m_min[i]) + '°</span></span></div>';
+          }).join('');
+        }
+        body.innerHTML = html;
+      } else if (activeTab === 'calendar') {
+        const evs = CFG.calendarEvents || [];
+        body.innerHTML = (evs.length ? evs.map(e =>
+          '<div class="row"><div><div style="font-weight:800;font-size:14px">' + esc(e.title) + '</div><div class="muted">' + esc(e.location || 'Scheduled') + '</div></div><div style="text-align:right"><div style="font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums">' + esc(e.startTime) + '</div><div class="muted">' + esc(e.endTime || '') + '</div></div></div>'
+        ).join('') : '<div class="muted">No events today. Add events in Settings → Agenda.</div>') +
+        '<button class="btn sm" onclick="openSettings(\'agenda\')">+ Manage Agenda</button>';
+      } else if (activeTab === 'smarthome') {
+        const sensors = (CFG.haEntities || []).filter(e => e.kind === 'sensor');
+        const toggles = (CFG.haEntities || []).filter(e => e.kind === 'toggle');
+        body.innerHTML =
+          '<div class="grid2">' + sensors.map(s =>
+            '<div class="row-col"><div class="muted">' + esc(s.label) + '</div><div style="font-size:24px;font-weight:900">' + esc(s.value || '—') + esc(s.unit || '') + '</div></div>'
+          ).join('') + '</div>' +
+          '<div class="grid2">' + toggles.map((t, idx) =>
+            '<button class="toggle-tile ' + (t.isOn ? 'on' : '') + '" onclick="toggleHaEntity(\'' + esc(t.id) + '\')"><span style="font-size:13px;font-weight:800">' + esc(t.label) + '</span><span style="font-size:11px;font-weight:900;color:' + (t.isOn ? 'var(--accent)' : 'var(--muted)') + '">' + (t.isOn ? 'ON' : 'OFF') + '</span></button>'
+          ).join('') + '</div>' +
+          '<button class="btn sm" onclick="openSettings(\'home\')">⚙ Configure Home Assistant</button>';
+      } else if (activeTab === 'printers') {
+        const ps = (CFG.printers || []).filter(p => p.enabled);
+        body.innerHTML = (ps.length ? ps.map((p, i) => {
+          const pd = PRINTER_DEMO[i % PRINTER_DEMO.length];
+          const col = pd.state === 'PRINTING' ? 'var(--success)' : (pd.state === 'PAUSED' ? 'var(--warm)' : 'var(--accent)');
+          return '<div class="row-col">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:15px">' + esc(p.name) + '</strong> <span class="muted">(' + esc(p.model) + ')</span></div><span style="font-size:11px;font-weight:900;color:' + col + '">' + pd.state + ' · ' + pd.pct + '%</span></div>' +
+            '<div class="bar"><div style="width:' + pd.pct + '%"></div></div>' +
+            '<div class="muted">' + esc(pd.job) + ' · ' + esc(pd.rem) + ' · Layer ' + pd.layer + '</div>' +
+            '<div class="grid3" style="font-size:12px"><div class="tele-cell"><div class="tele-label">Nozzle</div><div class="tele-val">' + pd.nozzle + '°C</div></div><div class="tele-cell"><div class="tele-label">Bed</div><div class="tele-val">' + pd.bed + '°C</div></div><div class="tele-cell"><div class="tele-label">Chamber</div><div class="tele-val">' + pd.chamber + '°C</div></div></div>' +
+            '<div class="muted">' + (p.ip ? ('IP ' + esc(p.ip)) : 'Preview telemetry — add LAN IP in Settings → Printers') + '</div>' +
+          '</div>';
+        }).join('') : '<div class="muted">No printers enabled.</div>') +
+        '<button class="btn sm" onclick="openSettings(\'printers\')">⚙ Manage Printers</button>';
+      } else if (activeTab === 'aqi') {
+        const ac = aqiData && aqiData.current;
+        const aqi = ac ? Math.round(ac.us_aqi) : 28;
+        const pm25 = ac ? Number(ac.pm2_5).toFixed(1) : '6.4';
+        const pm10 = ac ? Number(ac.pm10).toFixed(1) : '12.1';
+        const uv = ac && ac.uv_index != null ? Number(ac.uv_index).toFixed(1) : '3.2';
+        const status = aqi <= 50 ? 'Good' : aqi <= 100 ? 'Moderate' : aqi <= 150 ? 'Sensitive' : 'Unhealthy';
+        const col = aqi <= 50 ? 'var(--success)' : aqi <= 100 ? 'var(--warm)' : 'var(--danger)';
+        const pct = Math.min(100, (aqi / 200) * 100);
+        const circ = 2 * Math.PI * 52;
+        body.innerHTML =
+          '<div class="row-col" style="align-items:center;padding:18px">' +
+            '<svg viewBox="0 0 130 130" style="width:140px;height:140px"><circle cx="65" cy="65" r="52" fill="none" stroke="var(--bg)" stroke-width="13"/><circle cx="65" cy="65" r="52" fill="none" stroke="' + col + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-pct/100)).toFixed(1) + '" transform="rotate(-90 65 65)"/><text x="65" y="66" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + aqi + '</text><text x="65" y="84" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">US AQI</text></svg>' +
+            '<div style="font-size:18px;font-weight:900;color:' + col + '">' + status + '</div>' +
+          '</div>' +
+          '<div class="grid3">' +
+            '<div class="row-col"><div class="tele-label">PM2.5</div><div class="tele-val" style="font-size:20px">' + pm25 + '</div><div class="muted">µg/m³</div></div>' +
+            '<div class="row-col"><div class="tele-label">PM10</div><div class="tele-val" style="font-size:20px">' + pm10 + '</div><div class="muted">µg/m³</div></div>' +
+            '<div class="row-col"><div class="tele-label">UV Index</div><div class="tele-val" style="font-size:20px">' + uv + '</div><div class="muted">Live</div></div>' +
+          '</div>';
+      } else if (activeTab === 'tasks') {
+        const ts = CFG.deskTasks || [];
+        const done = ts.filter(t => t.done).length;
+        body.innerHTML =
+          '<div class="row-col"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Today\'s Tasks</span><span style="color:var(--accent)">' + done + ' / ' + ts.length + '</span></div><div class="bar"><div style="width:' + (ts.length ? (done/ts.length*100) : 0) + '%"></div></div></div>' +
+          ts.map((t, i) => '<button class="row" style="text-align:left;cursor:pointer;color:var(--text)" onclick="toggleTask(' + i + ')"><span style="font-weight:700;' + (t.done ? 'text-decoration:line-through;opacity:0.55' : '') + '">' + (t.done ? '☑ ' : '☐ ') + esc(t.text) + '</span></button>').join('') +
+          '<button class="btn sm" onclick="openSettings(\'desk\')">+ Edit Tasks</button>';
+      } else if (activeTab === 'habits') {
+        body.innerHTML = (CFG.deskHabits || []).map((h, i) => {
+          const hist = Array.isArray(h.history) ? h.history.slice(-6) : [false,false,false,false,false,false];
+          const streak = hist.filter(Boolean).length + (h.todayDone ? 1 : 0);
+          return '<button class="row" style="cursor:pointer;color:var(--text);text-align:left" onclick="toggleHabit(' + i + ')">' +
+            '<div><div style="font-weight:800">' + esc(h.name) + '</div><div class="muted">' + streak + '/7 days this week</div></div>' +
+            '<div class="habit-dots">' + hist.map(v => '<span class="hdot ' + (v ? 'on' : '') + '"></span>').join('') + '<span class="hdot ' + (h.todayDone ? 'on' : '') + '" style="border-color:var(--accent)"></span></div>' +
+          '</button>';
+        }).join('') + '<button class="btn sm" onclick="openSettings(\'desk\')">+ Edit Habits</button>';
+      } else if (activeTab === 'focus') {
+        const total = (focusMode === 'work' ? (CFG.focusMinutes || 25) : (CFG.focusBreakMinutes || 5)) * 60;
         const mm = String(Math.floor(focusSec / 60)).padStart(2, '0');
         const ss = String(focusSec % 60).padStart(2, '0');
-        body.innerHTML = '<div class="row" style="flex-direction:column;padding:30px;gap:14px"><div style="font-size:3.6rem;font-weight:800;font-variant-numeric:tabular-nums">' + mm + ':' + ss + '</div><div style="display:flex;gap:10px"><button class="btn primary" onclick="focusRunning=!focusRunning;renderPanel()">' + (focusRunning ? 'Pause' : 'Start') + '</button><button class="btn" onclick="focusRunning=false;focusSec=Math.max(60,(CFG.focusMinutes||25)*60);renderPanel()">Reset</button></div></div>';
-        return;
+        const circ = 2 * Math.PI * 56;
+        body.innerHTML =
+          '<div class="row-col" style="align-items:center;padding:18px;gap:14px">' +
+            '<div style="display:flex;gap:8px"><button class="btn sm ' + (focusMode==='work'?'primary':'') + '" onclick="setFocusMode(\'work\')">Work ' + (CFG.focusMinutes||25) + 'm</button><button class="btn sm ' + (focusMode==='break'?'primary':'') + '" onclick="setFocusMode(\'break\')">Break ' + (CFG.focusBreakMinutes||5) + 'm</button></div>' +
+            '<svg viewBox="0 0 140 140" style="width:168px;height:168px"><circle cx="70" cy="70" r="56" fill="none" stroke="var(--bg)" stroke-width="11"/><circle cx="70" cy="70" r="56" fill="none" stroke="' + (focusMode==='work'?'var(--accent)':'var(--success)') + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-focusSec/Math.max(1,total))).toFixed(1) + '" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + mm + ':' + ss + '</text></svg>' +
+            '<div style="display:flex;gap:8px"><button class="btn primary" onclick="focusRunning=!focusRunning;renderPanel()">' + (focusRunning ? 'Pause' : 'Start') + '</button><button class="btn" onclick="setFocusMode(focusMode)">Reset</button></div>' +
+          '</div>';
+      } else if (activeTab === 'quote') {
+        let q;
+        if (CFG.quoteCategory === 'custom' && CFG.customQuoteText) {
+          q = { t: CFG.customQuoteText, a: CFG.customQuoteAuthor || 'Personal Note' };
+        } else {
+          const list = QUOTES[CFG.quoteCategory] || QUOTES.stoic;
+          q = list[quoteIdx % list.length];
+        }
+        body.innerHTML =
+          '<div class="row-col" style="padding:22px;justify-content:space-between;min-height:220px;background:var(--hero-bg);border-color:var(--border-strong)">' +
+            '<div class="eyebrow">' + esc((CFG.quoteCategory || 'stoic').toUpperCase()) + '</div>' +
+            '<div style="font-size:21px;font-weight:700;line-height:1.45;font-style:italic">“' + esc(q.t) + '”</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-weight:800">— ' + esc(q.a) + '</span><button class="btn sm" onclick="quoteIdx++;renderPanel()">Next</button></div>' +
+          '</div>';
+      } else if (activeTab === 'media') {
+        const tr = SAMPLE_TRACKS[mediaIdx % SAMPLE_TRACKS.length];
+        body.innerHTML =
+          '<div class="media-hero">' +
+            '<div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">' + esc(tr.app.toUpperCase()) + ' · ' + (mediaPlaying ? 'PLAYING' : 'PAUSED') + '</div>' +
+            '<div><div style="font-size:24px;font-weight:900;line-height:1.15">' + esc(tr.title) + '</div><div style="font-size:14px;opacity:0.85;margin-top:4px">' + esc(tr.artist) + '</div></div>' +
+            '<div style="display:flex;gap:10px;align-items:center">' +
+              '<button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none" onclick="mediaIdx=(mediaIdx+SAMPLE_TRACKS.length-1)%SAMPLE_TRACKS.length;renderPanel()">⏮</button>' +
+              '<button class="btn" style="background:#fff;color:#0F172A;border:none;min-width:86px" onclick="mediaPlaying=!mediaPlaying;renderPanel()">' + (mediaPlaying ? '❚❚ Pause' : '▶ Play') + '</button>' +
+              '<button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none" onclick="mediaIdx=(mediaIdx+1)%SAMPLE_TRACKS.length;renderPanel()">⏭</button>' +
+            '</div>' +
+          '</div>';
+      } else if (activeTab === 'notifications') {
+        body.innerHTML =
+          '<div class="row"><span class="muted">Privacy: <strong>' + (CFG.notificationsPrivacyMode ? 'ON' : 'OFF') + '</strong> · DND: <strong>' + (CFG.notificationsDnd ? 'ON' : 'OFF') + '</strong></span><button class="btn sm danger" onclick="notifications=[];renderPanel()">Clear All</button></div>' +
+          (notifications.length ? notifications.map(n =>
+            '<div class="row-col"><div style="display:flex;justify-content:space-between"><strong>' + esc(n.app) + ' · ' + esc(n.title) + '</strong><span class="muted">' + esc(n.time) + '</span></div><div class="muted" style="color:var(--text-2)">' + esc(CFG.notificationsPrivacyMode ? 'Message content hidden (privacy mode)' : n.body) + '</div></div>'
+          ).join('') : '<div class="muted">No recent alerts. Webhook port ' + esc(CFG.webSettingsPort) + '.</div>') +
+          '<div class="field-row"><button class="btn sm" onclick="showAlert(\'TEST CALL\',\'Alex Rivera\',\'Incoming Mobile Call\',null,null)">Test Call</button><button class="btn sm" onclick="showAlert(\'PRINT COMPLETE\',\'Workshop Printer\',\'Enclosure_Top_v4 finished 100%\',\'Open Printers\',\'printers\')">Test Print</button><button class="btn sm" onclick="showAlert(\'WELLNESS\',\'Stretch & Water\',\'Stand up for 2 minutes and hydrate.\',null,null)">Test Wellness</button></div>';
       }
-      body.innerHTML = alerts.length
-        ? alerts.map(a => '<div class="row"><div><div style="font-size:11px;color:var(--accent);font-weight:700">' + a.app + '</div><div style="font-weight:600">' + a.title + '</div><div class="muted">' + (CFG.notificationsPrivacyMode ? 'Message hidden' : a.body) + '</div></div><span class="muted">' + a.at + '</span></div>').join('')
-        : '<div class="row muted">No phone alerts received yet.</div>';
+    }
+
+    function toggleTask(i) { CFG.deskTasks[i].done = !CFG.deskTasks[i].done; saveCfg(); renderPanel(); }
+    function toggleHabit(i) { CFG.deskHabits[i].todayDone = !CFG.deskHabits[i].todayDone; saveCfg(); renderPanel(); }
+    function setFocusMode(m) { focusMode = m; focusRunning = false; focusSec = (m === 'work' ? (CFG.focusMinutes || 25) : (CFG.focusBreakMinutes || 5)) * 60; renderPanel(); }
+    async function toggleHaEntity(id) {
+      const ent = (CFG.haEntities || []).find(e => e.id === id);
+      if (!ent) return;
+      ent.isOn = !ent.isOn;
+      saveCfg(); renderPanel();
+      if (CFG.haUrl && CFG.haToken) {
+        try {
+          const dom = (ent.entityId || 'homeassistant').split('.')[0];
+          await fetch(CFG.haUrl.replace(/\/+$/, '') + '/api/services/' + dom + '/' + (ent.isOn ? 'turn_on' : 'turn_off'), {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + CFG.haToken, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ entity_id: ent.entityId }),
+          });
+          toast('Synced ' + ent.label);
+        } catch {}
+      }
+    }
+
+    function renderArtSvg(preset) {
+      if (preset === 'bauhaus') return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="photo-art"><rect width="800" height="500" fill="#18181B"/><circle cx="240" cy="240" r="150" fill="#EA580C"/><rect x="420" y="90" width="230" height="230" fill="#0EA5E9"/><polygon points="240,420 560,420 400,180" fill="#FBBF24" opacity="0.9"/></svg>';
+      if (preset === 'botanical') return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="photo-art"><rect width="800" height="500" fill="#0B1F17"/><ellipse cx="400" cy="260" rx="180" ry="260" fill="#10B981" opacity="0.28"/><path d="M400 480 C390 320 380 180 410 40" stroke="#6EE7B7" stroke-width="5" fill="none"/><ellipse cx="320" cy="220" rx="90" ry="38" transform="rotate(-32 320 220)" fill="#34D399" opacity="0.72"/><ellipse cx="480" cy="180" rx="95" ry="40" transform="rotate(28 480 180)" fill="#059669" opacity="0.78"/></svg>';
+      if (preset === 'architecture') return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="photo-art"><rect width="800" height="500" fill="#101828"/><rect x="80" y="80" width="180" height="420" fill="#1E293B"/><rect x="290" y="150" width="190" height="350" fill="#334155"/><rect x="510" y="50" width="210" height="450" fill="#0EA5E9" opacity="0.45"/><line x1="0" y1="420" x2="800" y2="420" stroke="#F8FAFC" stroke-opacity="0.3"/></svg>';
+      // Default Fuji / ink mountain
+      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="photo-art"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="65%" stop-color="#1E3A5F"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky)"/><circle cx="600" cy="140" r="56" fill="#FDE68A" opacity="0.88"/><path d="M0 440 L210 210 L350 320 L480 130 L640 310 L800 220 L800 500 L0 500 Z" fill="#0B1220"/><path d="M480 130 L435 205 L480 190 L525 205 Z" fill="#F8FAFC"/></svg>';
+    }
+    function renderPhotoFrameOverlay() {
+      const ov = document.getElementById('photoOverlay');
+      ov.classList.toggle('open', Boolean(CFG.photoFrameMode));
+      if (!CFG.photoFrameMode) return;
+      document.getElementById('photoArtWrap').innerHTML = renderArtSvg(CFG.artFramePreset || 'fuji');
+      document.getElementById('photoCaptionText').textContent = CFG.artFrameCaption || '';
+      const box = document.getElementById('photoClockBox');
+      box.style.display = CFG.photoFrameShowClock !== false ? 'block' : 'none';
+      const pos = CFG.artFrameClockPosition || 'bottom-right';
+      box.style.top = pos.includes('top') ? '24px' : 'auto';
+      box.style.bottom = pos.includes('bottom') ? '64px' : 'auto';
+      box.style.left = pos.includes('left') ? '24px' : (pos === 'center' ? '50%' : 'auto');
+      box.style.right = pos.includes('right') ? '24px' : 'auto';
+      box.style.transform = pos === 'center' ? 'translate(-50%, 50%)' : 'none';
+      const tp = fmtTimeParts(new Date());
+      box.innerHTML = '<div style="font-size:54px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums">' + tp.h + ':' + tp.m + '</div><div style="font-size:13px;opacity:0.8;margin-top:4px">' + esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})) + '</div>';
+    }
+    function exitPhotoFrame() { CFG.photoFrameMode = false; saveCfg(); applyTheme(); }
+
+    function updateClock() {
+      const now = new Date();
+      const card = document.getElementById('clockCard');
+      if (card) card.innerHTML = renderClockFace(now);
+      renderGlanceStrip();
+      const cur = weatherData && weatherData.current;
+      const topChip = document.getElementById('weatherTopChip');
+      if (topChip) topChip.textContent = cur ? (weatherEmoji(cur.weather_code) + ' ' + Math.round(cur.temperature_2m) + unitSuffix()) : '';
+      if (CFG.photoFrameMode) renderPhotoFrameOverlay();
+      if (now.getSeconds() === 0) {
+        applyTheme();
+        if (CFG.wellnessRemindersEnabled && isInHourWindow(now.getHours(), Number(CFG.wellnessStartHour||9), Number(CFG.wellnessEndHour||21))) {
+          if ((Date.now() - lastWellnessAt) >= Number(CFG.wellnessIntervalMinutes||60) * 60000) {
+            lastWellnessAt = Date.now();
+            const msgs = [];
+            if (CFG.wellnessWaterEnabled) msgs.push('Drink a glass of water');
+            if (CFG.wellnessStretchEnabled) msgs.push('Stand up and stretch');
+            if (CFG.wellnessPostureEnabled) msgs.push('Relax shoulders & posture');
+            if (CFG.wellnessEyesEnabled) msgs.push('Rest eyes 20 seconds');
+            const body = CFG.wellnessCustomText || msgs[Math.floor(Math.random()*Math.max(1,msgs.length))] || 'Take a quick break';
+            showAlert('WELLNESS REMINDER', 'Quick Desk Reset', body, null, null);
+          }
+        }
+      }
+    }
+
+    function restartAutoCycle() {
+      if (cycleTimer) { clearInterval(cycleTimer); cycleTimer = null; }
+      if (!CFG.autoCycleTabs) return;
+      const ms = Math.max(10, Number(CFG.autoCycleSeconds) || 60) * 1000;
+      cycleTimer = setInterval(() => {
+        if (CFG.clockFullscreen || document.getElementById('settingsBg').classList.contains('open')) return;
+        const vt = visibleTabs();
+        if (vt.length < 2) return;
+        const idx = vt.findIndex(t => t.id === activeTab);
+        activeTab = vt[(idx + 1) % vt.length].id;
+        renderTabs(); renderPanel();
+      }, ms);
+    }
+
+    function restartWeatherTimer() {
+      if (weatherTimer) clearInterval(weatherTimer);
+      const mins = Math.max(10, Number(CFG.weatherRefreshMinutes) || 30);
+      weatherTimer = setInterval(refreshWeather, mins * 60000);
     }
 
     async function refreshWeather() {
       try {
         const unitParam = CFG.tempUnit === 'fahrenheit' ? '&temperature_unit=fahrenheit' : '';
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CFG.location.latitude + '&longitude=' + CFG.location.longitude + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto' + unitParam;
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + CFG.location.latitude + '&longitude=' + CFG.location.longitude +
+          '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code' +
+          '&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto' + unitParam;
         const res = await fetch(url);
         weatherData = await res.json();
-        const u = CFG.tempUnit === 'fahrenheit' ? '°F' : '°C';
-        document.getElementById('heroTemp').textContent = Math.round(weatherData.current.temperature_2m) + u;
-        document.getElementById('conditionLine').textContent = CFG.location.name + ' · Humidity ' + weatherData.current.relative_humidity_2m + '%';
-        document.getElementById('updatedLabel').textContent = '· Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-        if (activeTab === 'weather') renderPanel();
+        document.getElementById('updatedLabel').textContent = '· Updated ' + new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+        try {
+          const aqRes = await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + CFG.location.latitude + '&longitude=' + CFG.location.longitude + '&current=us_aqi,pm2_5,pm10,uv_index');
+          aqiData = await aqRes.json();
+        } catch {}
+        updateClock();
+        if (activeTab === 'weather' || activeTab === 'aqi') renderPanel();
       } catch {
         document.getElementById('updatedLabel').textContent = '· Offline';
       }
     }
 
-    document.getElementById('cityLabel').textContent = CFG.location.name;
-    if (CFG.deskNotePinned && CFG.deskNoteText) {
-      const nb = document.getElementById('noteBanner');
-      nb.style.display = 'block';
-      nb.textContent = CFG.deskNoteText;
+    async function syncHomeAssistant() {
+      if (!CFG.haUrl || !CFG.haToken) { toast('Enter HA URL and Token first'); return; }
+      try {
+        const base = CFG.haUrl.replace(/\/+$/, '');
+        let ok = 0;
+        for (let i = 0; i < CFG.haEntities.length; i++) {
+          const ent = CFG.haEntities[i];
+          const res = await fetch(base + '/api/states/' + encodeURIComponent(ent.entityId), { headers: { 'Authorization': 'Bearer ' + CFG.haToken } });
+          if (res.ok) {
+            const j = await res.json();
+            if (ent.kind === 'sensor') ent.value = j.state;
+            else ent.isOn = j.state === 'on' || j.state === 'playing' || j.state === 'open';
+            ok++;
+          }
+        }
+        saveCfg();
+        if (activeTab === 'smarthome') renderPanel();
+        toast('Synced ' + ok + '/' + CFG.haEntities.length + ' entities');
+      } catch {
+        toast('Could not reach Home Assistant');
+      }
     }
-    renderTabs(); renderPanel(); updateClock(); refreshWeather();
+
+    /* ============ SETTINGS DRAWER (8 FULL TABS) ============ */
+    const SETTINGS_TABS = [
+      { id:'themes', label:'Themes' },
+      { id:'weather', label:'Weather' },
+      { id:'printers', label:'Printers' },
+      { id:'agenda', label:'Agenda' },
+      { id:'home', label:'Home' },
+      { id:'desk', label:'Desk' },
+      { id:'panels', label:'Panels & Alerts' },
+      { id:'display', label:'Display' },
+    ];
+
+    function openSettings(tab) {
+      if (tab) settingsTab = tab;
+      document.getElementById('settingsBg').classList.add('open');
+      renderSettings();
+    }
+    function closeSettings() {
+      document.getElementById('settingsBg').classList.remove('open');
+      applyTheme(); renderTabs(); renderPanel(); updateClock(); restartAutoCycle();
+    }
+
+    function swRow(label, val, actionJs) {
+      return '<div class="toggle-row"><span>' + esc(label) + '</span><button class="pill-switch ' + (val ? 'on' : '') + '" onclick="' + actionJs + '">' + (val ? 'ON' : 'OFF') + '</button></div>';
+    }
+
+    function renderSettings() {
+      document.getElementById('settingsTabs').innerHTML = SETTINGS_TABS.map(t =>
+        '<button class="tab ' + (settingsTab===t.id?'active':'') + '" onclick="settingsTab=\'' + t.id + '\';renderSettings()">' + esc(t.label) + '</button>'
+      ).join('');
+      const body = document.getElementById('settingsBody');
+
+      if (settingsTab === 'themes') {
+        body.innerHTML =
+          '<div><div class="sec-title">Color Palette</div><div class="swatch-grid">' +
+            Object.keys(PALETTES).map(k => '<button class="swatch-btn ' + (CFG.tabletPalette===k?'active':'') + '" onclick="CFG.tabletPalette=\'' + k + '\';saveCfg();applyTheme();renderSettings()"><span class="swatch-dot" style="background:' + PALETTES[k].dot + '"></span>' + PALETTES[k].label + '</button>').join('') +
+          '</div></div>' +
+          '<div><div class="sec-title">Clock Face (All 16)</div><div class="chip-grid">' +
+            CLOCK_FACES.map(f => '<button class="chip-btn ' + (CFG.clockTheme===f.id?'active':'') + '" onclick="CFG.clockTheme=\'' + f.id + '\';saveCfg();updateClock();renderSettings()">' + esc(f.label) + '</button>').join('') +
+          '</div></div>' +
+          '<div><div class="sec-title">Clock Typography</div><div class="chip-grid">' +
+            [['condensed','Condensed'],['geometric','Geometric'],['mono','Mono'],['serif','Serif']].map(f => '<button class="chip-btn ' + (CFG.clockFont===f[0]?'active':'') + '" onclick="CFG.clockFont=\'' + f[0] + '\';saveCfg();applyTheme();updateClock();renderSettings()">' + f[1] + '</button>').join('') +
+          '</div></div>' +
+          '<div class="grid2">' +
+            swRow('Dark Mode', effectiveDark(), 'CFG.tabletDarkMode=!effectiveDark();saveCfg();applyTheme();renderSettings()') +
+            swRow('24-Hour Clock', CFG.use24Hour, 'CFG.use24Hour=!CFG.use24Hour;saveCfg();updateClock();renderSettings()') +
+            swRow('Weather-Reactive Art', CFG.weatherReactiveArt, 'CFG.weatherReactiveArt=!CFG.weatherReactiveArt;saveCfg();updateClock();renderSettings()') +
+            swRow('Fullscreen Clock Only', CFG.clockFullscreen, 'CFG.clockFullscreen=!CFG.clockFullscreen;saveCfg();applyTheme();updateClock();renderSettings()') +
+            swRow('Fullscreen Telemetry', CFG.showFullscreenTelemetry, 'CFG.showFullscreenTelemetry=!CFG.showFullscreenTelemetry;saveCfg();updateClock();renderSettings()') +
+            swRow('Gallery Mode', CFG.galleryMode, 'CFG.galleryMode=!CFG.galleryMode;saveCfg();applyTheme();renderSettings()') +
+            swRow('Show Top Status Strip', CFG.showStatusStrip, 'CFG.showStatusStrip=!CFG.showStatusStrip;saveCfg();applyTheme();renderSettings()') +
+            swRow('Show Bottom Glance Strip', CFG.showWorldClock, 'CFG.showWorldClock=!CFG.showWorldClock;saveCfg();applyTheme();renderSettings()') +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">World Clock Cities</div>' +
+            (CFG.worldClockCities || []).map((c, i) => '<div class="row" style="padding:8px 10px"><span><strong>' + esc(c.label) + '</strong> <span class="muted">' + esc(c.timezone) + '</span></span><button class="btn sm danger" onclick="CFG.worldClockCities.splice(' + i + ',1);saveCfg();renderGlanceStrip();renderSettings()">Remove</button></div>').join('') +
+            '<div class="field-row"><select id="wcPreset" class="sel">' + WORLD_PRESETS.map((p,i)=>'<option value="' + i + '">' + esc(p.label) + ' (' + esc(p.timezone) + ')</option>').join('') + '</select><button class="btn primary" onclick="addWcPreset()">+ Add City</button></div>' +
+          '</div>';
+      } else if (settingsTab === 'weather') {
+        body.innerHTML =
+          '<div class="sub-card"><div class="sec-title">Search Live City (Open-Meteo)</div>' +
+            '<div class="field-row"><input id="citySearchInp" class="inp" placeholder="Search any city (e.g. Toronto, Austin, Mumbai)" onkeydown="if(event.key===\'Enter\')searchCity()"/><button class="btn primary" onclick="searchCity()">Search</button></div>' +
+            (searchStatus ? '<div class="muted">' + esc(searchStatus) + '</div>' : '') +
+            cityResults.map((r, i) => '<div class="row" style="padding:8px 10px"><span><strong>' + esc(r.name) + '</strong> <span class="muted">' + esc([r.region,r.country].filter(Boolean).join(', ')) + '</span></span><button class="btn sm primary" onclick="pickCityResult(' + i + ')">Select</button></div>').join('') +
+          '</div>' +
+          '<div><div class="sec-title">Quick Cities</div><div class="chip-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
+            PRESET_CITIES.map((c, i) => '<button class="chip-btn ' + (CFG.location.name===c.name?'active':'') + '" onclick="pickPresetCity(' + i + ')">' + esc(c.name) + '</button>').join('') +
+          '</div></div>' +
+          '<div class="grid2">' +
+            '<div class="sub-card"><span class="inp-label">Temperature Unit</span><div class="field-row"><button class="btn sm ' + (CFG.tempUnit==='celsius'?'primary':'') + '" onclick="CFG.tempUnit=\'celsius\';saveCfg();refreshWeather();renderSettings()">°C Celsius</button><button class="btn sm ' + (CFG.tempUnit==='fahrenheit'?'primary':'') + '" onclick="CFG.tempUnit=\'fahrenheit\';saveCfg();refreshWeather();renderSettings()">°F Fahrenheit</button></div></div>' +
+            '<div class="sub-card"><span class="inp-label">Wind Unit</span><div class="field-row"><button class="btn sm ' + (CFG.windUnit==='kmh'?'primary':'') + '" onclick="CFG.windUnit=\'kmh\';saveCfg();updateClock();renderSettings()">km/h</button><button class="btn sm ' + (CFG.windUnit==='mph'?'primary':'') + '" onclick="CFG.windUnit=\'mph\';saveCfg();updateClock();renderSettings()">mph</button></div></div>' +
+          '</div>' +
+          '<div class="sub-card"><span class="inp-label">Auto-Refresh Interval</span><div class="field-row">' +
+            [15,30,60].map(m => '<button class="btn sm ' + (CFG.weatherRefreshMinutes===m?'primary':'') + '" onclick="CFG.weatherRefreshMinutes=' + m + ';saveCfg();restartWeatherTimer();renderSettings()">' + m + ' min</button>').join('') +
+            '<button class="btn sm" style="margin-left:auto" onclick="refreshWeather();toast(\'Refreshing weather...\')">↻ Sync Now</button>' +
+          '</div></div>' +
+          '<div class="grid2">' +
+            swRow('Show Hourly Strip', CFG.showHourly, 'CFG.showHourly=!CFG.showHourly;saveCfg();renderPanel();renderSettings()') +
+            swRow('Show 7-Day Forecast', CFG.showForecast, 'CFG.showForecast=!CFG.showForecast;saveCfg();renderPanel();renderSettings()') +
+            swRow('Show Feels Like', CFG.showFeelsLike, 'CFG.showFeelsLike=!CFG.showFeelsLike;saveCfg();renderPanel();renderSettings()') +
+          '</div>';
+      } else if (settingsTab === 'printers') {
+        const ps = CFG.printers || [];
+        body.innerHTML =
+          '<div class="grid2">' +
+            swRow('Auto-Switch on Print', CFG.autoSwitchPrintersOnPrint, 'CFG.autoSwitchPrintersOnPrint=!CFG.autoSwitchPrintersOnPrint;saveCfg();renderSettings()') +
+            swRow('Print Alert Popups', CFG.showPrintAlerts, 'CFG.showPrintAlerts=!CFG.showPrintAlerts;saveCfg();renderSettings()') +
+          '</div>' +
+          '<div class="sub-card"><span class="inp-label">Printer Telemetry Refresh (seconds)</span><input type="number" min="10" max="300" class="inp" value="' + esc(CFG.printerRefreshSeconds||60) + '" onchange="CFG.printerRefreshSeconds=Math.max(10,parseInt(this.value,10)||60);saveCfg()"/></div>' +
+          ps.map((p, i) =>
+            '<div class="sub-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Printer #' + (i+1) + ': ' + esc(p.name) + '</strong><div style="display:flex;gap:6px"><button class="pill-switch ' + (p.enabled?'on':'') + '" onclick="CFG.printers[' + i + '].enabled=!CFG.printers[' + i + '].enabled;saveCfg();renderSettings()">' + (p.enabled?'ON':'OFF') + '</button><button class="btn sm danger" onclick="CFG.printers.splice(' + i + ',1);saveCfg();renderSettings()">Delete</button></div></div>' +
+              '<div class="field-row"><input class="inp" placeholder="Printer Name" value="' + esc(p.name) + '" onchange="CFG.printers[' + i + '].name=this.value;saveCfg()"/><select class="sel inp-sm" onchange="CFG.printers[' + i + '].model=this.value;saveCfg()">' + PRINTER_MODELS.map(m => '<option value="' + m + '" ' + (p.model===m?'selected':'') + '>' + m + '</option>').join('') + '</select></div>' +
+              '<div class="field-row"><input class="inp" placeholder="LAN IP (e.g. 192.168.1.42)" value="' + esc(p.ip||'') + '" onchange="CFG.printers[' + i + '].ip=this.value;saveCfg()"/><input class="inp" placeholder="Serial Number" value="' + esc(p.serial||'') + '" onchange="CFG.printers[' + i + '].serial=this.value;saveCfg()"/></div>' +
+              '<div class="field-row"><input class="inp" type="' + (showSecrets['p'+i]?'text':'password') + '" placeholder="LAN Access Code" value="' + esc(p.accessCode||'') + '" onchange="CFG.printers[' + i + '].accessCode=this.value;saveCfg()"/><button class="btn sm" onclick="showSecrets.p' + i + '=!showSecrets.p' + i + ';renderSettings()">' + (showSecrets['p'+i]?'Hide':'Show') + '</button></div>' +
+            '</div>'
+          ).join('') +
+          (ps.length < 4 ? '<button class="btn primary" onclick="addPrinter()">+ Add 3D Printer (Max 4)</button>' : '<div class="muted">Maximum 4 printers configured.</div>');
+      } else if (settingsTab === 'agenda') {
+        const evs = CFG.calendarEvents || [];
+        body.innerHTML =
+          evs.map((e, i) =>
+            '<div class="sub-card">' +
+              '<div class="field-row"><input class="inp" placeholder="Event title" value="' + esc(e.title) + '" onchange="CFG.calendarEvents[' + i + '].title=this.value;saveCfg();renderGlanceStrip()"/><button class="btn sm danger" onclick="CFG.calendarEvents.splice(' + i + ',1);saveCfg();renderGlanceStrip();renderSettings()">Delete</button></div>' +
+              '<div class="field-row"><input class="inp inp-sm" placeholder="09:30" value="' + esc(e.startTime) + '" onchange="CFG.calendarEvents[' + i + '].startTime=this.value;saveCfg()"/><input class="inp inp-sm" placeholder="10:00" value="' + esc(e.endTime||'') + '" onchange="CFG.calendarEvents[' + i + '].endTime=this.value;saveCfg()"/><input class="inp" placeholder="Location" value="' + esc(e.location||'') + '" onchange="CFG.calendarEvents[' + i + '].location=this.value;saveCfg()"/></div>' +
+            '</div>'
+          ).join('') +
+          '<div class="sub-card"><div class="sec-title">Add New Event</div>' +
+            '<div class="field-row"><input id="evTitle" class="inp" placeholder="Meeting / Task title"/><input id="evStart" class="inp inp-sm" placeholder="14:00"/><input id="evEnd" class="inp inp-sm" placeholder="14:30"/><input id="evLoc" class="inp" placeholder="Location (optional)"/><button class="btn primary" onclick="addAgendaEvent()">+ Add</button></div>' +
+          '</div>';
+      } else if (settingsTab === 'home') {
+        body.innerHTML =
+          '<div class="sub-card"><div class="sec-title">Home Assistant Connection</div>' +
+            '<input class="inp" placeholder="http://homeassistant.local:8123" value="' + esc(CFG.haUrl||'') + '" onchange="CFG.haUrl=this.value;saveCfg()"/>' +
+            '<div class="field-row"><input class="inp" type="' + (showSecrets.ha?'text':'password') + '" placeholder="Long-Lived Access Token" value="' + esc(CFG.haToken||'') + '" onchange="CFG.haToken=this.value;saveCfg()"/><button class="btn sm" onclick="showSecrets.ha=!showSecrets.ha;renderSettings()">' + (showSecrets.ha?'Hide':'Show') + '</button><button class="btn primary" onclick="syncHomeAssistant()">Sync Live</button></div>' +
+          '</div>' +
+          (CFG.haEntities || []).map((e, i) =>
+            '<div class="sub-card"><div class="field-row"><input class="inp" placeholder="Label" value="' + esc(e.label) + '" onchange="CFG.haEntities[' + i + '].label=this.value;saveCfg()"/><input class="inp" placeholder="entity_id" value="' + esc(e.entityId) + '" onchange="CFG.haEntities[' + i + '].entityId=this.value;saveCfg()"/><select class="sel inp-sm" onchange="CFG.haEntities[' + i + '].kind=this.value;saveCfg();renderSettings()"><option value="toggle" ' + (e.kind==='toggle'?'selected':'') + '>Toggle</option><option value="sensor" ' + (e.kind==='sensor'?'selected':'') + '>Sensor</option></select><button class="btn sm danger" onclick="CFG.haEntities.splice(' + i + ',1);saveCfg();renderSettings()">×</button></div>' +
+            (e.kind === 'sensor' ? '<div class="field-row"><input class="inp" placeholder="Value" value="' + esc(e.value||'') + '" onchange="CFG.haEntities[' + i + '].value=this.value;saveCfg()"/><input class="inp inp-sm" placeholder="Unit" value="' + esc(e.unit||'') + '" onchange="CFG.haEntities[' + i + '].unit=this.value;saveCfg()"/></div>' : '') +
+            '</div>'
+          ).join('') +
+          '<button class="btn primary" onclick="addHaEntity()">+ Add Entity</button>';
+      } else if (settingsTab === 'desk') {
+        body.innerHTML =
+          '<div class="sub-card"><div class="sec-title">Quick Desk Note Banner</div>' +
+            '<div class="field-row"><input id="noteInp" class="inp" value="' + esc(CFG.deskNoteText||'') + '" placeholder="e.g. Back at 3:30 PM · Pick up print"/><button class="btn primary" onclick="CFG.deskNoteText=document.getElementById(\'noteInp\').value;CFG.deskNotePinned=Boolean(CFG.deskNoteText);saveCfg();applyTheme();toast(\'Note pinned\')">Pin Note</button><button class="btn" onclick="clearNote();renderSettings()">Clear</button></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Giant Sticky Desk Sign</div>' +
+            '<div class="field-row"><input class="inp" placeholder="Big Title" value="' + esc(CFG.giantStickyTitle||'') + '" onchange="CFG.giantStickyTitle=this.value;saveCfg()"/><input class="inp" placeholder="Subtitle" value="' + esc(CFG.giantStickySubtitle||'') + '" onchange="CFG.giantStickySubtitle=this.value;saveCfg()"/></div>' +
+            '<div class="field-row">' +
+              ['IN A MEETING','DEEP FOCUS','ON A CALL','BE RIGHT BACK'].map(p => '<button class="btn sm" onclick="CFG.giantStickyTitle=\'' + p + '\';CFG.giantStickyActive=true;saveCfg();applyTheme();closeSettings()">' + p + '</button>').join('') +
+              '<button class="btn primary" onclick="CFG.giantStickyActive=true;saveCfg();applyTheme();closeSettings()">Show Fullscreen Sign</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Desk Tasks (' + CFG.deskTasks.length + '/8)</div>' +
+            CFG.deskTasks.map((t, i) => '<div class="row" style="padding:7px 10px"><span>' + esc(t.text) + '</span><button class="btn sm danger" onclick="CFG.deskTasks.splice(' + i + ',1);saveCfg();renderSettings()">Remove</button></div>').join('') +
+            '<div class="field-row"><input id="taskInp" class="inp" placeholder="Add new task"/><button class="btn primary" onclick="addTask()">Add</button></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Daily Habits (' + CFG.deskHabits.length + '/5)</div>' +
+            CFG.deskHabits.map((h, i) => '<div class="row" style="padding:7px 10px"><span>' + esc(h.name) + '</span><button class="btn sm danger" onclick="CFG.deskHabits.splice(' + i + ',1);saveCfg();renderSettings()">Remove</button></div>').join('') +
+            '<div class="field-row"><input id="habitInp" class="inp" placeholder="Add new habit"/><button class="btn primary" onclick="addHabit()">Add</button></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Focus Timer & Quote</div>' +
+            '<div class="field-row"><div style="flex:1"><span class="inp-label">Focus Work (min)</span><input type="number" min="5" max="120" class="inp" style="width:100%" value="' + (CFG.focusMinutes||25) + '" onchange="CFG.focusMinutes=Math.max(5,parseInt(this.value,10)||25);setFocusMode(\'work\');saveCfg()"/></div><div style="flex:1"><span class="inp-label">Break (min)</span><input type="number" min="1" max="30" class="inp" style="width:100%" value="' + (CFG.focusBreakMinutes||5) + '" onchange="CFG.focusBreakMinutes=Math.max(1,parseInt(this.value,10)||5);saveCfg()"/></div></div>' +
+            swRow('Focus Complete Popup', CFG.showFocusPopup, 'CFG.showFocusPopup=!CFG.showFocusPopup;saveCfg();renderSettings()') +
+            '<span class="inp-label" style="margin-top:4px">Quote Category</span><div class="chip-grid">' +
+              [['stoic','Stoic'],['word','Word'],['literary','Literary'],['custom','Custom']].map(c => '<button class="chip-btn ' + (CFG.quoteCategory===c[0]?'active':'') + '" onclick="CFG.quoteCategory=\'' + c[0] + '\';saveCfg();renderSettings()">' + c[1] + '</button>').join('') +
+            '</div>' +
+            (CFG.quoteCategory==='custom' ? '<input class="inp" placeholder="Your custom quote" value="' + esc(CFG.customQuoteText||'') + '" onchange="CFG.customQuoteText=this.value;saveCfg()"/><input class="inp" placeholder="Author" value="' + esc(CFG.customQuoteAuthor||'') + '" onchange="CFG.customQuoteAuthor=this.value;saveCfg()"/>' : '') +
+          '</div>';
+      } else if (settingsTab === 'panels') {
+        body.innerHTML =
+          '<div class="sub-card"><div class="sec-title">Visible Right-Side Panels</div><div class="grid2">' +
+            ALL_TABS.filter(t => !t.lock).map(t => swRow(t.label, CFG.enabledTabs[t.id]!==false, 'CFG.enabledTabs.' + t.id + '=!(CFG.enabledTabs.' + t.id + '!==false);saveCfg();renderTabs();renderSettings()')).join('') +
+          '</div></div>' +
+          '<div class="sub-card"><div class="sec-title">Default Panel & Auto-Cycle</div>' +
+            '<select class="sel" onchange="CFG.defaultRightPanel=this.value;activeTab=this.value;saveCfg();renderTabs();renderPanel()">' + ALL_TABS.map(t => '<option value="' + t.id + '" ' + (CFG.defaultRightPanel===t.id?'selected':'') + '>' + esc(t.label) + '</option>').join('') + '</select>' +
+            swRow('Auto-Cycle Panels', CFG.autoCycleTabs, 'CFG.autoCycleTabs=!CFG.autoCycleTabs;saveCfg();restartAutoCycle();applyTheme();renderSettings()') +
+            '<div class="field-row"><span class="muted">Cycle interval (seconds)</span><input type="number" min="15" max="300" class="inp inp-sm" value="' + (CFG.autoCycleSeconds||60) + '" onchange="CFG.autoCycleSeconds=Math.max(15,parseInt(this.value,10)||60);saveCfg();restartAutoCycle()"/></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Notifications & Privacy</div><div class="grid2">' +
+            swRow('Alerts Enabled', CFG.notificationsEnabled, 'CFG.notificationsEnabled=!CFG.notificationsEnabled;saveCfg();renderSettings()') +
+            swRow('Privacy Mode (Hide Body)', CFG.notificationsPrivacyMode, 'CFG.notificationsPrivacyMode=!CFG.notificationsPrivacyMode;saveCfg();renderSettings()') +
+            swRow('Block OTP Codes', CFG.notificationsBlockOtp, 'CFG.notificationsBlockOtp=!CFG.notificationsBlockOtp;saveCfg();renderSettings()') +
+            swRow('Do Not Disturb', CFG.notificationsDnd, 'CFG.notificationsDnd=!CFG.notificationsDnd;saveCfg();renderSettings()') +
+            swRow('Show Battery Status', CFG.showPhoneBattery, 'CFG.showPhoneBattery=!CFG.showPhoneBattery;saveCfg();updateBatteryUi();renderSettings()') +
+            swRow('Battery Full Alert', CFG.phoneBatteryFullAlert, 'CFG.phoneBatteryFullAlert=!CFG.phoneBatteryFullAlert;saveCfg();renderSettings()') +
+            swRow('Battery Low Alert', CFG.phoneBatteryLowAlert, 'CFG.phoneBatteryLowAlert=!CFG.phoneBatteryLowAlert;saveCfg();renderSettings()') +
+            swRow('Call / Meeting Popups', CFG.showCallOverlay, 'CFG.showCallOverlay=!CFG.showCallOverlay;saveCfg();renderSettings()') +
+          '</div>' +
+          '<div class="field-row"><div style="flex:1"><span class="inp-label">Popup Secs</span><input type="number" min="4" max="60" class="inp" style="width:100%" value="' + (CFG.popupDurationSeconds||10) + '" onchange="CFG.popupDurationSeconds=Math.max(4,parseInt(this.value,10)||10);saveCfg()"/></div><div style="flex:1"><span class="inp-label">Low Bat %</span><input type="number" min="5" max="50" class="inp" style="width:100%" value="' + (CFG.phoneBatteryLowThreshold||15) + '" onchange="CFG.phoneBatteryLowThreshold=Math.max(5,parseInt(this.value,10)||15);saveCfg()"/></div><div style="flex:1"><span class="inp-label">Webhook Port</span><input type="number" min="1024" max="65535" class="inp" style="width:100%" value="' + (CFG.webSettingsPort||8088) + '" onchange="CFG.webSettingsPort=parseInt(this.value,10)||8088;saveCfg()"/></div></div></div>' +
+          '<div class="sub-card"><div class="sec-title">Wellness Reminders</div>' +
+            swRow('Enable Wellness Reminders', CFG.wellnessRemindersEnabled, 'CFG.wellnessRemindersEnabled=!CFG.wellnessRemindersEnabled;saveCfg();renderSettings()') +
+            '<div class="grid2">' +
+              swRow('Drink Water', CFG.wellnessWaterEnabled, 'CFG.wellnessWaterEnabled=!CFG.wellnessWaterEnabled;saveCfg();renderSettings()') +
+              swRow('Stretch Break', CFG.wellnessStretchEnabled, 'CFG.wellnessStretchEnabled=!CFG.wellnessStretchEnabled;saveCfg();renderSettings()') +
+              swRow('Posture Check', CFG.wellnessPostureEnabled, 'CFG.wellnessPostureEnabled=!CFG.wellnessPostureEnabled;saveCfg();renderSettings()') +
+              swRow('20-20-20 Eyes', CFG.wellnessEyesEnabled, 'CFG.wellnessEyesEnabled=!CFG.wellnessEyesEnabled;saveCfg();renderSettings()') +
+            '</div>' +
+            '<div class="field-row"><div style="flex:1"><span class="inp-label">Every (min)</span><input type="number" min="15" max="240" class="inp" style="width:100%" value="' + (CFG.wellnessIntervalMinutes||60) + '" onchange="CFG.wellnessIntervalMinutes=Math.max(15,parseInt(this.value,10)||60);saveCfg()"/></div><div style="flex:1"><span class="inp-label">Start Hr</span><input type="number" min="0" max="23" class="inp" style="width:100%" value="' + (CFG.wellnessStartHour??9) + '" onchange="CFG.wellnessStartHour=parseInt(this.value,10)||9;saveCfg()"/></div><div style="flex:1"><span class="inp-label">End Hr</span><input type="number" min="0" max="23" class="inp" style="width:100%" value="' + (CFG.wellnessEndHour??21) + '" onchange="CFG.wellnessEndHour=parseInt(this.value,10)||21;saveCfg()"/></div></div>' +
+            '<input class="inp" placeholder="Optional custom wellness message" value="' + esc(CFG.wellnessCustomText||'') + '" onchange="CFG.wellnessCustomText=this.value;saveCfg()"/>' +
+          '</div>';
+      } else if (settingsTab === 'display') {
+        body.innerHTML =
+          '<div class="sub-card"><div class="sec-title">Screen Brightness & Orientation</div>' +
+            '<div class="slider-wrap"><span>☀</span><input type="range" min="20" max="100" value="' + (CFG.tabletBrightness??100) + '" oninput="CFG.tabletBrightness=parseInt(this.value,10);document.getElementById(\'brVal\').textContent=this.value+\'%\';saveCfg();applyTheme()"/><strong id="brVal">' + (CFG.tabletBrightness??100) + '%</strong></div>' +
+            '<div class="field-row"><button class="btn ' + ((CFG.tabletOrientation||'landscape')==='landscape'?'primary':'') + '" style="flex:1" onclick="CFG.tabletOrientation=\'landscape\';saveCfg();applyTheme();renderSettings()">Landscape</button><button class="btn ' + (CFG.tabletOrientation==='portrait'?'primary':'') + '" style="flex:1" onclick="CFG.tabletOrientation=\'portrait\';saveCfg();applyTheme();renderSettings()">Portrait</button></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Night Schedule & Auto-Dim</div>' +
+            swRow('Auto Night Schedule', CFG.nightScheduleMode==='auto', 'CFG.nightScheduleMode=CFG.nightScheduleMode===\'auto\'?\'manual\':\'auto\';saveCfg();applyTheme();renderSettings()') +
+            '<div class="grid2">' +
+              swRow('Auto Dark Mode at Night', CFG.autoNightInvert, 'CFG.autoNightInvert=!CFG.autoNightInvert;saveCfg();applyTheme();renderSettings()') +
+              swRow('Auto Dim at Night', CFG.autoFrontlightDim, 'CFG.autoFrontlightDim=!CFG.autoFrontlightDim;saveCfg();applyTheme();renderSettings()') +
+            '</div>' +
+            '<div class="field-row"><div style="flex:1"><span class="inp-label">Night Start (0-23)</span><input type="number" min="0" max="23" class="inp" style="width:100%" value="' + (CFG.nightStartHour??22) + '" onchange="CFG.nightStartHour=parseInt(this.value,10);saveCfg();applyTheme()"/></div><div style="flex:1"><span class="inp-label">Night End (0-23)</span><input type="number" min="0" max="23" class="inp" style="width:100%" value="' + (CFG.nightEndHour??6) + '" onchange="CFG.nightEndHour=parseInt(this.value,10);saveCfg();applyTheme()"/></div><div style="flex:1"><span class="inp-label">Night Dim %</span><input type="number" min="15" max="100" class="inp" style="width:100%" value="' + (CFG.nightFrontlight??35) + '" onchange="CFG.nightFrontlight=parseInt(this.value,10)||35;saveCfg();applyTheme()"/></div></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Battery Saver Schedule</div>' +
+            swRow('Auto Battery Saver', CFG.batterySaverMode==='auto', 'CFG.batterySaverMode=CFG.batterySaverMode===\'auto\'?\'manual\':\'auto\';saveCfg();applyTheme();renderSettings()') +
+            swRow('Saver at Night', CFG.batterySaverAtNight, 'CFG.batterySaverAtNight=!CFG.batterySaverAtNight;saveCfg();applyTheme();renderSettings()') +
+            '<div class="field-row"><span class="muted">Threshold %</span><input type="number" min="5" max="60" class="inp inp-sm" value="' + (CFG.batterySaverThreshold??20) + '" onchange="CFG.batterySaverThreshold=parseInt(this.value,10)||20;saveCfg();applyTheme()"/></div>' +
+          '</div>' +
+          '<div class="sub-card"><div class="sec-title">Art / Photo Frame Mode</div>' +
+            '<div class="chip-grid">' +
+              [['fuji','Mount Fuji'],['bauhaus','Bauhaus'],['botanical','Botanical'],['architecture','Architecture']].map(a => '<button class="chip-btn ' + (CFG.artFramePreset===a[0]?'active':'') + '" onclick="CFG.artFramePreset=\'' + a[0] + '\';saveCfg();renderSettings()">' + a[1] + '</button>').join('') +
+            '</div>' +
+            '<div class="field-row"><input class="inp" placeholder="Frame caption" value="' + esc(CFG.artFrameCaption||'') + '" onchange="CFG.artFrameCaption=this.value;saveCfg()"/><select class="sel inp-sm" onchange="CFG.artFrameClockPosition=this.value;saveCfg()"><option value="bottom-right" ' + (CFG.artFrameClockPosition==='bottom-right'?'selected':'') + '>Bot Right</option><option value="bottom-left" ' + (CFG.artFrameClockPosition==='bottom-left'?'selected':'') + '>Bot Left</option><option value="top-left" ' + (CFG.artFrameClockPosition==='top-left'?'selected':'') + '>Top Left</option><option value="center" ' + (CFG.artFrameClockPosition==='center'?'selected':'') + '>Center</option></select></div>' +
+            '<div class="field-row">' + swRow('Show Clock on Art', CFG.photoFrameShowClock, 'CFG.photoFrameShowClock=!CFG.photoFrameShowClock;saveCfg();renderSettings()') + '<button class="btn primary" onclick="CFG.photoFrameMode=true;saveCfg();applyTheme();closeSettings()">Launch Art Frame</button></div>' +
+          '</div>' +
+          '<div class="row"><div><strong>Reset All Settings</strong><div class="muted">Restore the default config built into this APK</div></div><button class="btn danger" onclick="localStorage.removeItem(STORAGE_KEY);CFG=loadCfg();applyTheme();renderTabs();renderPanel();updateClock();refreshWeather();restartAutoCycle();renderSettings();toast(\'Settings reset\')">Reset</button></div>';
+      }
+    }
+
+    function addWcPreset() {
+      const idx = parseInt(document.getElementById('wcPreset').value, 10) || 0;
+      const p = WORLD_PRESETS[idx];
+      if (!p) return;
+      CFG.worldClockCities.push(Object.assign({}, p, { id: p.id + '-' + Date.now() }));
+      saveCfg(); renderGlanceStrip(); renderSettings();
+    }
+    function addPrinter() {
+      if (CFG.printers.length >= 4) return;
+      CFG.printers.push({ id:'p-' + Date.now(), name:'Printer ' + (CFG.printers.length+1), model:'P1S', enabled:true, ip:'', serial:'', accessCode:'' });
+      saveCfg(); renderSettings();
+    }
+    function addAgendaEvent() {
+      const t = (document.getElementById('evTitle').value || '').trim();
+      if (!t) return;
+      CFG.calendarEvents.push({ id:'ev-' + Date.now(), title:t, startTime:(document.getElementById('evStart').value||'12:00').trim(), endTime:(document.getElementById('evEnd').value||'').trim(), location:(document.getElementById('evLoc').value||'').trim() });
+      saveCfg(); renderGlanceStrip(); renderSettings();
+    }
+    function addHaEntity() {
+      CFG.haEntities.push({ id:'ha-' + Date.now(), label:'New Switch', entityId:'switch.new_device', kind:'toggle', isOn:false });
+      saveCfg(); renderSettings();
+    }
+    function addTask() {
+      const inp = document.getElementById('taskInp');
+      const v = (inp.value || '').trim();
+      if (!v || CFG.deskTasks.length >= 8) return;
+      CFG.deskTasks.push({ id:'t-' + Date.now(), text:v, done:false });
+      saveCfg(); renderSettings();
+    }
+    function addHabit() {
+      const inp = document.getElementById('habitInp');
+      const v = (inp.value || '').trim();
+      if (!v || CFG.deskHabits.length >= 5) return;
+      CFG.deskHabits.push({ id:'h-' + Date.now(), name:v, todayDone:false, history:[false,false,false,false,false,false] });
+      saveCfg(); renderSettings();
+    }
+    async function searchCity() {
+      const q = (document.getElementById('citySearchInp').value || '').trim();
+      if (q.length < 2) return;
+      searchStatus = 'Searching...'; renderSettings();
+      try {
+        const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=5&language=en&format=json');
+        const data = await res.json();
+        cityResults = (data.results || []).map(x => ({ name:x.name, region:x.admin1||'', country:x.country||'', latitude:x.latitude, longitude:x.longitude, timezone:x.timezone||'auto' }));
+        searchStatus = cityResults.length ? '' : 'No cities found.';
+      } catch {
+        searchStatus = 'Search requires internet connection.';
+      }
+      renderSettings();
+    }
+    function pickCityResult(i) {
+      if (!cityResults[i]) return;
+      CFG.location = cityResults[i]; cityResults = []; searchStatus = '';
+      saveCfg(); applyTheme(); refreshWeather(); renderSettings(); toast('City set to ' + CFG.location.name);
+    }
+    function pickPresetCity(i) {
+      if (!PRESET_CITIES[i]) return;
+      CFG.location = PRESET_CITIES[i];
+      saveCfg(); applyTheme(); refreshWeather(); renderSettings(); toast('City set to ' + CFG.location.name);
+    }
+
+    // Boot
+    applyTheme(); renderTabs(); renderPanel(); updateClock(); refreshWeather(); restartAutoCycle(); restartWeatherTimer();
     setInterval(updateClock, 1000);
-    setInterval(() => { if (focusRunning && focusSec > 0) { focusSec--; if (activeTab === 'focus') renderPanel(); } }, 1000);
-    setInterval(refreshWeather, 30 * 60 * 1000);
+    setInterval(() => {
+      if (focusRunning && focusSec > 0) {
+        focusSec--;
+        if (activeTab === 'focus') renderPanel();
+        if (focusSec === 0) {
+          focusRunning = false;
+          if (CFG.showFocusPopup) showAlert('FOCUS COMPLETE', focusMode==='work'?'Sprint Finished!':'Break Over', focusMode==='work'?'Take a short stretch break.':'Ready for the next focus sprint?', 'Open Focus', 'focus');
+        }
+      }
+    }, 1000);
   </script>
 </body>
 </html>
