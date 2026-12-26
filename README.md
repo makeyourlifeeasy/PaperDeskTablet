@@ -1,6 +1,6 @@
 # PaperDesk Android Tablet App
 
-A full-color, always-on Android Tablet dashboard generated with your live PaperDesk configuration (San Francisco, ocean palette, swiss clock theme).
+A full-color, always-on Android Tablet dashboard generated with your live PaperDesk configuration (San Francisco, forest palette, bento clock theme).
 
 Includes all 16 clock faces, 5 color palettes, 11 dashboard panels, and a complete 8-tab on-tablet Settings menu (Themes, Weather, Printers, Agenda, Home Assistant, Desk/Tasks/Habits/Focus/Quote/Sticky Sign, Panels & Alerts/Wellness, Display/Night/Battery Saver/Art Frame).
 

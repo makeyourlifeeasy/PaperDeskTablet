@@ -23,9 +23,59 @@
       --warm-soft: rgba(245,158,11,0.16);
       --success: #10B981;
       --danger: #F43F5E;
-      --hero-bg: linear-gradient(155deg, #132A48 0%, #0F1A2E 56%, #13213B 100%);
+      --hero-bg: radial-gradient(ellipse 90% 60% at 50% 105%, rgba(79,124,255,0.36), rgba(16,20,32,0.78) 62%);
+      --glass-bg: rgba(10,14,22,0.58);
+      --glass-bg-img: radial-gradient(ellipse 92% 46% at 50% 108%, rgba(14,165,233,0.62) 0%, rgba(14,165,233,0.24) 36%, rgba(14,165,233,0.06) 62%, transparent 82%), radial-gradient(ellipse 70% 24% at 50% -4%, rgba(255,255,255,0.14) 0%, transparent 72%);
+      --glass-shadow: inset 0 -18px 34px -10px rgba(14,165,233,0.56), inset 0 -1.5px 2px rgba(56,189,248,0.72), inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 44px -8px rgba(14,165,233,0.44), 0 2px 18px -4px rgba(56,189,248,0.36);
+      --glass-rim: rgba(235,242,255,0.28);
+      --glass-border: rgba(180,198,255,0.16);
+      --glass-border-grad: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 38%, rgba(14,165,233,0.34) 76%, rgba(56,189,248,0.88) 100%);
+      --glass-bottom-line: linear-gradient(90deg, transparent 0%, #38BDF8 35%, #FFFFFF 50%, #38BDF8 65%, transparent 100%);
+      --widget-blur: 26px;
+      --pill-start: #FFD27A;
+      --pill-end: #FF6A1A;
+      --pill-shadow: rgba(255,126,38,0.58);
+      --orb1: #4F6EF7;
+      --orb2: #FF7A29;
+      --orb3: #0EA5E9;
+      --orb4: #7C3AED;
+      --orb-alpha: 0.56;
       --clock-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+    @keyframes orbDriftA { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(6%,8%,0) scale(1.12); } }
+    @keyframes orbDriftB { 0%,100% { transform: translate3d(0,0,0) scale(1.04); } 50% { transform: translate3d(-8%,-6%,0) scale(0.92); } }
+    @keyframes glowBreath { 0%,100% { opacity: 0.72; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.03); } }
+    @keyframes ringSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pillPulse { 0%,100% { box-shadow: 0 0 14px var(--pill-shadow); } 50% { box-shadow: 0 0 26px var(--pill-shadow); } }
+    @keyframes prHeadGlide { 0%,100% { transform: translateX(-16px); } 50% { transform: translateX(18px); } }
+    @keyframes prNozzlePulse { 0%,100% { opacity: 0.72; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.18); } }
+    @keyframes prLayerGlow { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+    .anim-pr-head { animation: prHeadGlide 3.4s ease-in-out infinite; }
+    .anim-pr-nozzle { transform-box: fill-box; transform-origin: center; animation: prNozzlePulse 1.6s ease-in-out infinite; }
+    .anim-pr-layer { animation: prLayerGlow 2.4s ease-in-out infinite; }
+    .orb-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .orb { position: absolute; border-radius: 999px; filter: blur(74px); opacity: var(--orb-alpha); will-change: transform; }
+    .orb.o1 { top:-18%; left:-8%; width:52vw; height:52vw; background: radial-gradient(circle, var(--orb1), transparent 68%); }
+    .orb.o2 { bottom:-22%; left:22%; width:48vw; height:48vw; background: radial-gradient(circle, var(--orb2), transparent 68%); }
+    .orb.o3 { top:6%; right:-12%; width:46vw; height:46vw; background: radial-gradient(circle, var(--orb3), transparent 68%); }
+    .orb.o4 { bottom:-14%; right:4%; width:36vw; height:36vw; background: radial-gradient(circle, var(--orb4), transparent 70%); }
+    body.motion-on .orb.o1, body.motion-on .orb.o4 { animation: orbDriftA 18s ease-in-out infinite; }
+    body.motion-on .orb.o2, body.motion-on .orb.o3 { animation: orbDriftB 22s ease-in-out infinite; }
+    .anim-breath { animation: glowBreath 4.2s ease-in-out infinite; }
+    .anim-spin { animation: ringSpin 24s linear infinite; transform-origin: 114px 114px; }
+    .pill-chart { display: flex; gap: 8px; height: 112px; margin-bottom: 10px; }
+    .pill-y { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 20px; font-size: 10px; color: var(--muted); text-align: right; min-width: 26px; font-variant-numeric: tabular-nums; }
+    .pill-plot { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .pill-bars { position: relative; flex: 1; display: flex; align-items: flex-end; gap: 6px; padding-bottom: 4px; }
+    .pill-grid { position: absolute; inset: 0 0 4px 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .pill-grid div { border-top: 1px dashed var(--border); width: 100%; }
+    .pill-col { position: relative; z-index: 1; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
+    .pill-track { width: 100%; max-width: 20px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-end; overflow: hidden; }
+    .pill-fill { width: 100%; border-radius: 999px; background: rgba(148,163,184,0.28); }
+    .pill-fill.active { background: linear-gradient(180deg, var(--pill-start), var(--pill-end)); box-shadow: 0 0 18px var(--pill-shadow); animation: pillPulse 2.8s ease-in-out infinite; }
+    .pill-x { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 4px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: center; }
+    .pill-x span { flex: 1; }
+    .pill-x span.active { color: var(--text); }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%; width: 100%; overflow: hidden;
@@ -36,13 +86,15 @@
       transition: background 180ms ease, color 180ms ease;
     }
     button, input, select, textarea { font-family: inherit; }
-    .app { display: flex; flex-direction: column; height: 100%; width: 100%; }
+    .app { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; width: 100%; }
 
-    /* Top Bar */
+    /* Frosted Liquid-Glass Top Bar */
     .topbar {
-      height: 46px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; gap: 8px;
-      flex-shrink: 0; background: var(--surface);
+      height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--glass-border); font-size: 13px; font-weight: 600; gap: 8px;
+      flex-shrink: 0; background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(var(--widget-blur)) saturate(165%);
+      backdrop-filter: blur(var(--widget-blur)) saturate(165%);
     }
     .topbar .left { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
     .topbar .right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -66,24 +118,35 @@
       font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
 
-    /* Main Grid */
+    /* Main Swappable Glass Grid */
     .grid {
-      flex: 1; min-height: 0; padding: 8px; display: grid; gap: 8px;
-      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      flex: 1; min-height: 0; padding: 12px 12px 24px; display: grid; gap: 14px;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
     }
+    .grid.ratio-balanced { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .grid.ratio-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr); }
+    .grid.swapped .left-col { order: 2; }
+    .grid.swapped #rightCard { order: 1; }
     .grid.clock-only { grid-template-columns: 1fr; }
     @media (orientation: portrait) {
       .grid:not(.clock-only) { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.12fr) minmax(0, 1fr); }
     }
-    .left-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 8px; }
+    .left-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 14px; order: 1; }
+    #rightCard { order: 2; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 12px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
+      position: relative; background-color: var(--glass-bg); background-image: var(--glass-bg-img); border: 0; border-radius: 30px;
+      padding: 15px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
+      -webkit-backdrop-filter: blur(var(--widget-blur)) saturate(155%);
+      backdrop-filter: blur(var(--widget-blur)) saturate(155%);
+      box-shadow: var(--glass-shadow);
     }
     .clock-card {
-      flex: 1; min-height: 0; min-width: 0; background: var(--hero-bg); border: 1px solid var(--border-strong);
-      border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column;
+      flex: 1; min-height: 0; min-width: 0; background-color: var(--glass-bg); background-image: var(--glass-bg-img); border: 0;
+      border-radius: 30px; padding: 15px 17px; display: flex; flex-direction: column;
       justify-content: space-between; position: relative; overflow: hidden;
+      -webkit-backdrop-filter: blur(var(--widget-blur)) saturate(155%);
+      backdrop-filter: blur(var(--widget-blur)) saturate(155%);
+      box-shadow: var(--glass-shadow);
       --fs-hero: 120px;
       --fs-split: 78px;
       --fs-stack: 128px;
@@ -92,6 +155,39 @@
       --dial-sz: 260px;
       --orb-sz: 320px;
     }
+    .card::after, .clock-card::after {
+      content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 2px; border-radius: 99px;
+      background: var(--glass-bottom-line); box-shadow: 0 0 18px 3px var(--accent); pointer-events: none; z-index: 19; opacity: 0.9;
+    }
+    .edge-fade-x {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .card::before, .clock-card::before, .pr-tile::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: var(--glass-border-grad);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none; z-index: 20;
+    }
+    .pr-tile {
+      position: relative; border: 0; border-radius: 22px; padding: 12px;
+      background: rgba(255,255,255,0.045); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 10px; min-height: 164px;
+    }
+    .pr-tile::before {
+      background: linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.09) 45%, rgba(255,255,255,0.04) 65%, rgba(255,255,255,0.18) 100%);
+    }
+    .pr-tele {
+      border-radius: 12px; padding: 6px 8px; background: rgba(255,255,255,0.04);
+      display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    }
+    .pr-tele-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .pr-tele-val { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+    .pr-tele-bar { width: 100%; height: 2.5px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .pr-tele-bar > div { height: 100%; border-radius: 99px; }
 
     /* Dynamic Edge-to-Edge Clock Typography */
     .cfont { font-family: var(--clock-font); font-variant-numeric: tabular-nums; }
@@ -345,7 +441,13 @@
     .toast.show { display: block; }
   </style>
 </head>
-<body>
+<body class="motion-on">
+  <div class="orb-bg" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+  </div>
   <div id="app" class="app">
     <div id="topbar" class="topbar">
       <div class="left">
@@ -359,6 +461,7 @@
       <div class="right">
         <span id="weatherTopChip" class="status-chip"></span>
         <span id="batLabel" class="status-chip" style="color:var(--success)">100%</span>
+        <button class="btn sm" id="swapBtn" title="Swap Left/Right Columns" onclick="toggleSwapCols()">⇄ Swap</button>
         <button class="btn icon" id="themeQuickBtn" title="Toggle Dark/Light" onclick="toggleDarkMode()">☾</button>
         <button class="btn icon" id="fsBtn" title="Clock Only" onclick="toggleFullscreen()">⤢</button>
         <button class="btn primary" onclick="openSettings('themes')">⚙ Settings</button>
@@ -430,7 +533,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_CFG = {"location":{"name":"San Francisco","region":"California","country":"United States","latitude":37.7749,"longitude":-122.4194,"timezone":"America/Los_Angeles"},"tempUnit":"celsius","windUnit":"kmh","use24Hour":false,"clockFont":"condensed","clockTheme":"swiss","weatherReactiveArt":true,"clockFullscreen":false,"showFullscreenTelemetry":true,"galleryMode":false,"showStatusStrip":true,"showForecast":true,"showHourly":true,"showFeelsLike":true,"weatherRefreshMinutes":30,"showWorldClock":true,"worldClockCities":[{"id":"canada-tor","label":"CANADA","timezone":"America/Toronto","offsetMinutes":-300,"dstRule":"na"},{"id":"dubai","label":"DUBAI","timezone":"Asia/Dubai","offsetMinutes":240,"dstRule":"none"}],"tabletPalette":"ocean","tabletDarkMode":true,"tabletBrightness":100,"tabletOrientation":"landscape","defaultRightPanel":"weather","autoCycleTabs":true,"autoCycleSeconds":60,"enabledTabs":{"weather":true,"calendar":true,"smarthome":true,"printers":true,"aqi":true,"tasks":true,"habits":true,"focus":true,"quote":true,"media":true,"notifications":true},"printers":[{"id":"printer-1","name":"Workshop Printer","model":"P1S","enabled":true,"ip":"","serial":"","accessCode":""}],"printerRefreshSeconds":60,"autoSwitchPrintersOnPrint":true,"showPrintAlerts":true,"haUrl":"http://homeassistant.local:8123","haToken":"","haEntities":[{"id":"ha-s1","label":"Office Temp","entityId":"sensor.office_temperature","kind":"sensor","unit":"°C","value":"22.4"},{"id":"ha-s2","label":"Humidity","entityId":"sensor.office_humidity","kind":"sensor","unit":"%","value":"48"},{"id":"ha-t1","label":"Desk Lamp","entityId":"light.desk_lamp","kind":"toggle","isOn":true},{"id":"ha-t2","label":"Studio Lights","entityId":"light.studio_overhead","kind":"toggle","isOn":false},{"id":"ha-t3","label":"Desk Fan","entityId":"fan.office_fan","kind":"toggle","isOn":false},{"id":"ha-t4","label":"Air Purifier","entityId":"switch.air_purifier","kind":"toggle","isOn":true}],"calendarEvents":[{"id":"cal-1","title":"Daily Engineering Standup","startTime":"09:30","endTime":"09:50","location":"Google Meet"},{"id":"cal-2","title":"Design Review · Hardware Enclosure","startTime":"11:00","endTime":"12:00","location":"Studio Room B"},{"id":"cal-3","title":"Deep Work Block (No Meetings)","startTime":"14:00","endTime":"16:00","location":"Desk"},{"id":"cal-4","title":"1:1 Sync with Alex","startTime":"16:30","endTime":"17:00","location":"Zoom"}],"deskTasks":[{"id":"t1","text":"Check 3D printer filament spool","done":false},{"id":"t2","text":"Inspect first layer bed adhesion","done":true},{"id":"t3","text":"Finish deep-work sprint session","done":false},{"id":"t4","text":"Read 30 pages on KOReader","done":false}],"deskHabits":[{"id":"h1","name":"Read 30m","todayDone":true,"history":[true,true,true,false,true,true]},{"id":"h2","name":"Workout","todayDone":false,"history":[true,false,true,true,false,true]},{"id":"h3","name":"Hydrate 2L","todayDone":true,"history":[true,true,true,true,true,true]},{"id":"h4","name":"Deep Work","todayDone":false,"history":[false,true,true,true,true,false]}],"focusMinutes":25,"focusBreakMinutes":5,"showFocusPopup":true,"quoteCategory":"stoic","customQuoteText":"","customQuoteAuthor":"","deskNoteText":"","deskNotePinned":false,"giantStickyTitle":"IN A MEETING","giantStickySubtitle":"DO NOT DISTURB · BACK SHORTLY","giantStickyActive":false,"nightScheduleMode":"manual","nightStartHour":22,"nightEndHour":6,"autoNightInvert":true,"autoFrontlightDim":true,"dayFrontlight":10,"nightFrontlight":2,"batterySaverMode":"manual","batterySaverThreshold":20,"batterySaverAtNight":true,"artFramePreset":"fuji","artFrameCaption":"PLATE IV · DESK ARCHIVE","artFrameClockPosition":"bottom-right","photoFrameMode":false,"photoFrameShowClock":true,"showPhoneBattery":true,"phoneBatteryFullAlert":true,"phoneBatteryLowAlert":true,"phoneBatteryLowThreshold":15,"wellnessRemindersEnabled":true,"wellnessIntervalMinutes":60,"wellnessStartHour":9,"wellnessEndHour":21,"wellnessWaterEnabled":true,"wellnessStretchEnabled":true,"wellnessPostureEnabled":true,"wellnessEyesEnabled":false,"wellnessCustomText":"","notificationsEnabled":true,"notificationsPrivacyMode":true,"notificationsBlockOtp":true,"notificationsShowBanner":true,"notificationsDnd":false,"notificationsExpireMinutes":30,"popupDurationSeconds":10,"showCallOverlay":true,"showMeetingOverlay":true,"webSettingsPort":8088};
+    const DEFAULT_CFG = {"location":{"name":"San Francisco","region":"California","country":"United States","latitude":37.7749,"longitude":-122.4194,"timezone":"America/Los_Angeles"},"tempUnit":"celsius","windUnit":"kmh","use24Hour":false,"clockFont":"condensed","clockTheme":"bento","columnsSwapped":false,"splitRatio":"wide-left","widgetBlurPx":26,"widgetOpacity":54,"ambientGlow":"vivid","ambientMotion":true,"weatherReactiveArt":true,"clockFullscreen":false,"showFullscreenTelemetry":true,"galleryMode":false,"showStatusStrip":true,"showForecast":true,"showHourly":true,"showFeelsLike":true,"weatherRefreshMinutes":30,"showWorldClock":true,"worldClockCities":[{"id":"canada-tor","label":"CANADA","timezone":"America/Toronto","offsetMinutes":-300,"dstRule":"na"},{"id":"dubai","label":"DUBAI","timezone":"Asia/Dubai","offsetMinutes":240,"dstRule":"none"}],"tabletPalette":"forest","tabletDarkMode":true,"tabletBrightness":100,"tabletOrientation":"landscape","defaultRightPanel":"weather","autoCycleTabs":true,"autoCycleSeconds":60,"enabledTabs":{"weather":true,"calendar":true,"smarthome":true,"printers":true,"aqi":true,"tasks":true,"habits":true,"focus":true,"quote":true,"media":true,"notifications":true},"printers":[{"id":"printer-1","name":"Workshop Printer","model":"P1S","enabled":true,"ip":"","serial":"","accessCode":""}],"printerRefreshSeconds":60,"autoSwitchPrintersOnPrint":true,"showPrintAlerts":true,"haUrl":"http://homeassistant.local:8123","haToken":"","haEntities":[{"id":"ha-s1","label":"Office Temp","entityId":"sensor.office_temperature","kind":"sensor","unit":"°C","value":"22.4"},{"id":"ha-s2","label":"Humidity","entityId":"sensor.office_humidity","kind":"sensor","unit":"%","value":"48"},{"id":"ha-t1","label":"Desk Lamp","entityId":"light.desk_lamp","kind":"toggle","isOn":true},{"id":"ha-t2","label":"Studio Lights","entityId":"light.studio_overhead","kind":"toggle","isOn":false},{"id":"ha-t3","label":"Desk Fan","entityId":"fan.office_fan","kind":"toggle","isOn":false},{"id":"ha-t4","label":"Air Purifier","entityId":"switch.air_purifier","kind":"toggle","isOn":true}],"calendarEvents":[{"id":"cal-1","title":"Daily Engineering Standup","startTime":"09:30","endTime":"09:50","location":"Google Meet"},{"id":"cal-2","title":"Design Review · Hardware Enclosure","startTime":"11:00","endTime":"12:00","location":"Studio Room B"},{"id":"cal-3","title":"Deep Work Block (No Meetings)","startTime":"14:00","endTime":"16:00","location":"Desk"},{"id":"cal-4","title":"1:1 Sync with Alex","startTime":"16:30","endTime":"17:00","location":"Zoom"}],"deskTasks":[{"id":"t1","text":"Check 3D printer filament spool","done":false},{"id":"t2","text":"Inspect first layer bed adhesion","done":true},{"id":"t3","text":"Finish deep-work sprint session","done":false},{"id":"t4","text":"Read 30 pages on KOReader","done":false}],"deskHabits":[{"id":"h1","name":"Read 30m","todayDone":true,"history":[true,true,true,false,true,true]},{"id":"h2","name":"Workout","todayDone":false,"history":[true,false,true,true,false,true]},{"id":"h3","name":"Hydrate 2L","todayDone":true,"history":[true,true,true,true,true,true]},{"id":"h4","name":"Deep Work","todayDone":false,"history":[false,true,true,true,true,false]}],"focusMinutes":25,"focusBreakMinutes":5,"showFocusPopup":true,"quoteCategory":"stoic","customQuoteText":"","customQuoteAuthor":"","deskNoteText":"","deskNotePinned":false,"giantStickyTitle":"IN A MEETING","giantStickySubtitle":"DO NOT DISTURB · BACK SHORTLY","giantStickyActive":false,"nightScheduleMode":"manual","nightStartHour":22,"nightEndHour":6,"autoNightInvert":true,"autoFrontlightDim":true,"dayFrontlight":10,"nightFrontlight":2,"batterySaverMode":"manual","batterySaverThreshold":20,"batterySaverAtNight":true,"artFramePreset":"fuji","artFrameCaption":"PLATE IV · DESK ARCHIVE","artFrameClockPosition":"bottom-right","photoFrameMode":false,"photoFrameShowClock":true,"showPhoneBattery":true,"phoneBatteryFullAlert":true,"phoneBatteryLowAlert":true,"phoneBatteryLowThreshold":15,"wellnessRemindersEnabled":true,"wellnessIntervalMinutes":60,"wellnessStartHour":9,"wellnessEndHour":21,"wellnessWaterEnabled":true,"wellnessStretchEnabled":true,"wellnessPostureEnabled":true,"wellnessEyesEnabled":false,"wellnessCustomText":"","notificationsEnabled":true,"notificationsPrivacyMode":true,"notificationsBlockOtp":true,"notificationsShowBanner":true,"notificationsDnd":false,"notificationsExpireMinutes":30,"popupDurationSeconds":10,"showCallOverlay":true,"showMeetingOverlay":true,"webSettingsPort":8088};
     const STORAGE_KEY = 'paperdesk_tablet_cfg_v3';
 
     function loadCfg() {
@@ -459,36 +562,38 @@
     }
 
     const PALETTES = {
-      ocean: { label: 'Ocean', dot: '#0EA5E9',
-        dark:  { bg:'#0B1220', surface:'#131E33', surfaceAlt:'#1A2842', border:'rgba(203,213,225,0.12)', borderStrong:'rgba(56,189,248,0.48)', text:'#F1F6FC', text2:'#C8D6E8', muted:'#889CB8', accent:'#0EA5E9', accentSoft:'rgba(14,165,233,0.18)', accentContrast:'#071B2A', secondary:'#38BDF8', warm:'#F59E0B', warmSoft:'rgba(245,158,11,0.16)', success:'#10B981', danger:'#F43F5E', hero:'linear-gradient(155deg,#132A48 0%,#0F1A2E 56%,#13213B 100%)', ambient:'none' },
-        light: { bg:'#EEF4FB', surface:'#FFFFFF', surfaceAlt:'#E3ECF6', border:'rgba(15,23,42,0.10)', borderStrong:'rgba(2,132,199,0.34)', text:'#0F172A', text2:'#334155', muted:'#64748B', accent:'#0284C7', accentSoft:'rgba(2,132,199,0.12)', accentContrast:'#FFFFFF', secondary:'#0EA5E9', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#EDF6FF 65%,#E4F0FC 100%)', ambient:'none' }
+      ocean: { label: 'Cobalt', dot: '#4F7CFF',
+        dark:  { bg:'#101420', rgb:'25,31,48', rim:'rgba(235,242,255,0.30)', gb:'rgba(180,198,255,0.16)', surface:'rgba(27,33,52,0.56)', surfaceAlt:'rgba(226,232,255,0.08)', border:'rgba(203,213,245,0.13)', borderStrong:'rgba(79,124,255,0.52)', text:'#F4F7FF', text2:'#CBD5EE', muted:'#8B98B8', accent:'#4F7CFF', accentSoft:'rgba(79,124,255,0.20)', accentContrast:'#FFFFFF', secondary:'#38BDF8', warm:'#FF9436', warmSoft:'rgba(255,148,54,0.18)', success:'#34D399', danger:'#FB7185', pStart:'#FFD27A', pEnd:'#FF6A1A', pShad:'rgba(255,126,38,0.60)', orbs:['#4F6EF7','#FF7A29','#0EA5E9','#7C3AED'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(79,124,255,0.36),rgba(16,20,32,0.78) 62%)', ambient:'none' },
+        light: { bg:'#E9EEF8', rgb:'255,255,255', rim:'rgba(255,255,255,0.92)', gb:'rgba(255,255,255,0.68)', surface:'rgba(255,255,255,0.62)', surfaceAlt:'rgba(30,41,82,0.06)', border:'rgba(15,23,42,0.10)', borderStrong:'rgba(59,102,245,0.44)', text:'#0F172A', text2:'#334155', muted:'#64748B', accent:'#3B66F5', accentSoft:'rgba(59,102,245,0.12)', accentContrast:'#FFFFFF', secondary:'#0284C7', warm:'#EA580C', warmSoft:'rgba(234,88,12,0.14)', success:'#059669', danger:'#E11D48', pStart:'#FBBF24', pEnd:'#F97316', pShad:'rgba(249,115,22,0.40)', orbs:['#60A5FA','#FDBA74','#818CF8','#67E8F9'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(96,165,250,0.25),rgba(244,248,255,0.74) 65%)', ambient:'none' }
       },
-      sunset: { label: 'Sunset', dot: '#F97316',
-        dark:  { bg:'#140F17', surface:'#211826', surfaceAlt:'#2C2032', border:'rgba(255,220,200,0.11)', borderStrong:'rgba(251,146,60,0.46)', text:'#FFF7ED', text2:'#F0D9C8', muted:'#B69C96', accent:'#F97316', accentSoft:'rgba(249,115,22,0.18)', accentContrast:'#1C0C02', secondary:'#FB7185', warm:'#FBBF24', warmSoft:'rgba(251,191,36,0.16)', success:'#34D399', danger:'#F43F5E', hero:'linear-gradient(155deg,#351B27 0%,#1E1420 58%,#2C1C1C 100%)', ambient:'none' },
-        light: { bg:'#FDF5EE', surface:'#FFFFFF', surfaceAlt:'#F8E9DD', border:'rgba(124,45,18,0.10)', borderStrong:'rgba(234,88,12,0.32)', text:'#1C1917', text2:'#44403C', muted:'#78716C', accent:'#EA580C', accentSoft:'rgba(234,88,12,0.12)', accentContrast:'#FFFFFF', secondary:'#E11D48', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#FFF3EA 62%,#FDE8DC 100%)', ambient:'none' }
+      sunset: { label: 'Sunset', dot: '#FF7A29',
+        dark:  { bg:'#0E0B14', rgb:'24,17,31', rim:'rgba(255,228,200,0.32)', gb:'rgba(255,200,160,0.16)', surface:'rgba(28,20,36,0.56)', surfaceAlt:'rgba(255,240,225,0.08)', border:'rgba(255,232,210,0.14)', borderStrong:'rgba(255,145,72,0.52)', text:'#FFF7F0', text2:'#EED7C9', muted:'#B89AA3', accent:'#FF7A29', accentSoft:'rgba(255,122,41,0.20)', accentContrast:'#FFFFFF', secondary:'#FB7185', warm:'#FFD166', warmSoft:'rgba(255,209,102,0.18)', success:'#34D399', danger:'#F43F5E', pStart:'#FFE082', pEnd:'#FF5E1A', pShad:'rgba(255,110,30,0.62)', orbs:['#FF6A1A','#E83E8C','#7C3AED','#FFBE42'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(255,112,28,0.40),rgba(20,14,24,0.74) 62%)', ambient:'none' },
+        light: { bg:'#F8EFE8', rgb:'255,252,248', rim:'rgba(255,255,255,0.92)', gb:'rgba(255,255,255,0.68)', surface:'rgba(255,255,255,0.62)', surfaceAlt:'rgba(124,45,18,0.06)', border:'rgba(124,45,18,0.11)', borderStrong:'rgba(234,88,12,0.46)', text:'#1F1311', text2:'#4E312B', muted:'#7E5D55', accent:'#EA580C', accentSoft:'rgba(234,88,12,0.12)', accentContrast:'#FFFFFF', secondary:'#DB2777', warm:'#D97706', warmSoft:'rgba(217,119,6,0.14)', success:'#059669', danger:'#BE123C', pStart:'#FBBF24', pEnd:'#EA580C', pShad:'rgba(234,88,12,0.42)', orbs:['#FFB07A','#F9A8D4','#C4B5FD','#FDE68A'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(255,140,66,0.25),rgba(255,248,242,0.72) 65%)', ambient:'none' }
       },
-      forest: { label: 'Forest', dot: '#10B981',
-        dark:  { bg:'#0B1410', surface:'#12201A', surfaceAlt:'#1A2E25', border:'rgba(180,230,205,0.11)', borderStrong:'rgba(52,211,153,0.42)', text:'#ECFDF5', text2:'#C2E5D5', muted:'#80A394', accent:'#10B981', accentSoft:'rgba(16,185,129,0.18)', accentContrast:'#052016', secondary:'#2DD4BF', warm:'#F59E0B', warmSoft:'rgba(245,158,11,0.16)', success:'#34D399', danger:'#F43F5E', hero:'linear-gradient(155deg,#133025 0%,#0E1A15 58%,#132620 100%)', ambient:'none' },
-        light: { bg:'#EFF7F3', surface:'#FFFFFF', surfaceAlt:'#E1EFE8', border:'rgba(6,78,59,0.10)', borderStrong:'rgba(5,150,105,0.30)', text:'#0F1E18', text2:'#334B41', muted:'#5F7B70', accent:'#059669', accentSoft:'rgba(5,150,105,0.12)', accentContrast:'#FFFFFF', secondary:'#0D9488', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#EBFBF3 65%,#E1F5EC 100%)', ambient:'none' }
+      forest: { label: 'Neon Lime', dot: '#84F55A',
+        dark:  { bg:'#060E08', rgb:'12,22,16', rim:'rgba(210,255,195,0.28)', gb:'rgba(132,245,90,0.16)', surface:'rgba(14,24,18,0.56)', surfaceAlt:'rgba(210,255,220,0.08)', border:'rgba(190,245,195,0.13)', borderStrong:'rgba(132,245,90,0.52)', text:'#F2FFF0', text2:'#C5E6C8', muted:'#88AB8E', accent:'#84F55A', accentSoft:'rgba(132,245,90,0.16)', accentContrast:'#061408', secondary:'#2DD4BF', warm:'#FACC15', warmSoft:'rgba(250,204,21,0.16)', success:'#84F55A', danger:'#FB7185', pStart:'#E2FF70', pEnd:'#4ADE30', pShad:'rgba(132,245,90,0.56)', orbs:['#4DE635','#0D9488','#16A34A','#D9F94B'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(132,245,90,0.28),rgba(6,14,8,0.80) 64%)', ambient:'none' },
+        light: { bg:'#ECF6EF', rgb:'252,255,253', rim:'rgba(255,255,255,0.92)', gb:'rgba(255,255,255,0.68)', surface:'rgba(255,255,255,0.62)', surfaceAlt:'rgba(6,78,59,0.06)', border:'rgba(6,78,59,0.11)', borderStrong:'rgba(22,163,74,0.44)', text:'#081C10', text2:'#224733', muted:'#547763', accent:'#16A34A', accentSoft:'rgba(22,163,74,0.12)', accentContrast:'#FFFFFF', secondary:'#0F766E', warm:'#CA8A04', warmSoft:'rgba(202,138,4,0.14)', success:'#16A34A', danger:'#DC2626', pStart:'#FACC15', pEnd:'#16A34A', pShad:'rgba(22,163,74,0.38)', orbs:['#86EFAC','#5EEAD4','#BEF264','#A7F3D0'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(74,222,128,0.24),rgba(244,253,246,0.72) 65%)', ambient:'none' }
       },
       aurora: { label: 'Aurora', dot: '#8B5CF6',
-        dark:  { bg:'#0C0F1D', surface:'#15192E', surfaceAlt:'#1E2440', border:'rgba(196,181,253,0.12)', borderStrong:'rgba(167,139,250,0.48)', text:'#F5F3FF', text2:'#D6CEF7', muted:'#938FB8', accent:'#8B5CF6', accentSoft:'rgba(139,92,246,0.20)', accentContrast:'#120926', secondary:'#22D3EE', warm:'#FBBF24', warmSoft:'rgba(251,191,36,0.16)', success:'#34D399', danger:'#FB7185', hero:'linear-gradient(155deg,#251B48 0%,#12152A 58%,#12283C 100%)', ambient:'radial-gradient(circle at 12% 10%, rgba(139,92,246,0.20), transparent 44%), radial-gradient(circle at 88% 12%, rgba(34,211,238,0.16), transparent 42%)' },
-        light: { bg:'#F3F1FC', surface:'#FFFFFF', surfaceAlt:'#E8E3FA', border:'rgba(76,29,149,0.10)', borderStrong:'rgba(124,58,237,0.30)', text:'#171429', text2:'#3C3657', muted:'#6E688A', accent:'#7C3AED', accentSoft:'rgba(124,58,237,0.12)', accentContrast:'#FFFFFF', secondary:'#0891B2', warm:'#D97706', warmSoft:'rgba(217,119,6,0.12)', success:'#059669', danger:'#E11D48', hero:'linear-gradient(155deg,#FFFFFF 0%,#F2EEFF 60%,#E7F7FA 100%)', ambient:'none' }
+        dark:  { bg:'#0E0D1B', rgb:'22,21,40', rim:'rgba(235,240,255,0.28)', gb:'rgba(190,195,255,0.16)', surface:'rgba(24,23,44,0.56)', surfaceAlt:'rgba(230,232,255,0.08)', border:'rgba(224,231,255,0.13)', borderStrong:'rgba(139,92,246,0.50)', text:'#F5F6FF', text2:'#C8CCF0', muted:'#8D93BC', accent:'#8B5CF6', accentSoft:'rgba(139,92,246,0.20)', accentContrast:'#FFFFFF', secondary:'#22D3EE', warm:'#FB923C', warmSoft:'rgba(251,146,60,0.18)', success:'#34D399', danger:'#F472B6', pStart:'#FFD56B', pEnd:'#FF6B4A', pShad:'rgba(255,128,72,0.56)', orbs:['#8B5CF6','#EC4899','#06B6D4','#FF8A2B'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(139,92,246,0.34),rgba(14,13,27,0.78) 64%)', ambient:'none' },
+        light: { bg:'#F2F0FC', rgb:'253,252,255', rim:'rgba(255,255,255,0.92)', gb:'rgba(255,255,255,0.68)', surface:'rgba(255,255,255,0.62)', surfaceAlt:'rgba(76,29,149,0.06)', border:'rgba(76,29,149,0.11)', borderStrong:'rgba(124,58,237,0.42)', text:'#17112B', text2:'#3E3666', muted:'#6A6394', accent:'#7C3AED', accentSoft:'rgba(124,58,237,0.12)', accentContrast:'#FFFFFF', secondary:'#0891B2', warm:'#EA580C', warmSoft:'rgba(234,88,12,0.13)', success:'#059669', danger:'#DB2777', pStart:'#FBBF24', pEnd:'#F97316', pShad:'rgba(249,115,22,0.40)', orbs:['#C4B5FD','#F9A8D4','#67E8F9','#FDBA74'], hero:'radial-gradient(ellipse 90% 60% at 50% 105%,rgba(167,139,250,0.24),rgba(248,246,255,0.72) 65%)', ambient:'none' }
       },
-      paper: { label: 'Editorial', dot: '#C2410C',
-        dark:  { bg:'#141210', surface:'#1E1B18', surfaceAlt:'#282420', border:'rgba(231,222,208,0.11)', borderStrong:'rgba(234,138,72,0.40)', text:'#F5EFE6', text2:'#D9CEC0', muted:'#9C8F7F', accent:'#E07A3F', accentSoft:'rgba(224,122,63,0.18)', accentContrast:'#1C0F06', secondary:'#3F8A7B', warm:'#EAB308', warmSoft:'rgba(234,179,8,0.16)', success:'#34A87E', danger:'#E55B65', hero:'linear-gradient(155deg,#27221C 0%,#1A1714 60%,#231D19 100%)', ambient:'none' },
-        light: { bg:'#F5EFE6', surface:'#FBF8F3', surfaceAlt:'#ECE4D8', border:'rgba(68,54,40,0.12)', borderStrong:'rgba(194,65,12,0.30)', text:'#1C1915', text2:'#443C34', muted:'#786C5F', accent:'#C2410C', accentSoft:'rgba(194,65,12,0.11)', accentContrast:'#FFFFFF', secondary:'#0F766E', warm:'#B45309', warmSoft:'rgba(180,83,9,0.11)', success:'#15803D', danger:'#BE123C', hero:'linear-gradient(155deg,#FFFCF8 0%,#F7EFE5 62%,#EFE4D6 100%)', ambient:'none' }
+      paper: { label: 'Frosted', dot: '#3B82F6',
+        dark:  { bg:'#11161E', rgb:'26,34,46', rim:'rgba(255,255,255,0.38)', gb:'rgba(226,232,240,0.20)', surface:'rgba(28,36,48,0.50)', surfaceAlt:'rgba(240,246,255,0.08)', border:'rgba(226,232,240,0.16)', borderStrong:'rgba(148,163,184,0.52)', text:'#F8FAFC', text2:'#CBD5E1', muted:'#94A3B8', accent:'#3B82F6', accentSoft:'rgba(59,130,246,0.20)', accentContrast:'#FFFFFF', secondary:'#818CF8', warm:'#F59E0B', warmSoft:'rgba(245,158,11,0.18)', success:'#34D399', danger:'#FB7185', pStart:'#FDE68A', pEnd:'#F97316', pShad:'rgba(249,115,22,0.54)', orbs:['#64748B','#3B82F6','#94A3B8','#F59E0B'], hero:'linear-gradient(155deg,rgba(148,163,184,0.20) 0%,rgba(17,22,30,0.62) 60%,rgba(59,130,246,0.16) 100%)', ambient:'none' },
+        light: { bg:'#E8EDF5', rgb:'255,255,255', rim:'rgba(255,255,255,0.96)', gb:'rgba(255,255,255,0.74)', surface:'rgba(255,255,255,0.58)', surfaceAlt:'rgba(15,23,42,0.06)', border:'rgba(15,23,42,0.10)', borderStrong:'rgba(37,99,235,0.42)', text:'#0F172A', text2:'#334155', muted:'#64748B', accent:'#2563EB', accentSoft:'rgba(37,99,235,0.12)', accentContrast:'#FFFFFF', secondary:'#4F46E5', warm:'#D97706', warmSoft:'rgba(217,119,6,0.13)', success:'#059669', danger:'#E11D48', pStart:'#FBBF24', pEnd:'#EA580C', pShad:'rgba(234,88,12,0.38)', orbs:['#93C5FD','#CBD5E1','#C7D2FE','#FCD34D'], hero:'linear-gradient(155deg,rgba(255,255,255,0.80) 0%,rgba(226,232,240,0.45) 60%,rgba(191,219,254,0.42) 100%)', ambient:'none' }
       }
     };
 
     const CLOCK_FACES = [
+      { id:'glowring', label:'Glow Ring' },
+      { id:'sunsetglass', label:'Sunset Glass' },
+      { id:'orbital', label:'Neon Orbit' },
       { id:'mountains', label:'Mountains' },
       { id:'celestial', label:'Celestial' },
       { id:'swiss', label:'Swiss Dial' },
       { id:'braun', label:'Braun Classic' },
       { id:'bauhaus', label:'Bauhaus' },
       { id:'hybrid', label:'Hybrid Split' },
-      { id:'orbital', label:'Orbital' },
       { id:'wordclock', label:'Word Clock' },
       { id:'calendar', label:'Calendar' },
       { id:'radial', label:'Radial Ring' },
@@ -568,11 +673,93 @@
     ];
 
     const PRINTER_DEMO = [
-      { job:'Enclosure_Top_v4.gcode', pct:68, state:'PRINTING', nozzle:215, bed:60, chamber:38, rem:'42m left', layer:'148 / 218', fil:'PLA Matte Black' },
-      { job:'Cable_Clip_Set.gcode', pct:100, state:'COMPLETE', nozzle:32, bed:28, chamber:26, rem:'Done', layer:'64 / 64', fil:'PETG Grey' },
-      { job:'Stand_Bracket_L.gcode', pct:24, state:'PAUSED', nozzle:180, bed:55, chamber:31, rem:'1h 18m', layer:'52 / 215', fil:'PLA+ Orange' },
-      { job:'Desk_Tray_V2.gcode', pct:0, state:'IDLE', nozzle:25, bed:24, chamber:24, rem:'Ready', layer:'0 / 0', fil:'PLA White' },
+      { job:'Enclosure_Top_v4.gcode', pct:68, state:'PRINTING', nozzle:215, nTarget:220, bed:60, bTarget:60, chamber:38, rem:'42m left', layer:'148 / 218', fil:'PLA Matte Cyan', filHex:'#38BDF8', curve:[32,88,148,198,214,215,214,215] },
+      { job:'Cable_Clip_Set.gcode', pct:100, state:'COMPLETE', nozzle:32, nTarget:0, bed:28, bTarget:0, chamber:26, rem:'Done', layer:'64 / 64', fil:'PETG Emerald', filHex:'#34D399', curve:[215,182,134,92,61,44,35,32] },
+      { job:'Stand_Bracket_L.gcode', pct:24, state:'PAUSED', nozzle:180, nTarget:215, bed:55, bTarget:60, chamber:31, rem:'1h 18m', layer:'52 / 215', fil:'PLA+ Amber', filHex:'#F59E0B', curve:[30,96,175,210,206,192,184,180] },
+      { job:'Desk_Tray_V2.gcode', pct:0, state:'IDLE', nozzle:25, nTarget:0, bed:24, bTarget:0, chamber:24, rem:'Ready', layer:'0 / 0', fil:'PLA Pearl', filHex:'#CBD5E1', curve:[26,25,25,24,25,25,25,25] },
     ];
+
+    function buildBrightRingSvg(pct, primaryCol, secondaryCol, warmCol, layerStr, etaStr, uid, large) {
+      const p = Math.max(0, Math.min(100, Number(pct) || 0));
+      const r = 88, circ = 2 * Math.PI * r, tot = 48, lit = Math.round((p / 100) * tot);
+      let ticks = '';
+      for (let i = 0; i < tot; i++) {
+        const a = ((i * (360 / tot) - 90) * Math.PI) / 180;
+        const r1 = i % 6 === 0 ? 100 : 104;
+        ticks += '<line x1="' + (120 + Math.cos(a) * r1).toFixed(1) + '" y1="' + (120 + Math.sin(a) * r1).toFixed(1) + '" x2="' + (120 + Math.cos(a) * 113).toFixed(1) + '" y2="' + (120 + Math.sin(a) * 113).toFixed(1) + '" stroke="' + (i < lit ? primaryCol : 'rgba(255,255,255,0.16)') + '" stroke-width="' + (i % 6 === 0 ? 2.4 : 1.3) + '" stroke-linecap="round"/>';
+      }
+      const ea = ((-90 + (p / 100) * 360) * Math.PI) / 180;
+      const dot = (p > 0 && p < 100) ? '<circle cx="' + (120 + Math.cos(ea) * r).toFixed(1) + '" cy="' + (120 + Math.sin(ea) * r).toFixed(1) + '" r="' + (large ? 9 : 7) + '" fill="#fff" stroke="' + warmCol + '" stroke-width="3"/>' : '';
+      const sz = large ? 'width:100%;height:100%;max-width:260px;max-height:260px' : 'width:88px;height:88px';
+      return '<div style="position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;aspect-ratio:1/1;' + sz + '">' +
+        '<div style="position:absolute;inset:12%;border-radius:999px;filter:blur(26px);opacity:' + (large ? 0.48 : 0.35) + ';background:radial-gradient(circle,' + primaryCol + ' 0%,' + secondaryCol + ' 48%,transparent 74%);pointer-events:none"></div>' +
+        '<svg viewBox="0 0 240 240" style="position:relative;width:100%;height:100%;overflow:visible">' +
+          '<defs><linearGradient id="' + uid + '-rg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="' + secondaryCol + '"/><stop offset="50%" stop-color="' + primaryCol + '"/><stop offset="100%" stop-color="' + warmCol + '"/></linearGradient></defs>' +
+          ticks +
+          '<circle cx="120" cy="120" r="' + r + '" fill="rgba(6,12,24,0.42)" stroke="rgba(255,255,255,0.10)" stroke-width="14"/>' +
+          '<circle cx="120" cy="120" r="' + r + '" fill="none" stroke="url(#' + uid + '-rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 120 120)"/>' +
+          dot +
+          '<text x="120" y="' + (large ? 118 : 132) + '" text-anchor="middle" fill="#fff" font-size="' + (large ? 54 : 52) + '" font-weight="800">' + Math.round(p) + '<tspan font-size="24" fill="' + secondaryCol + '">%</tspan></text>' +
+          (large ? ('<text x="120" y="144" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="13" font-weight="700">' + esc(etaStr) + '</text><text x="120" y="164" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="11" font-weight="600">LAYER ' + esc(layerStr) + '</text>') : '') +
+        '</svg></div>';
+    }
+
+    function buildDualThermalSvg(nVals, bedMax, warmCol, accCol, uid) {
+      const w = 360, h = 110, px = 10, pt = 12, pb = 14, mx = 240;
+      const bVals = nVals.map((v, i) => bedMax === 0 ? Math.max(24, Math.round(v * 0.8)) : Math.min(bedMax, Math.round(24 + (bedMax - 24) * Math.min(1, (i + 1) / 3))));
+      const toP = arr => arr.map((v, i) => ({ x: px + (i / Math.max(1, arr.length - 1)) * (w - px * 2), y: h - pb - (Math.max(0, Math.min(mx, v)) / mx) * (h - pt - pb) }));
+      const lp = pts => pts.map((q, i) => (i === 0 ? 'M' : 'L') + q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' ');
+      const ap = pts => lp(pts) + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + (h - pb) + ' L' + pts[0].x.toFixed(1) + ',' + (h - pb) + ' Z';
+      const np = toP(nVals), bp = toP(bVals);
+      return '<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span class="muted">Live Thermal Profile</span><span><span style="color:' + warmCol + ';margin-right:10px">● Nozzle ' + nVals[nVals.length - 1] + '°C</span><span style="color:' + accCol + '">● Bed ' + bVals[bVals.length - 1] + '°C</span></span></div>' +
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="width:100%;flex:1;min-height:66px;overflow:visible">' +
+          '<defs><linearGradient id="' + uid + '-nf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + warmCol + '" stop-opacity="0.48"/><stop offset="100%" stop-color="' + warmCol + '" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="' + uid + '-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + accCol + '" stop-opacity="0.34"/><stop offset="100%" stop-color="' + accCol + '" stop-opacity="0"/></linearGradient></defs>' +
+          '<line x1="10" y1="30" x2="350" y2="30" stroke="rgba(255,255,255,0.10)" stroke-dasharray="4 5"/>' +
+          '<line x1="10" y1="62" x2="350" y2="62" stroke="rgba(255,255,255,0.10)" stroke-dasharray="4 5"/>' +
+          '<path d="' + ap(bp) + '" fill="url(#' + uid + '-bf)"/><path d="' + lp(bp) + '" fill="none" stroke="' + accCol + '" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<path d="' + ap(np) + '" fill="url(#' + uid + '-nf)"/><path d="' + lp(np) + '" fill="none" stroke="' + warmCol + '" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle cx="' + np[np.length - 1].x.toFixed(1) + '" cy="' + np[np.length - 1].y.toFixed(1) + '" r="5" fill="#fff" stroke="' + warmCol + '" stroke-width="2.5"/>' +
+          '<circle cx="' + bp[bp.length - 1].x.toFixed(1) + '" cy="' + bp[bp.length - 1].y.toFixed(1) + '" r="4.5" fill="#fff" stroke="' + accCol + '" stroke-width="2.2"/>' +
+        '</svg></div>';
+    }
+
+    function buildRadialTickSvg(pct, color, size, label, sublabel) {
+      const p = Math.max(0, Math.min(100, Number(pct) || 0));
+      const r = 38;
+      const circ = 2 * Math.PI * r;
+      const tot = 32;
+      const lit = Math.round((p / 100) * tot);
+      let ticks = '';
+      for (let i = 0; i < tot; i++) {
+        const a = ((i * (360 / tot) - 90) * Math.PI) / 180;
+        const r1 = i % 4 === 0 ? 29.5 : 31.5;
+        ticks += '<line x1="' + (50 + Math.cos(a) * r1).toFixed(1) + '" y1="' + (50 + Math.sin(a) * r1).toFixed(1) + '" x2="' + (50 + Math.cos(a) * 34.5).toFixed(1) + '" y2="' + (50 + Math.sin(a) * 34.5).toFixed(1) + '" stroke="' + (i < lit ? color : 'rgba(255,255,255,0.22)') + '" stroke-width="' + (i % 4 === 0 ? 1.35 : 0.85) + '" stroke-linecap="round"/>';
+      }
+      const da = ((-90 + (p / 100) * 360) * Math.PI) / 180;
+      const dot = (p > 0 && p < 100) ? '<circle cx="' + (50 + Math.cos(da) * r).toFixed(1) + '" cy="' + (50 + Math.sin(da) * r).toFixed(1) + '" r="3" fill="#fff"/>' : '';
+      return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" style="flex-shrink:0;overflow:visible">' +
+        ticks +
+        '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>' +
+        '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+        dot +
+        '<text x="50" y="' + (sublabel ? 49 : 55) + '" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="700">' + esc(label != null ? label : (Math.round(p) + '%')) + '</text>' +
+        (sublabel ? '<text x="50" y="62" text-anchor="middle" fill="var(--muted)" font-size="8" font-weight="600">' + esc(sublabel) + '</text>' : '') +
+      '</svg>';
+    }
+
+    function buildMiniSparkSvg(vals, color, uid) {
+      if (!vals || vals.length < 2) return '';
+      const w = 100, h = 24, pad = 2;
+      const mn = Math.min.apply(null, vals);
+      const mx = Math.max.apply(null, vals);
+      const sp = Math.max(0.5, mx - mn);
+      const pts = vals.map((v, i) => ({ x: pad + (i / (vals.length - 1)) * (w - pad * 2), y: h - pad - ((v - mn) / sp) * (h - pad * 2) }));
+      const ld = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+      const ad = ld + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + h + ' L' + pts[0].x.toFixed(1) + ',' + h + ' Z';
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="width:100%;height:24px"><defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity="0.45"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs><path d="' + ad + '" fill="url(#' + uid + ')"/><path d="' + ld + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    }
 
     let activeTab = CFG.defaultRightPanel || 'weather';
     let settingsTab = 'themes';
@@ -658,6 +845,45 @@
       r.setProperty('--success', t.success);
       r.setProperty('--danger', t.danger);
       r.setProperty('--hero-bg', t.hero);
+      const isDk = effectiveDark();
+      const rawOp = Number(CFG.widgetOpacity != null ? CFG.widgetOpacity : 54) / 100;
+      const baseAlpha = isDk ? Math.max(0.28, Math.min(0.84, 0.34 + rawOp * 0.42)) : Math.max(0.55, Math.min(0.92, 0.56 + rawOp * 0.32));
+      const blur = Math.max(4, Math.min(48, Number(CFG.widgetBlurPx != null ? CFG.widgetBlurPx : 26)));
+      const hexRgb = function(hx) {
+        const c = String(hx || '#0EA5E9').replace('#', '').trim();
+        const f = c.length === 3 ? c.split('').map(x => x + x).join('') : c;
+        const n = parseInt(f, 16);
+        return isNaN(n) ? '14,165,233' : ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+      };
+      const glowRgb = hexRgb(t.accent);
+      const rimRgb = hexRgb(t.secondary);
+      r.setProperty('--glass-bg', isDk ? ('rgba(10,14,22,' + baseAlpha.toFixed(3) + ')') : ('rgba(248,250,255,' + baseAlpha.toFixed(3) + ')'));
+      r.setProperty('--glass-bg-img', isDk
+        ? ('radial-gradient(ellipse 92% 46% at 50% 108%, rgba(' + glowRgb + ',0.62) 0%, rgba(' + glowRgb + ',0.24) 36%, rgba(' + glowRgb + ',0.06) 62%, transparent 82%), radial-gradient(ellipse 70% 24% at 50% -4%, rgba(255,255,255,0.14) 0%, transparent 72%)')
+        : ('radial-gradient(ellipse 92% 46% at 50% 108%, rgba(' + glowRgb + ',0.28) 0%, rgba(' + glowRgb + ',0.10) 42%, transparent 78%), radial-gradient(ellipse 70% 24% at 50% -4%, rgba(255,255,255,0.85) 0%, transparent 72%)'));
+      r.setProperty('--glass-shadow', isDk
+        ? ('inset 0 -18px 34px -10px rgba(' + glowRgb + ',0.56), inset 0 -1.5px 2px rgba(' + rimRgb + ',0.72), inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 44px -8px rgba(' + glowRgb + ',0.44), 0 2px 18px -4px rgba(' + rimRgb + ',0.36)')
+        : ('inset 0 -14px 28px -10px rgba(' + glowRgb + ',0.24), inset 0 -1px 2px rgba(' + rimRgb + ',0.45), inset 0 1px 0 rgba(255,255,255,0.86), 0 14px 36px -10px rgba(' + glowRgb + ',0.28)'));
+      r.setProperty('--glass-rim', t.rim || 'rgba(255,255,255,0.28)');
+      r.setProperty('--glass-border', t.gb || t.border);
+      r.setProperty('--glass-border-grad', isDk
+        ? ('linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 38%, rgba(' + glowRgb + ',0.34) 76%, rgba(' + rimRgb + ',0.88) 100%)')
+        : ('linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(15,23,42,0.08) 48%, rgba(' + glowRgb + ',0.48) 100%)'));
+      r.setProperty('--glass-bottom-line', 'linear-gradient(90deg, transparent 0%, ' + t.secondary + ' 35%, #FFFFFF 50%, ' + t.secondary + ' 65%, transparent 100%)');
+      r.setProperty('--widget-blur', blur + 'px');
+      r.setProperty('--pill-start', t.pStart || '#FFD27A');
+      r.setProperty('--pill-end', t.pEnd || '#FF6A1A');
+      r.setProperty('--pill-shadow', t.pShad || 'rgba(255,126,38,0.58)');
+      if (t.orbs && t.orbs.length >= 4) {
+        r.setProperty('--orb1', t.orbs[0]);
+        r.setProperty('--orb2', t.orbs[1]);
+        r.setProperty('--orb3', t.orbs[2]);
+        r.setProperty('--orb4', t.orbs[3]);
+      }
+      const gl = CFG.ambientGlow || 'vivid';
+      const oa = gl === 'subtle' ? (effectiveDark() ? 0.34 : 0.26) : (gl === 'intense' ? (effectiveDark() ? 0.84 : 0.56) : (effectiveDark() ? 0.58 : 0.40));
+      r.setProperty('--orb-alpha', String(oa));
+      document.body.classList.toggle('motion-on', CFG.ambientMotion !== false);
       r.setProperty('--clock-font', FONT_MAP[CFG.clockFont] || FONT_MAP.condensed);
 
       const br = effectiveBrightness();
@@ -679,6 +905,11 @@
       const glance = document.getElementById('glanceRow');
       const topbar = document.getElementById('topbar');
       grid.classList.toggle('clock-only', Boolean(CFG.clockFullscreen));
+      grid.classList.toggle('swapped', Boolean(CFG.columnsSwapped));
+      grid.classList.toggle('ratio-balanced', CFG.splitRatio === 'balanced');
+      grid.classList.toggle('ratio-wide-right', CFG.splitRatio === 'wide-right');
+      const swb = document.getElementById('swapBtn');
+      if (swb) swb.classList.toggle('primary', Boolean(CFG.columnsSwapped));
       right.style.display = CFG.clockFullscreen ? 'none' : 'flex';
       glance.style.display = (CFG.showWorldClock && !CFG.galleryMode) ? 'grid' : 'none';
       topbar.style.display = CFG.showStatusStrip === false ? 'none' : 'flex';
@@ -751,7 +982,8 @@
     function dismissSticky() { CFG.giantStickyActive = false; saveCfg(); applyTheme(); }
 
     function toggleDarkMode() { CFG.tabletDarkMode = !effectiveDark(); saveCfg(); applyTheme(); }
-    function toggleFullscreen() { CFG.clockFullscreen = !CFG.clockFullscreen; saveCfg(); applyTheme(); updateClock(); }
+    function toggleSwapCols() { CFG.columnsSwapped = !CFG.columnsSwapped; saveCfg(); applyTheme(); measureClockVars(); }
+    function toggleFullscreen() { CFG.clockFullscreen = !CFG.clockFullscreen; saveCfg(); applyTheme(); measureClockVars(); updateClock(); }
     function clearNote() { CFG.deskNotePinned = false; CFG.deskNoteText = ''; saveCfg(); applyTheme(); }
 
     function weatherText(code) {
@@ -917,8 +1149,65 @@
       const tempStr = cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—';
       const condStr = cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Syncing weather';
       const hiLo = (weatherData && weatherData.daily) ? ('H ' + Math.round(weatherData.daily.temperature_2m_max[0]) + '° · L ' + Math.round(weatherData.daily.temperature_2m_min[0]) + '°') : '';
-      const theme = CFG.clockTheme || 'mountains';
+      const theme = CFG.clockTheme || 'glowring';
       const weatherPill = '<div class="weather-pill">' + esc(condStr) + ' · <span style="color:var(--text);font-weight:900">' + esc(tempStr) + '</span></div>';
+
+      // 0A. Glow Ring — animated neon radial tick ring with intense bottom arc glow
+      if (theme === 'glowring') {
+        const secNow = d.getSeconds();
+        const isLime = CFG.tabletPalette === 'forest';
+        const ringCol = isLime ? '#84F55A' : 'var(--accent)';
+        const glowCol = isLime ? '#D9FF66' : 'var(--pill-start)';
+        let ticks = '';
+        for (let i = 0; i < 60; i++) {
+          const deg = i * 6 - 90;
+          const rad = deg * Math.PI / 180;
+          const act = i <= secNow;
+          const curT = i === secNow;
+          const rOut = 126, rIn = curT ? 110 : (i % 5 === 0 ? 114 : 118);
+          ticks += '<line x1="' + (150+Math.cos(rad)*rIn).toFixed(1) + '" y1="' + (150+Math.sin(rad)*rIn).toFixed(1) + '" x2="' + (150+Math.cos(rad)*rOut).toFixed(1) + '" y2="' + (150+Math.sin(rad)*rOut).toFixed(1) + '" stroke="' + (curT ? glowCol : (act ? ringCol : 'rgba(255,255,255,0.22)')) + '" stroke-width="' + (curT ? 3.8 : (i % 5 === 0 ? 2.4 : 1.5)) + '" stroke-linecap="round" opacity="' + (act ? 0.96 : 0.45) + '"/>';
+        }
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0;position:relative;z-index:2"><span class="eyebrow">' + esc(CFG.location.name + ' · ' + dateShort) + '</span>' + weatherPill + '</div>' +
+          '<div class="ring-box">' +
+            '<div class="anim-breath" style="position:absolute;width:68%;aspect-ratio:1/1;border-radius:999px;background:radial-gradient(circle at 50% 82%, ' + glowCol + ' 0%, ' + ringCol + ' 28%, transparent 66%);filter:blur(36px);opacity:0.68;pointer-events:none"></div>' +
+            '<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" style="position:relative;z-index:2;width:100%;height:100%;max-width:var(--orb-sz);max-height:var(--orb-sz)">' +
+              '<circle cx="150" cy="150" r="127" fill="rgba(6,10,12,0.82)" stroke="' + ringCol + '" stroke-width="2.2" opacity="0.92"/>' +
+              '<circle cx="150" cy="150" r="113" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>' +
+              ticks +
+              '<path d="M 54 234 A 128 128 0 0 0 246 234" fill="none" stroke="' + glowCol + '" stroke-width="4.4" stroke-linecap="round" opacity="0.88"/>' +
+            '</svg>' +
+            '<div class="ring-center" style="z-index:3">' +
+              '<div style="font-size:13px;font-weight:800;color:' + glowCol + ';margin-bottom:4px">' + (tp.ap || '24H') + ' · :' + tp.s + '</div>' +
+              '<div class="time-orb" style="color:' + (isLime ? '#A8FF7E' : '#FFFFFF') + ';text-shadow:0 0 28px ' + ringCol + '">' + tp.h + ':' + tp.m + '</div>' +
+              '<div class="muted" style="color:rgba(255,255,255,0.82);font-weight:700;margin-top:6px">' + esc(tempStr) + (hiLo ? ' · ' + esc(hiLo) : '') + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      // 0B. Sunset Glass Squircle — warm liquid-glass dial with needle & overlapping bold numerals
+      if (theme === 'sunsetglass') {
+        const sw = (-72 + (d.getSeconds() / 60) * 144 - 90) * Math.PI / 180;
+        let arcTicks = '';
+        for (let i = 0; i <= 48; i++) {
+          const rad = ((-78 + (i / 48) * 156) - 90) * Math.PI / 180;
+          const r1 = 104, r2 = i % 6 === 0 ? 119 : 114;
+          arcTicks += '<line x1="' + (150+Math.cos(rad)*r1).toFixed(1) + '" y1="' + (175+Math.sin(rad)*r1).toFixed(1) + '" x2="' + (150+Math.cos(rad)*r2).toFixed(1) + '" y2="' + (175+Math.sin(rad)*r2).toFixed(1) + '" stroke="' + (i%6===0?'rgba(255,255,255,0.76)':'rgba(255,255,255,0.28)') + '" stroke-width="' + (i%6===0?2:1.1) + '" stroke-linecap="round"/>';
+        }
+        return '<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative">' +
+          '<div class="anim-breath" style="position:absolute;bottom:-24px;width:72%;height:46%;border-radius:999px;background:radial-gradient(ellipse,#FFD27A 0%,#FF6B1A 40%,transparent 75%);filter:blur(40px);opacity:0.88;pointer-events:none"></div>' +
+          '<div style="position:relative;z-index:2;height:96%;aspect-ratio:1/1;max-width:96%;border-radius:42px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px;overflow:hidden;background:linear-gradient(180deg,rgba(24,22,26,0.86) 0%,rgba(12,10,14,0.92) 62%,rgba(92,28,8,0.88) 92%,rgba(255,140,42,0.92) 100%);border:1.5px solid rgba(255,225,195,0.34);box-shadow:inset 0 2px 1px rgba(255,255,255,0.40),inset 0 -18px 36px rgba(255,122,28,0.50),0 20px 50px rgba(0,0,0,0.55)">' +
+            '<svg viewBox="0 0 300 300" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">' + arcTicks +
+              '<line x1="' + (150+Math.cos(sw)*58).toFixed(1) + '" y1="' + (175+Math.sin(sw)*58).toFixed(1) + '" x2="' + (150+Math.cos(sw)*116).toFixed(1) + '" y2="' + (175+Math.sin(sw)*116).toFixed(1) + '" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' +
+            '</svg>' +
+            '<div style="position:relative;z-index:2;text-align:center"><div style="font-size:14px;font-weight:800;color:#fff">' + esc(cur ? weatherText(cur.weather_code) : 'Clear') + ' · ' + esc(tempStr) + '</div><div style="font-size:11px;color:rgba(255,255,255,0.62)">' + esc(dateShort) + '</div></div>' +
+            '<div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:center;line-height:0.8">' +
+              '<span style="font-size:var(--fs-split);font-weight:900;color:rgba(255,255,255,0.80);margin-right:-14px">' + tp.h + '</span>' +
+              '<span style="font-size:var(--fs-split);font-weight:900;color:#fff;position:relative;z-index:2;text-shadow:0 8px 26px rgba(0,0,0,0.55)">' + tp.m + '</span>' +
+            '</div>' +
+            '<div style="position:relative;z-index:2;font-size:12px;font-weight:700;color:rgba(255,245,225,0.92)">' + esc(CFG.location.name) + (hiLo ? ' · ' + esc(hiLo) : '') + '</div>' +
+          '</div>' +
+        '</div>';
+      }
 
       // 8. Word Clock — edge-to-edge matrix
       if (theme === 'wordclock') {
@@ -972,17 +1261,20 @@
           '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex-shrink:0">' + days.map((dn,i) => '<div style="height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;background:' + (i===wday?'var(--warm)':'var(--surface-alt)') + ';color:' + (i===wday?'#111':'var(--text-2)') + '">' + dn + '</div>').join('') + '</div>';
       }
 
-      // 7. Orbital Day Progress — huge full-height ring with centered time
+      // 7. Orbital Day Progress — multi-segment glowing neon ring with rotating aura
       if (theme === 'orbital') {
         const dp = dayProgressPct(d);
-        const r = 96, c = 2 * Math.PI * r;
-        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span><span style="font-size:13px;font-weight:800;color:var(--accent)">' + dp + '% Day Complete</span></div>' +
+        const r = 92, c = 2 * Math.PI * r, segLen = c / 5 - 12;
+        const segCols = ['#A855F7','#F43F5E','#FF9436','#22D3EE','#4F7CFF'];
+        const segs = segCols.map((col, idx) => '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="' + segLen.toFixed(1) + ' ' + (c - segLen).toFixed(1) + '" stroke-dashoffset="-' + (idx * (c / 5)).toFixed(1) + '"/>').join('');
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span><span style="font-size:13px;font-weight:800;color:var(--warm)">' + dp + '% Day Complete</span></div>' +
           '<div class="ring-box">' +
-            '<svg viewBox="0 0 228 228" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;max-width:var(--orb-sz);max-height:var(--orb-sz)">' +
-              '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="var(--surface-alt)" stroke-width="18"/>' +
-              '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c*(1-dp/100)).toFixed(1) + '" transform="rotate(-90 114 114)"/>' +
+            '<div class="anim-breath" style="position:absolute;width:62%;aspect-ratio:1/1;border-radius:999px;background:conic-gradient(from 0deg,rgba(168,85,247,0.34),rgba(244,63,94,0.30),rgba(255,148,54,0.34),rgba(34,211,238,0.32),rgba(79,124,255,0.34),rgba(168,85,247,0.34));filter:blur(34px);pointer-events:none"></div>' +
+            '<svg viewBox="0 0 228 228" preserveAspectRatio="xMidYMid meet" style="position:relative;z-index:2;width:100%;height:100%;max-width:var(--orb-sz);max-height:var(--orb-sz)">' +
+              '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>' +
+              '<g class="anim-spin">' + segs + '</g>' +
             '</svg>' +
-            '<div class="ring-center"><div class="time-orb">' + tp.h + ':' + tp.m + '</div><div class="ampm" style="color:var(--warm);margin-top:4px">:' + tp.s + ' ' + tp.ap + '</div><div class="muted" style="font-weight:700;margin-top:2px">' + esc(CFG.location.name) + ' · ' + esc(tempStr) + '</div></div>' +
+            '<div class="ring-center" style="z-index:3"><div class="time-orb">' + tp.h + ':' + tp.m + '</div><div class="ampm" style="color:var(--pill-start);margin-top:4px">:' + tp.s + ' ' + tp.ap + '</div><div class="muted" style="font-weight:700;margin-top:2px">' + esc(CFG.location.name) + ' · ' + esc(tempStr) + '</div></div>' +
           '</div>' + metricsStripHtml(d);
       }
 
@@ -1066,20 +1358,26 @@
         '</div>';
       }
 
-      // 16. Print Dash — edge-to-edge 3D print hero
+      // 16. Print Dash — giant bright glowing radial gauge & dual thermal graph
       if (theme === 'printdash') {
         const p0 = (CFG.printers && CFG.printers[0]) || { name:'Workshop Printer', model:'P1S' };
         const pd = PRINTER_DEMO[0];
-        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(p0.name) + ' · ' + esc(p0.model) + '</span><span style="font-size:26px;font-weight:900">' + tp.h + ':' + tp.m + ' <span class="muted">' + tp.ap + '</span></span></div>' +
-          '<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">' +
-            '<div style="display:flex;align-items:baseline;justify-content:space-between"><div class="time-hero" style="font-size:calc(var(--fs-hero) * 0.88)">' + pd.pct + '%</div><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:var(--success)">Printing</div><div class="muted" style="font-size:14px">' + esc(pd.rem) + '</div></div></div>' +
-            '<div class="bar" style="height:20px"><div style="width:' + pd.pct + '%"></div></div>' +
-            '<div class="muted" style="font-family:monospace">' + esc(pd.job) + ' · Layer ' + pd.layer + ' · ' + pd.fil + '</div>' +
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0">' +
+            '<span style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px"><span style="width:9px;height:9px;border-radius:99px;background:#38BDF8;box-shadow:0 0 12px #38BDF8"></span>' + esc(p0.name) + ' · ' + esc(p0.model) + '<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,0.16);color:#38BDF8">Printing</span></span>' +
+            '<span style="font-size:28px;font-weight:900;font-variant-numeric:tabular-nums">' + tp.h + ':' + tp.m + ' <span class="muted" style="font-size:13px">' + tp.ap + '</span></span>' +
           '</div>' +
-          '<div class="grid3" style="flex-shrink:0">' +
-            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--warm)">' + pd.nozzle + '°C</div><div class="tele-label">Nozzle</div></div>' +
-            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--accent)">' + pd.bed + '°C</div><div class="tele-label">Bed</div></div>' +
-            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--success)">' + pd.chamber + '°C</div><div class="tele-label">Chamber</div></div>' +
+          '<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr);gap:16px;align-items:center">' +
+            '<div style="height:100%;display:flex;align-items:center;justify-content:center">' + buildBrightRingSvg(pd.pct, '#38BDF8', '#4F7CFF', '#FF8A2B', pd.layer, pd.rem.toUpperCase(), 'apkpd', true) + '</div>' +
+            '<div style="height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;padding:6px 0">' +
+              '<div style="flex:1;min-height:90px">' + buildDualThermalSvg(pd.curve, pd.bed, '#FF8A2B', '#38BDF8', 'apkpdth') + '</div>' +
+              '<div><div class="bar" style="height:10px;background:rgba(255,255,255,0.10)"><div style="width:' + pd.pct + '%;background:linear-gradient(90deg,#4F7CFF,#38BDF8,#FF8A2B);box-shadow:0 0 14px rgba(56,189,248,0.65)"></div></div>' +
+                '<div style="display:flex;justify-content:space-between;font-size:11px;margin-top:5px" class="muted"><span style="font-family:monospace">' + esc(pd.job) + '</span><span>● ' + esc(pd.fil) + '</span></div></div>' +
+              '<div class="grid3">' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Nozzle</div><div class="pr-tele-val" style="color:#FF8A2B;font-size:16px">' + pd.nozzle + '°C</div><div class="pr-tele-bar"><div style="width:97%;background:#FF8A2B"></div></div></div>' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Bed</div><div class="pr-tele-val" style="color:#38BDF8;font-size:16px">' + pd.bed + '°C</div><div class="pr-tele-bar"><div style="width:100%;background:#38BDF8"></div></div></div>' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Chamber</div><div class="pr-tele-val" style="color:#34D399;font-size:16px">' + pd.chamber + '°C</div><div class="pr-tele-bar"><div style="width:64%;background:#34D399"></div></div></div>' +
+              '</div>' +
+            '</div>' +
           '</div>';
       }
 
@@ -1162,34 +1460,45 @@
         const cur = weatherData && weatherData.current;
         const daily = weatherData && weatherData.daily;
         const hourly = weatherData && weatherData.hourly;
-        let html = '<div class="row-col" style="background:var(--hero-bg);border-color:var(--border-strong);flex-shrink:0">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center">' +
-            '<div><div class="big-temp">' + (cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—') + '</div>' +
-            '<div style="font-size:14px;font-weight:700;color:var(--text-2);margin-top:4px">' + (cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Tap Sync to fetch live forecast') + '</div></div>' +
-            '<div style="text-align:right;font-size:13px;color:var(--text-2);line-height:1.5">' +
-              (CFG.showFeelsLike && cur ? '<div>Feels ' + Math.round(cur.apparent_temperature != null ? cur.apparent_temperature : cur.temperature_2m) + '°</div>' : '') +
-              '<div>Humidity ' + (cur ? Math.round(cur.relative_humidity_2m) + '%' : '—') + '</div>' +
-              '<div>Wind ' + (cur ? fmtWind(cur.wind_speed_10m) : '—') + '</div>' +
-            '</div>' +
+        let html = '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:4px 2px 10px;flex-shrink:0">' +
+          '<div><div style="font-size:3.6rem;font-weight:300;line-height:0.95;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">' + (cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—') + '</div>' +
+          '<div style="font-size:13px;font-weight:600;color:var(--text-2);margin-top:6px">' + (cur ? weatherText(cur.weather_code) : 'Tap Sync to fetch live forecast') + (CFG.showFeelsLike && cur ? ' · Feels ' + Math.round(cur.apparent_temperature != null ? cur.apparent_temperature : cur.temperature_2m) + '°' : '') + '</div></div>' +
+          '<div style="position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:4px">' +
+            '<div style="font-size:48px;line-height:1;filter:drop-shadow(0 0 18px var(--warm))">' + (cur ? weatherEmoji(cur.weather_code) : '⛅') + '</div>' +
+            '<div class="muted" style="font-size:11px;font-variant-numeric:tabular-nums">' + (cur ? Math.round(cur.relative_humidity_2m) + '% · ' + fmtWind(cur.wind_speed_10m) : '') + '</div>' +
           '</div>' +
         '</div>';
 
-        if (CFG.showHourly && hourly && hourly.time) {
-          const startIdx = Math.max(0, new Date().getHours());
-          html += '<div class="hourly-strip">';
-          for (let i = startIdx; i < Math.min(startIdx + 8, hourly.time.length); i++) {
-            const hr = new Date(hourly.time[i]).getHours();
-            const hLbl = CFG.use24Hour ? (String(hr).padStart(2,'0') + ':00') : ((hr%12||12) + (hr>=12?'p':'a'));
-            html += '<div class="hour-box"><div class="muted" style="font-size:11px">' + hLbl + '</div><div style="font-size:20px;margin:2px 0">' + weatherEmoji(hourly.weather_code[i]) + '</div><div style="font-weight:800">' + Math.round(hourly.temperature_2m[i]) + '°</div></div>';
-          }
-          html += '</div>';
+        if (CFG.showForecast && daily && daily.time) {
+          const mins = daily.temperature_2m_min.slice(0, 5);
+          const maxs = daily.temperature_2m_max.slice(0, 5);
+          const mnW = Math.min.apply(null, mins), mxW = Math.max.apply(null, maxs), spW = Math.max(1, mxW - mnW);
+          html += '<div class="fill-list" style="gap:2px;justify-content:center">' + daily.time.slice(0, 5).map((dt, i) => {
+            const dayName = i === 0 ? 'Today' : new Date(dt + 'T12:00:00').toLocaleDateString(undefined, { weekday:'short' });
+            const lPct = Math.round(((daily.temperature_2m_min[i] - mnW) / spW) * 100);
+            const wPct = Math.max(16, Math.round(((daily.temperature_2m_max[i] - daily.temperature_2m_min[i]) / spW) * 100));
+            return '<div style="display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12px">' +
+              '<span style="font-weight:700;min-width:46px">' + esc(dayName) + '</span>' +
+              '<span style="font-size:15px">' + weatherEmoji(daily.weather_code ? daily.weather_code[i] : 0) + '</span>' +
+              '<span class="muted" style="width:28px;text-align:right;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_min[i]) + '°</span>' +
+              '<div style="flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,0.10);position:relative;overflow:hidden"><div style="position:absolute;top:0;bottom:0;left:' + lPct + '%;width:' + Math.min(100 - lPct, wPct) + '%;border-radius:99px;background:linear-gradient(90deg,var(--secondary),var(--warm))"></div></div>' +
+              '<span style="font-weight:800;width:28px;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_max[i]) + '°</span>' +
+            '</div>';
+          }).join('') + '</div>';
         }
 
-        if (CFG.showForecast && daily && daily.time) {
-          html += '<div class="fill-list">' + daily.time.slice(0, 7).map((dt, i) => {
-            const dayName = i === 0 ? 'Today' : new Date(dt + 'T12:00:00').toLocaleDateString(undefined, { weekday:'short' });
-            return '<div class="row fill-item" style="padding:8px 14px"><span style="font-weight:800;min-width:56px">' + esc(dayName) + '</span><span style="font-size:18px">' + weatherEmoji(daily.weather_code ? daily.weather_code[i] : 0) + '</span><span style="font-weight:900;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_max[i]) + '° <span class="muted">/ ' + Math.round(daily.temperature_2m_min[i]) + '°</span></span></div>';
-          }).join('') + '</div>';
+        if (CFG.showHourly && hourly && hourly.time) {
+          const startIdx = Math.max(0, new Date().getHours());
+          const items = [];
+          for (let i = startIdx; i < Math.min(startIdx + 6, hourly.time.length); i++) {
+            const hr = new Date(hourly.time[i]).getHours();
+            const lbl = CFG.use24Hour ? (String(hr).padStart(2,'0') + ':00') : ((hr%12||12) + ' ' + (hr>=12?'PM':'AM'));
+            const code = hourly.weather_code ? hourly.weather_code[i] : 0;
+            items.push('<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-size:10px;opacity:0.65;white-space:nowrap">' + lbl + '</span><span style="font-size:16px">' + weatherEmoji(code) + '</span><strong style="font-size:12px;font-variant-numeric:tabular-nums;color:#fff">' + Math.round(hourly.temperature_2m[i]) + '°</strong></div>');
+          }
+          if (items.length) {
+            html += '<div class="edge-fade-x" style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 4px 2px;flex-shrink:0">' + items.join('') + '</div>';
+          }
         }
         body.innerHTML = html;
       } else if (activeTab === 'calendar') {
@@ -1211,14 +1520,41 @@
           '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'home\')">⚙ Configure Home Assistant</button>';
       } else if (activeTab === 'printers') {
         const ps = (CFG.printers || []).filter(p => p.enabled);
-        body.innerHTML = '<div class="fill-list">' + (ps.length ? ps.map((p, i) => {
+        const isOne = ps.length === 1;
+        body.innerHTML = '<div class="fill-list" style="gap:10px">' + (ps.length ? ps.map((p, i) => {
           const pd = PRINTER_DEMO[i % PRINTER_DEMO.length];
-          const col = pd.state === 'PRINTING' ? 'var(--success)' : (pd.state === 'PAUSED' ? 'var(--warm)' : 'var(--accent)');
-          return '<div class="row-col fill-item">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:16px">' + esc(p.name) + '</strong> <span class="muted">(' + esc(p.model) + ')</span></div><span style="font-size:13px;font-weight:900;color:' + col + '">' + pd.state + ' · ' + pd.pct + '%</span></div>' +
-            '<div class="bar" style="height:12px"><div style="width:' + pd.pct + '%"></div></div>' +
-            '<div class="muted">' + esc(pd.job) + ' · ' + esc(pd.rem) + ' · Layer ' + pd.layer + '</div>' +
-            '<div class="grid3" style="font-size:12px"><div class="tele-cell"><div class="tele-label">Nozzle</div><div class="tele-val">' + pd.nozzle + '°C</div></div><div class="tele-cell"><div class="tele-label">Bed</div><div class="tele-val">' + pd.bed + '°C</div></div><div class="tele-cell"><div class="tele-label">Chamber</div><div class="tele-val">' + pd.chamber + '°C</div></div></div>' +
+          const col = pd.state === 'PRINTING' ? '#38BDF8' : (pd.state === 'COMPLETE' ? '#34D399' : (pd.state === 'PAUSED' ? '#FBBF24' : '#94A3B8'));
+          const secCol = pd.state === 'PRINTING' ? '#4F7CFF' : (pd.state === 'COMPLETE' ? '#06B6D4' : (pd.state === 'PAUSED' ? '#FF7A29' : '#64748B'));
+          const wCol = pd.state === 'COMPLETE' ? '#34D399' : '#FF8A2B';
+          const nPct = Math.min(100, Math.round((pd.nozzle / Math.max(1, pd.nTarget || 250)) * 100));
+          const bPct = Math.min(100, Math.round((pd.bed / Math.max(1, pd.bTarget || 100)) * 100));
+          const cPct = Math.min(100, Math.round((pd.chamber / 60) * 100));
+          if (isOne) {
+            return '<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><div><strong style="font-size:18px;display:block">' + esc(p.name) + '</strong><span class="muted" style="font-size:12px">' + esc(p.model) + ' · <strong style="color:' + col + '">' + pd.state + '</strong> · ' + esc(pd.fil) + '</span></div><span style="padding:4px 12px;border-radius:99px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:800;color:' + col + '">' + esc(pd.rem) + '</span></div>' +
+              '<div style="flex:1.4;min-height:170px;display:flex;align-items:center;justify-content:center">' + buildBrightRingSvg(pd.pct, col, secCol, wCol, pd.layer, pd.rem.toUpperCase(), 'prb' + i, true) + '</div>' +
+              '<div style="flex:1;min-height:84px">' + buildDualThermalSvg(pd.curve, pd.bed, wCol, col, 'prdt' + i) + '</div>' +
+              '<div style="flex-shrink:0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span class="muted" style="font-family:monospace">' + esc(pd.job) + '</span><strong>Layer ' + pd.layer + '</strong></div><div class="bar" style="height:8px;background:rgba(255,255,255,0.10)"><div style="width:' + pd.pct + '%;background:linear-gradient(90deg,' + secCol + ',' + col + ',' + wCol + ')"></div></div></div>' +
+              '<div class="grid3" style="flex-shrink:0">' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Nozzle</div><div class="pr-tele-val" style="color:' + wCol + ';font-size:16px">' + pd.nozzle + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, nPct) + '%;background:' + wCol + '"></div></div></div>' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Bed</div><div class="pr-tele-val" style="color:' + col + ';font-size:16px">' + pd.bed + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, bPct) + '%;background:' + col + '"></div></div></div>' +
+                '<div class="pr-tele"><div class="pr-tele-lbl">Chamber</div><div class="pr-tele-val" style="color:#34D399;font-size:16px">' + pd.chamber + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, cPct) + '%;background:#34D399"></div></div></div>' +
+              '</div></div>';
+          }
+          return '<div class="pr-tile fill-item">' +
+            '<div style="display:flex;align-items:center;gap:14px;flex:1;min-height:0">' +
+              buildBrightRingSvg(pd.pct, col, secCol, wCol, pd.layer, pd.rem, 'prm' + i, false) +
+              '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="min-width:0"><strong style="font-size:15px;display:block">' + esc(p.name) + '</strong><span class="muted" style="font-size:11px">' + esc(p.model) + ' · <span style="color:' + col + ';font-weight:700">' + pd.state + '</span></span></div><strong style="font-size:12px;flex-shrink:0">' + esc(pd.rem) + '</strong></div>' +
+                '<div class="bar" style="height:7px;background:rgba(255,255,255,0.10)"><div style="width:' + pd.pct + '%;background:linear-gradient(90deg,' + secCol + ',' + col + ',' + wCol + ')"></div></div>' +
+                '<div style="display:flex;justify-content:space-between;font-size:10px" class="muted"><span style="font-family:monospace">' + esc(pd.job) + '</span><span>L' + pd.layer + '</span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid3" style="flex-shrink:0">' +
+              '<div class="pr-tele"><div class="pr-tele-lbl">Nozzle</div><div class="pr-tele-val" style="color:' + wCol + '">' + pd.nozzle + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, nPct) + '%;background:' + wCol + '"></div></div></div>' +
+              '<div class="pr-tele"><div class="pr-tele-lbl">Bed</div><div class="pr-tele-val" style="color:' + col + '">' + pd.bed + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, bPct) + '%;background:' + col + '"></div></div></div>' +
+              '<div class="pr-tele"><div class="pr-tele-lbl">Chamber</div><div class="pr-tele-val" style="color:#34D399">' + pd.chamber + '°C</div><div class="pr-tele-bar"><div style="width:' + Math.max(8, cPct) + '%;background:#34D399"></div></div></div>' +
+            '</div>' +
           '</div>';
         }).join('') : '<div class="row-col fill-item" style="align-items:center;justify-content:center"><div class="muted">No printers enabled.</div></div>') + '</div>' +
         '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'printers\')">⚙ Manage Printers</button>';
@@ -1478,17 +1814,26 @@
           '<div><div class="sec-title">Color Palette</div><div class="swatch-grid">' +
             Object.keys(PALETTES).map(k => '<button class="swatch-btn ' + (CFG.tabletPalette===k?'active':'') + '" onclick="CFG.tabletPalette=\'' + k + '\';saveCfg();applyTheme();renderSettings()"><span class="swatch-dot" style="background:' + PALETTES[k].dot + '"></span>' + PALETTES[k].label + '</button>').join('') +
           '</div></div>' +
-          '<div><div class="sec-title">Clock Face (All 16)</div><div class="chip-grid">' +
+          '<div><div class="sec-title">Clock Face (All 18)</div><div class="chip-grid">' +
             CLOCK_FACES.map(f => '<button class="chip-btn ' + (CFG.clockTheme===f.id?'active':'') + '" onclick="CFG.clockTheme=\'' + f.id + '\';saveCfg();updateClock();renderSettings()">' + esc(f.label) + '</button>').join('') +
           '</div></div>' +
+          '<div><div class="sec-title">Layout &amp; Frosted Glass</div><div class="chip-grid">' +
+            [['wide-left','Wide Left'],['balanced','50 / 50'],['wide-right','Wide Right']].map(r => '<button class="chip-btn ' + ((CFG.splitRatio||'wide-left')===r[0]?'active':'') + '" onclick="CFG.splitRatio=\'' + r[0] + '\';saveCfg();applyTheme();measureClockVars();renderSettings()">' + r[1] + '</button>').join('') +
+          '</div></div>' +
+          '<div class="grid2">' +
+            '<div class="sub-card"><span class="inp-label">Widget Blur (' + (CFG.widgetBlurPx!=null?CFG.widgetBlurPx:26) + 'px)</span><input type="range" min="8" max="44" value="' + (CFG.widgetBlurPx!=null?CFG.widgetBlurPx:26) + '" oninput="CFG.widgetBlurPx=Number(this.value);saveCfg();applyTheme()"/></div>' +
+            '<div class="sub-card"><span class="inp-label">Glass Opacity (' + (CFG.widgetOpacity!=null?CFG.widgetOpacity:54) + '%)</span><input type="range" min="24" max="82" value="' + (CFG.widgetOpacity!=null?CFG.widgetOpacity:54) + '" oninput="CFG.widgetOpacity=Number(this.value);saveCfg();applyTheme()"/></div>' +
+          '</div>' +
           '<div><div class="sec-title">Clock Typography</div><div class="chip-grid">' +
             [['condensed','Condensed'],['geometric','Geometric'],['mono','Mono'],['serif','Serif']].map(f => '<button class="chip-btn ' + (CFG.clockFont===f[0]?'active':'') + '" onclick="CFG.clockFont=\'' + f[0] + '\';saveCfg();applyTheme();updateClock();renderSettings()">' + f[1] + '</button>').join('') +
           '</div></div>' +
           '<div class="grid2">' +
+            swRow('Swap Left / Right Columns', CFG.columnsSwapped, 'CFG.columnsSwapped=!CFG.columnsSwapped;saveCfg();applyTheme();measureClockVars();renderSettings()') +
+            swRow('Ambient Glow Motion', CFG.ambientMotion !== false, 'CFG.ambientMotion=!(CFG.ambientMotion!==false);saveCfg();applyTheme();renderSettings()') +
             swRow('Dark Mode', effectiveDark(), 'CFG.tabletDarkMode=!effectiveDark();saveCfg();applyTheme();renderSettings()') +
             swRow('24-Hour Clock', CFG.use24Hour, 'CFG.use24Hour=!CFG.use24Hour;saveCfg();updateClock();renderSettings()') +
             swRow('Weather-Reactive Art', CFG.weatherReactiveArt, 'CFG.weatherReactiveArt=!CFG.weatherReactiveArt;saveCfg();updateClock();renderSettings()') +
-            swRow('Fullscreen Clock Only', CFG.clockFullscreen, 'CFG.clockFullscreen=!CFG.clockFullscreen;saveCfg();applyTheme();updateClock();renderSettings()') +
+            swRow('Fullscreen Clock Only', CFG.clockFullscreen, 'CFG.clockFullscreen=!CFG.clockFullscreen;saveCfg();applyTheme();measureClockVars();updateClock();renderSettings()') +
             swRow('Fullscreen Telemetry', CFG.showFullscreenTelemetry, 'CFG.showFullscreenTelemetry=!CFG.showFullscreenTelemetry;saveCfg();updateClock();renderSettings()') +
             swRow('Gallery Mode', CFG.galleryMode, 'CFG.galleryMode=!CFG.galleryMode;saveCfg();applyTheme();renderSettings()') +
             swRow('Show Top Status Strip', CFG.showStatusStrip, 'CFG.showStatusStrip=!CFG.showStatusStrip;saveCfg();applyTheme();renderSettings()') +
