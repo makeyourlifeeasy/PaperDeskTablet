@@ -40,10 +40,9 @@
 
     /* Top Bar */
     .topbar {
-      height: 48px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; gap: 10px;
-      flex-shrink: 0; background: color-mix(in srgb, var(--surface) 78%, transparent);
-      backdrop-filter: blur(8px);
+      height: 46px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; gap: 8px;
+      flex-shrink: 0; background: var(--surface);
     }
     .topbar .left { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
     .topbar .right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -62,56 +61,105 @@
 
     /* Note Banner */
     .note {
-      margin: 8px 10px 0; padding: 8px 12px; border-radius: 12px;
+      margin: 6px 8px 0; padding: 7px 12px; border-radius: 12px;
       border: 1px solid var(--warm); background: var(--warm-soft);
       font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
 
     /* Main Grid */
     .grid {
-      flex: 1; min-height: 0; padding: 10px; display: grid; gap: 10px;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      flex: 1; min-height: 0; padding: 8px; display: grid; gap: 8px;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
     }
     .grid.clock-only { grid-template-columns: 1fr; }
     @media (orientation: portrait) {
-      .grid:not(.clock-only) { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1.05fr); }
+      .grid:not(.clock-only) { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.12fr) minmax(0, 1fr); }
     }
-    .left-col { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+    .left-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: 8px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 14px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+      padding: 12px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
     }
     .clock-card {
-      flex: 1; min-height: 0; background: var(--hero-bg); border: 1px solid var(--border-strong);
-      border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column;
+      flex: 1; min-height: 0; min-width: 0; background: var(--hero-bg); border: 1px solid var(--border-strong);
+      border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column;
       justify-content: space-between; position: relative; overflow: hidden;
+      --fs-hero: 120px;
+      --fs-split: 78px;
+      --fs-stack: 128px;
+      --fs-orb: 72px;
+      --fs-word: 28px;
+      --dial-sz: 260px;
+      --orb-sz: 320px;
     }
 
-    /* Giant Typography */
+    /* Dynamic Edge-to-Edge Clock Typography */
     .cfont { font-family: var(--clock-font); font-variant-numeric: tabular-nums; }
     .time-hero {
-      font-family: var(--clock-font); font-size: clamp(4.9rem, 11.2vw, 9.6rem);
+      font-family: var(--clock-font); font-size: var(--fs-hero);
       font-weight: 800; line-height: 0.84; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .clock-only .time-hero { font-size: clamp(6.8rem, 17vw, 14.5rem); }
     .time-med {
-      font-family: var(--clock-font); font-size: clamp(3.6rem, 7.6vw, 6.8rem);
-      font-weight: 800; line-height: 0.88; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+      font-family: var(--clock-font); font-size: var(--fs-split);
+      font-weight: 800; line-height: 0.86; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .clock-only .time-med { font-size: clamp(5.2rem, 12vw, 9.8rem); }
-    .ampm { font-size: clamp(1rem, 2.2vw, 1.6rem); font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
-    .sec-big { font-size: clamp(1.2rem, 2.8vw, 2.2rem); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+    .time-stack {
+      font-family: var(--clock-font); font-size: var(--fs-stack);
+      font-weight: 800; line-height: 0.80; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .time-orb {
+      font-family: var(--clock-font); font-size: var(--fs-orb);
+      font-weight: 800; line-height: 0.86; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ampm { font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+    .sec-big { font-size: 2rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1; }
+    .eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
     .muted { color: var(--muted); font-size: 12px; }
+    .weather-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px;
+      color: var(--text-2); background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* Non-wrapping Full-Height Clock Grids */
+    .clock-split {
+      flex: 1; min-height: 0; min-width: 0; display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; align-items: center;
+    }
+    .dial-box {
+      width: 100%; height: 100%; min-height: 0; min-width: 0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ring-box {
+      position: relative; flex: 1; min-height: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; pointer-events: none;
+    }
+    .bento-grid {
+      flex: 1; min-height: 0; min-width: 0; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.65fr) minmax(0, 1fr); gap: 10px;
+    }
+    .stack-grid {
+      flex: 1; min-height: 0; min-width: 0; display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 12px; overflow: hidden;
+    }
 
     /* Telemetry Strip inside clock cards */
     .telemetry-strip {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-      padding-top: 10px; border-top: 1px solid var(--border); flex-shrink: 0;
+      padding-top: 9px; border-top: 1px solid var(--border); flex-shrink: 0;
     }
     .tele-cell {
-      background: color-mix(in srgb, var(--surface) 62%, transparent);
-      border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; min-width: 0;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+      padding: 7px 10px; min-width: 0;
     }
     .tele-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
     .tele-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -128,35 +176,40 @@
     }
     button.glance-tile { cursor: pointer; }
     button.glance-tile:active { transform: scale(0.98); }
-    .glance-tile.highlight { border-color: var(--border-strong); background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface)); }
+    .glance-tile.highlight { border-color: var(--border-strong); background: var(--accent-soft); }
     .glance-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
     .glance-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .glance-sub { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Specialized Clocks */
     .word-grid {
-      flex: 1; display: grid; grid-template-columns: repeat(11, 1fr); align-items: center;
-      font-family: ui-monospace, "Cascadia Mono", monospace; text-align: center; font-weight: 800;
-      font-size: clamp(1rem, 2.35vw, 1.85rem); line-height: 1.05; letter-spacing: 0.04em;
+      flex: 1; min-height: 0; width: 100%; display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      grid-template-rows: repeat(10, minmax(0, 1fr));
+      align-items: center; justify-items: center;
+      font-family: ui-monospace, "Cascadia Mono", monospace; font-weight: 900;
+      font-size: var(--fs-word); line-height: 1; user-select: none;
     }
     .word-on { color: var(--accent); text-shadow: 0 0 18px var(--accent-soft); }
-    .word-off { color: var(--muted); opacity: 0.22; }
+    .word-off { color: var(--muted); opacity: 0.2; }
+    .cal-head-row {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px;
+      text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); flex-shrink: 0;
+    }
     .cal-grid {
-      flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-      text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
-      align-content: stretch;
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px; text-align: center; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
     .cal-cell {
-      display: flex; align-items: center; justify-content: center; border-radius: 10px;
-      background: color-mix(in srgb, var(--surface) 45%, transparent); min-height: 30px;
+      display: flex; align-items: center; justify-content: center; border-radius: 11px;
+      background: var(--surface-alt); min-height: 0; height: 100%; width: 100%;
     }
-    .cal-cell.head { background: transparent; font-size: 10px; font-weight: 800; color: var(--muted); min-height: 20px; }
     .cal-cell.today { background: var(--accent); color: var(--accent-contrast); font-weight: 900; box-shadow: 0 4px 16px var(--accent-soft); }
-    .cal-cell.dim { background: transparent; opacity: 0.28; }
+    .cal-cell.dim { background: transparent; opacity: 0.2; }
 
     /* Right Panel */
     .tabs {
-      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 9px; margin-bottom: 10px;
+      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
       border-bottom: 1px solid var(--border); flex-shrink: 0; scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -165,42 +218,45 @@
       background: var(--surface-alt); color: var(--text-2); cursor: pointer; min-height: 34px;
     }
     .tab.active { background: var(--accent); color: var(--accent-contrast); }
-    .panel-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 2px; }
+    .panel-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
     .panel-body::-webkit-scrollbar, .modal-body::-webkit-scrollbar { width: 5px; }
     .panel-body::-webkit-scrollbar-thumb, .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
 
+    .fill-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .fill-item { flex: 1; min-height: 44px; }
     .row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
     }
     .row-col {
-      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px;
-      display: flex; flex-direction: column; gap: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .bar { width: 100%; height: 9px; border-radius: 99px; background: var(--bg); overflow: hidden; }
+    .bar { width: 100%; height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; }
     .bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--success)); }
-    .big-temp { font-size: 2.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .big-temp { font-size: 3.1rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .hourly-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .auto-fill-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+    .hourly-strip { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; }
     .hour-box {
-      flex: 1; min-width: 58px; background: var(--surface-alt); border: 1px solid var(--border);
+      flex: 1; min-width: 56px; background: var(--surface-alt); border: 1px solid var(--border);
       border-radius: 12px; padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums;
     }
     .habit-dots { display: flex; gap: 5px; align-items: center; }
-    .hdot { width: 11px; height: 11px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); }
+    .hdot { width: 13px; height: 13px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); }
     .hdot.on { background: var(--success); border-color: var(--success); }
     .toggle-tile {
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      border-radius: 14px; padding: 12px; text-align: left; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
+      border-radius: 16px; padding: 14px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 76px; height: 100%;
     }
     .toggle-tile.on { background: var(--accent-soft); border-color: var(--accent); }
     .media-hero {
-      border-radius: 18px; padding: 18px; color: #fff;
+      flex: 1; border-radius: 18px; padding: 20px; color: #fff;
       background: linear-gradient(135deg, var(--accent) 0%, #1E293B 55%, var(--secondary) 100%);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 210px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 220px;
     }
 
     /* Fullscreen Overlays */
@@ -754,58 +810,89 @@
       '</div>';
     }
 
+    function measureClockVars() {
+      const card = document.getElementById('clockCard');
+      if (!card) return;
+      const w = Math.max(240, card.clientWidth - 28);
+      const h = Math.max(180, card.clientHeight - 28);
+      const s = card.style;
+      const fsHero = Math.max(54, Math.min(w * 0.255, h * 0.44, 290));
+      const fsSplit = Math.max(42, Math.min(w * 0.145, h * 0.34, 190));
+      const fsStack = Math.max(56, Math.min(w * 0.31, h * 0.42, 240));
+      const fsOrb = Math.max(38, Math.min(w * 0.135, h * 0.24, 140));
+      const fsWord = Math.max(13, Math.min(w / 14.5, h / 12.6, 56));
+      const dialSz = Math.max(120, Math.min(w * 0.46, h * 0.72, 420));
+      const orbSz = Math.max(160, Math.min(w * 0.88, h * 0.70, 480));
+      s.setProperty('--fs-hero', Math.round(fsHero) + 'px');
+      s.setProperty('--fs-split', Math.round(fsSplit) + 'px');
+      s.setProperty('--fs-stack', Math.round(fsStack) + 'px');
+      s.setProperty('--fs-orb', Math.round(fsOrb) + 'px');
+      s.setProperty('--fs-word', Math.round(fsWord) + 'px');
+      s.setProperty('--dial-sz', Math.round(dialSz) + 'px');
+      s.setProperty('--orb-sz', Math.round(orbSz) + 'px');
+    }
+
     function renderAnalogSvg(d, opts) {
       opts = opts || {};
-      const sz = opts.size || 240;
       const hr = (d.getHours() % 12) * 30 + d.getMinutes() * 0.5;
       const mn = d.getMinutes() * 6 + d.getSeconds() * 0.1;
       const sc = d.getSeconds() * 6;
       const ringColor = opts.ring || 'var(--accent)';
-      const bg = opts.bg || 'color-mix(in srgb, var(--surface) 78%, transparent)';
+      const bg = opts.bg || 'var(--surface-alt)';
       let ticks = '';
       for (let i = 0; i < 60; i++) {
         const major = i % 5 === 0;
         const a = i * 6;
-        ticks += '<line x1="100" y1="' + (major ? 14 : 18) + '" x2="100" y2="' + (major ? 25 : 22) + '" stroke="' + (major ? 'var(--text)' : 'var(--muted)') + '" stroke-width="' + (major ? (opts.bold ? 3.4 : 2.6) : 1.1) + '" stroke-linecap="round" opacity="' + (major ? 0.95 : 0.45) + '" transform="rotate(' + a + ' 100 100)"/>';
+        ticks += '<line x1="100" y1="' + (major ? 14 : 18) + '" x2="100" y2="' + (major ? 26 : 22) + '" stroke="' + (major ? 'var(--text)' : 'var(--muted)') + '" stroke-width="' + (major ? (opts.bold ? 3.8 : 2.9) : 1.2) + '" stroke-linecap="round" opacity="' + (major ? 0.96 : 0.45) + '" transform="rotate(' + a + ' 100 100)"/>';
       }
       if (opts.bauhaus) {
         ticks += '<circle cx="100" cy="40" r="6" fill="var(--warm)"/><rect x="150" y="94" width="12" height="12" fill="var(--secondary)"/><polygon points="100,152 93,164 107,164" fill="var(--accent)"/>';
       }
       if (opts.scallop) {
-        ticks = '<circle cx="100" cy="100" r="88" fill="none" stroke="' + ringColor + '" stroke-width="5" stroke-dasharray="10 6" opacity="0.5"/>' + ticks;
+        ticks = '<circle cx="100" cy="100" r="89" fill="none" stroke="' + ringColor + '" stroke-width="5.5" stroke-dasharray="10 6" opacity="0.55"/>' + ticks;
       }
-      return '<svg viewBox="0 0 200 200" style="width:min(' + sz + 'px, 100%);height:min(' + sz + 'px, 100%);display:block;margin:auto;flex-shrink:1">' +
-        '<circle cx="100" cy="100" r="93" fill="' + bg + '" stroke="' + ringColor + '" stroke-width="' + (opts.stroke || 3) + '"/>' +
+      if (opts.nums) {
+        ticks += '<text x="100" y="45" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="900">12</text>' +
+          '<text x="158" y="106" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="900">3</text>' +
+          '<text x="100" y="168" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="900">6</text>' +
+          '<text x="42" y="106" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="900">9</text>';
+      }
+      const boxStyle = opts.fill ? 'width:100%;height:100%;max-width:var(--dial-sz);max-height:var(--dial-sz);display:block;' : 'width:100%;height:100%;display:block;';
+      return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" style="' + boxStyle + '">' +
+        '<circle cx="100" cy="100" r="93" fill="' + bg + '" stroke="' + ringColor + '" stroke-width="' + (opts.stroke || 3.4) + '"/>' +
         ticks +
-        '<line x1="100" y1="100" x2="100" y2="50" stroke="var(--text)" stroke-width="' + (opts.bold ? 7 : 5.5) + '" stroke-linecap="round" transform="rotate(' + hr + ' 100 100)"/>' +
-        '<line x1="100" y1="100" x2="100" y2="28" stroke="var(--text-2)" stroke-width="' + (opts.bold ? 4.8 : 3.8) + '" stroke-linecap="round" transform="rotate(' + mn + ' 100 100)"/>' +
-        '<line x1="100" y1="112" x2="100" y2="24" stroke="' + (opts.secColor || 'var(--accent)') + '" stroke-width="2.2" stroke-linecap="round" transform="rotate(' + sc + ' 100 100)"/>' +
-        '<circle cx="100" cy="100" r="5.5" fill="' + (opts.secColor || 'var(--accent)') + '"/>' +
+        '<line x1="100" y1="100" x2="100" y2="50" stroke="var(--text)" stroke-width="' + (opts.bold ? 7.8 : 6) + '" stroke-linecap="round" transform="rotate(' + hr + ' 100 100)"/>' +
+        '<line x1="100" y1="100" x2="100" y2="27" stroke="var(--text-2)" stroke-width="' + (opts.bold ? 5.2 : 4.2) + '" stroke-linecap="round" transform="rotate(' + mn + ' 100 100)"/>' +
+        '<line x1="100" y1="114" x2="100" y2="23" stroke="' + (opts.secColor || 'var(--accent)') + '" stroke-width="2.6" stroke-linecap="round" transform="rotate(' + sc + ' 100 100)"/>' +
+        '<circle cx="100" cy="100" r="6" fill="' + (opts.secColor || 'var(--accent)') + '"/>' +
       '</svg>';
     }
 
     function renderWordClock(d) {
       const rows = ['ITLISASAMPM','ACQUARTERDC','TWENTYFIVEX','HALFSTENFTO','PASTERUNINE','ONESIXTHREE','FOURFIVETWO','EIGHTELEVEN','SEVENTWELVE','TENSEOCLOCK'];
       let h = d.getHours() % 12;
+      const h24 = d.getHours();
       const m = d.getMinutes();
+      const remDots = m % 5;
       if (m >= 35) h = (h + 1) % 12;
-      const words = new Set(['IT','IS']);
+      const words = new Set(['IT','IS', h24 < 12 ? 'AM' : 'PM']);
       if (m < 5) words.add('OCLOCK');
       else if (m < 10) { words.add('FIVE_M'); words.add('PAST'); }
       else if (m < 15) { words.add('TEN_M'); words.add('PAST'); }
-      else if (m < 20) { words.add('QUARTER'); words.add('PAST'); }
+      else if (m < 20) { words.add('A_Q'); words.add('QUARTER'); words.add('PAST'); }
       else if (m < 25) { words.add('TWENTY'); words.add('PAST'); }
       else if (m < 30) { words.add('TWENTY'); words.add('FIVE_M'); words.add('PAST'); }
       else if (m < 35) { words.add('HALF'); words.add('PAST'); }
       else if (m < 40) { words.add('TWENTY'); words.add('FIVE_M'); words.add('TO'); }
       else if (m < 45) { words.add('TWENTY'); words.add('TO'); }
-      else if (m < 50) { words.add('QUARTER'); words.add('TO'); }
+      else if (m < 50) { words.add('A_Q'); words.add('QUARTER'); words.add('TO'); }
       else if (m < 55) { words.add('TEN_M'); words.add('TO'); }
       else { words.add('FIVE_M'); words.add('TO'); }
       const hMap = {0:'TWELVE',1:'ONE',2:'TWO',3:'THREE',4:'FOUR',5:'FIVE',6:'SIX',7:'SEVEN',8:'EIGHT',9:'NINE',10:'TEN',11:'ELEVEN'};
       words.add(hMap[h]);
       const spans = [
-        [0,0,2,'IT'],[0,3,5,'IS'],[1,2,9,'QUARTER'],[2,0,6,'TWENTY'],[2,6,10,'FIVE_M'],
+        [0,0,2,'IT'],[0,3,5,'IS'],[0,7,9,'AM'],[0,9,11,'PM'],
+        [1,0,1,'A_Q'],[1,2,9,'QUARTER'],[2,0,6,'TWENTY'],[2,6,10,'FIVE_M'],
         [3,0,4,'HALF'],[3,5,8,'TEN_M'],[3,9,11,'TO'],[4,0,4,'PAST'],[4,7,11,'NINE'],
         [5,0,3,'ONE'],[5,3,6,'SIX'],[5,6,11,'THREE'],[6,0,4,'FOUR'],[6,4,8,'FIVE'],[6,8,11,'TWO'],
         [7,0,5,'EIGHT'],[7,5,11,'ELEVEN'],[8,0,5,'SEVEN'],[8,5,11,'TWELVE'],[9,0,3,'TEN'],[9,5,11,'OCLOCK']
@@ -818,140 +905,217 @@
           html += '<span class="' + (onMap[r+'-'+c] ? 'word-on' : 'word-off') + '">' + rows[r][c] + '</span>';
         }
       }
-      return html + '</div>';
+      html += '</div>';
+      return { html, remDots };
     }
 
     function renderClockFace(d) {
       const tp = fmtTimeParts(d);
-      const dateStr = d.toLocaleDateString(undefined, { weekday:'long', month:'short', day:'numeric' });
+      const dateStr = d.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+      const dateShort = d.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' });
       const cur = weatherData && weatherData.current;
       const tempStr = cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—';
       const condStr = cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Syncing weather';
+      const hiLo = (weatherData && weatherData.daily) ? ('H ' + Math.round(weatherData.daily.temperature_2m_max[0]) + '° · L ' + Math.round(weatherData.daily.temperature_2m_min[0]) + '°') : '';
       const theme = CFG.clockTheme || 'mountains';
-      const dialSz = CFG.clockFullscreen ? 310 : 245;
+      const weatherPill = '<div class="weather-pill">' + esc(condStr) + ' · <span style="color:var(--text);font-weight:900">' + esc(tempStr) + '</span></div>';
 
-      const weatherPill = '<div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--text-2);background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid var(--border);padding:5px 11px;border-radius:99px">' + esc(condStr) + ' · <span style="color:var(--text);font-weight:900">' + esc(tempStr) + '</span></div>';
-
+      // 8. Word Clock — edge-to-edge matrix
       if (theme === 'wordclock') {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          renderWordClock(d) + metricsStripHtml(d);
+        const wc = renderWordClock(d);
+        let dots = '';
+        for (let i = 1; i <= 4; i++) dots += '<span style="display:inline-block;width:12px;height:12px;border-radius:99px;background:' + (i <= wc.remDots ? 'var(--warm)' : 'var(--surface-alt)') + ';border:1px solid var(--border)"></span>';
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          wc.html +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);flex-shrink:0"><span class="muted" style="font-weight:800">' + tp.h + ':' + tp.m + ' ' + tp.ap + ' · ' + esc(CFG.location.name) + ' · ' + esc(tempStr) + '</span><div style="display:flex;gap:6px">' + dots + '</div></div>';
       }
 
-      if (theme === 'swiss' || theme === 'braun' || theme === 'bauhaus' || theme === 'scallop') {
-        const opts = theme === 'braun' ? { size:dialSz, bold:true, secColor:'var(--warm)' }
-          : theme === 'bauhaus' ? { size:dialSz, bauhaus:true, ring:'var(--secondary)' }
-          : theme === 'scallop' ? { size:dialSz, scallop:true, ring:'var(--accent)' }
-          : { size:dialSz, ring:'var(--accent)', secColor:'var(--danger)' };
-        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:6px 0;flex-wrap:wrap">' +
-            renderAnalogSvg(d, opts) +
-            '<div style="text-align:center"><div class="time-med">' + tp.h + ':' + tp.m + '</div><div style="display:flex;justify-content:center;gap:10px;margin-top:6px"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
-          '</div>' + metricsStripHtml(d);
-      }
-
-      if (theme === 'hybrid') {
-        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">' +
-            renderAnalogSvg(d, { size: dialSz - 15 }) +
-            '<div><div class="eyebrow" style="margin-bottom:6px">' + esc(CFG.location.name) + '</div><div class="time-med">' + tp.h + '<br/>' + tp.m + '</div><div style="display:flex;gap:8px;margin-top:8px;align-items:baseline"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
-          '</div>' + metricsStripHtml(d);
-      }
-
-      if (theme === 'calendar') {
-        const y = d.getFullYear(), mo = d.getMonth(), today = d.getDate();
-        const firstDay = new Date(y, mo, 1).getDay();
-        const dim = new Date(y, mo + 1, 0).getDate();
-        let cells = ['S','M','T','W','T','F','S'].map(x => '<div class="cal-cell head">' + x + '</div>').join('');
-        for (let i = 0; i < firstDay; i++) cells += '<div class="cal-cell dim"></div>';
-        for (let day = 1; day <= dim; day++) cells += '<div class="cal-cell' + (day === today ? ' today' : '') + '">' + day + '</div>';
-        return '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">' +
-            '<div><div class="eyebrow">' + esc(d.toLocaleDateString(undefined,{month:'long',year:'numeric'})) + '</div><div class="time-med">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
-            weatherPill +
-          '</div>' +
-          '<div class="cal-grid" style="margin:10px 0">' + cells + '</div>' + metricsStripHtml(d);
-      }
-
-      if (theme === 'orbital' || theme === 'radial' || theme === 'stackrings') {
-        const secPct = (d.getSeconds() / 60) * 100;
-        const minPct = (d.getMinutes() / 60) * 100;
-        const hrPct = ((d.getHours() % 12) / 12) * 100;
-        const r1 = 2 * Math.PI * 84, r2 = 2 * Math.PI * 66, r3 = 2 * Math.PI * 48;
-        const ringSvg = '<svg viewBox="0 0 200 200" style="width:min(' + dialSz + 'px,100%);height:min(' + dialSz + 'px,100%);flex-shrink:0">' +
-          '<circle cx="100" cy="100" r="84" fill="none" stroke="var(--border)" stroke-width="11"/>' +
-          '<circle cx="100" cy="100" r="84" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r1.toFixed(1) + '" stroke-dashoffset="' + (r1*(1-secPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
-          '<circle cx="100" cy="100" r="66" fill="none" stroke="var(--border)" stroke-width="11"/>' +
-          '<circle cx="100" cy="100" r="66" fill="none" stroke="var(--secondary)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r2.toFixed(1) + '" stroke-dashoffset="' + (r2*(1-minPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
-          '<circle cx="100" cy="100" r="48" fill="none" stroke="var(--border)" stroke-width="11"/>' +
-          '<circle cx="100" cy="100" r="48" fill="none" stroke="var(--warm)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + r3.toFixed(1) + '" stroke-dashoffset="' + (r3*(1-hrPct/100)).toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
-          '<text x="100" y="106" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="900">' + Math.round(dayProgressPct(d)) + '%</text>' +
-        '</svg>';
-        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap">' +
-            ringSvg +
-            '<div><div class="time-hero" style="font-size:clamp(4.4rem,9vw,8rem)">' + tp.h + ':' + tp.m + '</div><div style="display:flex;gap:10px;margin-top:6px;align-items:baseline"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
-          '</div>' + metricsStripHtml(d);
-      }
-
-      if (theme === 'bento') {
-        const nextEv = CFG.calendarEvents[0];
-        const doneCount = CFG.deskTasks.filter(x => x.done).length;
-        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;display:flex;align-items:center;justify-content:center"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div style="display:flex;flex-direction:column;margin-left:10px;gap:2px"><span class="ampm">' + (tp.ap || '24H') + '</span><span class="sec-big">' + tp.s + '</span></div></div>' +
-          '<div class="grid3" style="flex-shrink:0">' +
-            '<div class="tele-cell"><div class="tele-label">Next Event</div><div class="tele-val">' + esc(nextEv ? nextEv.startTime : 'Clear') + '</div><div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(nextEv ? nextEv.title : 'No meetings') + '</div></div>' +
-            '<div class="tele-cell"><div class="tele-label">Tasks</div><div class="tele-val">' + doneCount + ' / ' + CFG.deskTasks.length + '</div><div class="muted" style="font-size:11px">Completed today</div></div>' +
-            '<div class="tele-cell"><div class="tele-label">Day Used</div><div class="tele-val">' + dayProgressPct(d) + '%</div><div class="muted" style="font-size:11px">' + (24 - d.getHours()) + 'h remaining</div></div>' +
-          '</div>';
-      }
-
-      if (theme === 'printdash') {
-        const p0 = (CFG.printers && CFG.printers[0]) || { name:'Workshop Printer', model:'P1S' };
-        const pd = PRINTER_DEMO[0];
-        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">3D Print Studio · ' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">' +
-            '<div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px"><div class="time-hero">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div><span style="font-size:28px;font-weight:900;color:var(--success)">' + pd.pct + '%</span></div>' +
-            '<div class="sub-card" style="background:color-mix(in srgb,var(--surface) 75%,transparent)">' +
-              '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>' + esc(p0.name) + ' (' + esc(p0.model) + ')</span><span style="color:var(--accent)">' + esc(pd.rem) + '</span></div>' +
-              '<div class="bar"><div style="width:' + pd.pct + '%"></div></div>' +
-              '<div class="muted" style="font-size:12px">' + esc(pd.job) + ' · Nozzle ' + pd.nozzle + '° · Bed ' + pd.bed + '° · Layer ' + pd.layer + '</div>' +
+      // 3. Swiss Minimalist — giant full-width clock + second bar
+      if (theme === 'swiss') {
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px solid var(--border-strong);flex-shrink:0"><strong style="font-size:18px">' + esc(CFG.location.name) + '</strong><span class="eyebrow">' + esc(dateStr) + '</span></div>' +
+          '<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px">' +
+            '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">' +
+              '<span class="time-hero">' + tp.h + ':' + tp.m + '</span>' +
+              '<div style="text-align:right;flex-shrink:0"><div class="sec-big" style="color:var(--danger)">:' + tp.s + '</div>' + (tp.ap ? '<div class="ampm" style="color:var(--muted)">' + tp.ap + '</div>' : '') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:12px">' +
+              '<div class="bar" style="flex:1;height:10px"><div style="width:' + Math.round((d.getSeconds()/60)*100) + '%;background:var(--danger)"></div></div>' +
+              '<span style="font-size:24px;font-weight:900;white-space:nowrap">' + (cur ? weatherEmoji(cur.weather_code) + ' ' : '') + esc(tempStr) + '</span>' +
             '</div>' +
           '</div>' + metricsStripHtml(d);
       }
 
+      // 4. Braun, 6. Hybrid, 10. Radial, 14. Scallop, 15. Utility — non-wrapping 50/50 grid!
+      if (theme === 'braun' || theme === 'hybrid' || theme === 'radial' || theme === 'scallop' || theme === 'utility') {
+        const opts = theme === 'braun' ? { fill:true, bold:true, secColor:'var(--warm)' }
+          : theme === 'scallop' ? { fill:true, scallop:true, ring:'var(--accent)' }
+          : theme === 'utility' ? { fill:true, nums:true, ring:'var(--accent)', secColor:'var(--warm)' }
+          : theme === 'radial' ? { fill:true, bold:true, ring:'var(--secondary)', secColor:'var(--warm)' }
+          : { fill:true, nums:true, ring:'var(--border-strong)', secColor:'var(--accent)' };
+        const rightHtml = theme === 'hybrid'
+          ? '<div style="text-align:center"><div class="time-stack">' + tp.h + '</div><div class="time-stack" style="color:var(--accent)">' + tp.m + '</div><div class="muted" style="font-weight:800;margin-top:6px">:' + tp.s + ' ' + tp.ap + ' · ' + esc(tempStr) + '</div></div>'
+          : '<div><div class="eyebrow">' + esc(theme === 'braun' ? ('AB1 · ' + CFG.location.name) : dateShort) + '</div><div class="time-med" style="color:' + (theme === 'scallop' ? 'var(--accent)' : 'var(--text)') + '">' + tp.h + ':' + tp.m + '</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span class="sec-big">:' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div><div style="font-size:14px;font-weight:700;color:var(--text-2);margin-top:6px">' + esc(condStr) + ' · ' + esc(tempStr) + '</div></div>';
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
+          '<div class="clock-split"><div class="dial-box">' + renderAnalogSvg(d, opts) + '</div><div style="min-width:0;display:flex;flex-direction:column;justify-content:center">' + rightHtml + '</div></div>' +
+          metricsStripHtml(d);
+      }
+
+      // 5. Bauhaus Geometric — bold poster layout filling full height
+      if (theme === 'bauhaus') {
+        const wday = d.getDay();
+        const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+        return '<div style="margin:-14px -16px 0;padding:12px 16px;background:var(--accent);color:var(--accent-contrast);display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><strong style="font-size:16px">' + esc(dateStr) + '</strong><strong style="font-size:22px">' + esc(tempStr) + '</strong></div>' +
+          '<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center">' +
+            '<div style="min-width:0"><div class="time-hero" style="font-size:calc(var(--fs-hero) * 0.88)">' + tp.h + ':' + tp.m + '</div><div style="font-size:14px;font-weight:700;color:var(--text-2);margin-top:8px">' + esc(CFG.location.name) + ' · ' + esc(condStr) + (hiLo ? ' · ' + hiLo : '') + '</div></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(180px,24vw);aspect-ratio:1/1;flex-shrink:0"><div style="border-radius:99px;background:var(--warm)"></div><div style="border-radius:12px;background:var(--secondary)"></div><div style="border-radius:12px;background:var(--success)"></div><div style="border-radius:99px;background:var(--danger)"></div></div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex-shrink:0">' + days.map((dn,i) => '<div style="height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;background:' + (i===wday?'var(--warm)':'var(--surface-alt)') + ';color:' + (i===wday?'#111':'var(--text-2)') + '">' + dn + '</div>').join('') + '</div>';
+      }
+
+      // 7. Orbital Day Progress — huge full-height ring with centered time
+      if (theme === 'orbital') {
+        const dp = dayProgressPct(d);
+        const r = 96, c = 2 * Math.PI * r;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span><span style="font-size:13px;font-weight:800;color:var(--accent)">' + dp + '% Day Complete</span></div>' +
+          '<div class="ring-box">' +
+            '<svg viewBox="0 0 228 228" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;max-width:var(--orb-sz);max-height:var(--orb-sz)">' +
+              '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="var(--surface-alt)" stroke-width="18"/>' +
+              '<circle cx="114" cy="114" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c*(1-dp/100)).toFixed(1) + '" transform="rotate(-90 114 114)"/>' +
+            '</svg>' +
+            '<div class="ring-center"><div class="time-orb">' + tp.h + ':' + tp.m + '</div><div class="ampm" style="color:var(--warm);margin-top:4px">:' + tp.s + ' ' + tp.ap + '</div><div class="muted" style="font-weight:700;margin-top:2px">' + esc(CFG.location.name) + ' · ' + esc(tempStr) + '</div></div>' +
+          '</div>' + metricsStripHtml(d);
+      }
+
+      // 11. Material Stack — towering stacked digits + 3 large rings
+      if (theme === 'stackrings') {
+        const rings = [
+          { label:'DAY', pct: dayProgressPct(d), color:'var(--accent)' },
+          { label:'AQI', pct: Math.min(100, aqiData && aqiData.current ? Math.round(aqiData.current.us_aqi) : 32), color:'var(--success)' },
+          { label:'BAT', pct: batteryPct, color:'var(--warm)' },
+        ];
+        return '<div class="stack-grid">' +
+          '<div style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0">' +
+            '<div class="time-stack">' + tp.h + '</div>' +
+            '<div class="time-stack" style="color:var(--accent)">' + tp.m + '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;min-width:0;padding:4px 0">' +
+            '<div><div style="font-size:42px;font-weight:900;line-height:1">' + (cur ? weatherEmoji(cur.weather_code) + ' ' : '') + esc(tempStr) + '</div><div style="font-size:15px;font-weight:700;color:var(--text-2);margin-top:6px">' + esc(dateShort) + '</div><div class="muted">' + esc(CFG.location.name) + (hiLo ? ' · ' + hiLo : '') + '</div></div>' +
+            '<div style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' + rings.map(rg =>
+              '<div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:14px;padding:8px;text-align:center">' +
+                '<svg viewBox="0 0 44 44" style="width:100%;max-width:72px;aspect-ratio:1/1;display:block;margin:0 auto"><circle cx="22" cy="22" r="17" fill="none" stroke="var(--bg)" stroke-width="5.5"/><circle cx="22" cy="22" r="17" fill="none" stroke="' + rg.color + '" stroke-width="5.5" stroke-dasharray="106.8" stroke-dashoffset="' + (106.8*(1-rg.pct/100)).toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 22 22)"/><text x="22" y="25.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="var(--text)">' + rg.pct + '%</text></svg>' +
+                '<div class="tele-label" style="margin-top:3px">' + rg.label + '</div>' +
+              '</div>'
+            ).join('') + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // 9. Perpetual Desk Calendar — full-height stretched cells
+      if (theme === 'calendar') {
+        const y = d.getFullYear(), mo = d.getMonth(), today = d.getDate();
+        const firstDay = new Date(y, mo, 1).getDay();
+        const dim = new Date(y, mo + 1, 0).getDate();
+        const totalCells = Math.ceil((firstDay + dim) / 7) * 7;
+        const weeks = totalCells / 7;
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) cells += '<div class="cal-cell dim"></div>';
+        for (let day = 1; day <= dim; day++) cells += '<div class="cal-cell' + (day === today ? ' today' : '') + '">' + day + '</div>';
+        for (let i = firstDay + dim; i < totalCells; i++) cells += '<div class="cal-cell dim"></div>';
+        return '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--border);flex-shrink:0">' +
+            '<div><div class="eyebrow">' + esc(d.toLocaleDateString(undefined,{month:'long',year:'numeric'})) + '</div><div class="time-med">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+            '<div style="text-align:right"><div style="font-size:46px;font-weight:900;line-height:0.9;color:var(--warm)">' + today + '</div><div class="muted" style="font-weight:700;margin-top:4px">' + esc(tempStr) + '</div></div>' +
+          '</div>' +
+          '<div class="cal-head-row" style="margin-top:8px">' + ['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>'<div>'+x+'</div>').join('') + '</div>' +
+          '<div class="cal-grid" style="margin-top:6px;grid-template-rows:repeat(' + weeks + ',minmax(0,1fr))">' + cells + '</div>';
+      }
+
+      // 12. Cal Ticks — distinct StandBy Calendar + 60-second tick track + 7-day strip
       if (theme === 'calticks') {
         let bars = '';
         for (let i = 0; i < 60; i++) {
           const active = i <= d.getSeconds();
-          bars += '<div style="flex:1;height:' + (i % 5 === 0 ? '20px' : '11px') + ';border-radius:3px;background:' + (active ? 'var(--accent)' : 'var(--border)') + '"></div>';
+          bars += '<div style="flex:1;height:' + (i % 5 === 0 ? '100%' : '56%') + ';border-radius:3px;background:' + (active ? 'var(--accent)' : 'var(--surface-alt)') + '"></div>';
         }
-        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-          '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">' +
-            '<div style="display:flex;align-items:baseline;gap:12px"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><span class="sec-big">' + tp.s + '</span>' + (tp.ap ? '<span class="ampm">' + tp.ap + '</span>' : '') + '</div>' +
-            '<div style="display:flex;align-items:flex-end;gap:3px;height:24px">' + bars + '</div>' +
+        const sow = new Date(d); sow.setDate(d.getDate() - d.getDay());
+        let wHtml = '';
+        for (let i = 0; i < 7; i++) {
+          const dd = new Date(sow); dd.setDate(sow.getDate() + i);
+          const isToday = dd.toDateString() === d.toDateString();
+          wHtml += '<div style="border-radius:12px;padding:10px 4px;text-align:center;background:' + (isToday?'var(--accent)':'var(--surface-alt)') + ';color:' + (isToday?'var(--accent-contrast)':'var(--text)') + '"><div style="font-size:10px;font-weight:800;opacity:0.75">' + dd.toLocaleDateString(undefined,{weekday:'short'}).toUpperCase() + '</div><div style="font-size:20px;font-weight:900;margin-top:2px">' + dd.getDate() + '</div></div>';
+        }
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(d.toLocaleDateString(undefined,{month:'long',year:'numeric'})) + '</span>' + weatherPill + '</div>' +
+          '<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">' +
+            '<div style="display:flex;align-items:baseline;justify-content:center;gap:12px"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div><div class="sec-big" style="color:var(--warm)">:' + tp.s + '</div>' + (tp.ap ? '<div class="ampm">' + tp.ap + '</div>' : '') + '</div></div>' +
+            '<div style="display:flex;align-items:flex-end;gap:3px;height:40px;width:100%">' + bars + '</div>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex-shrink:0">' + wHtml + '</div>';
+      }
+
+      // 13. Bento Grid — full-height vivid 4-tile grid
+      if (theme === 'bento') {
+        const aqi = aqiData && aqiData.current ? Math.round(aqiData.current.us_aqi) : 32;
+        const hum = cur ? Math.round(cur.relative_humidity_2m) + '%' : '—';
+        return '<div class="bento-grid">' +
+          '<div style="grid-column:1 / -1;border-radius:18px;padding:14px 18px;background:var(--surface-alt);border:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;overflow:hidden">' +
+            '<div style="min-width:0"><div class="eyebrow">' + esc(dateStr) + ' · ' + esc(CFG.location.name) + '</div><div class="time-hero" style="font-size:calc(var(--fs-hero) * 0.86);margin-top:4px">' + tp.h + ':' + tp.m + (tp.ap ? ' <span class="ampm">' + tp.ap + '</span>' : '') + '</div></div>' +
+            '<div style="height:90%;aspect-ratio:1/1;max-height:160px;flex-shrink:0">' + renderAnalogSvg(d, { bold:true }) + '</div>' +
+          '</div>' +
+          '<div style="border-radius:16px;padding:14px;background:var(--warm-soft);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between"><div style="font-size:32px">' + (cur ? weatherEmoji(cur.weather_code) : '☀') + '</div><div><div style="font-size:28px;font-weight:900">' + esc(tempStr) + '</div><div class="muted">' + esc(condStr) + '</div></div></div>' +
+          '<div style="border-radius:16px;padding:14px;background:var(--accent-soft);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between"><div class="eyebrow">Air Quality</div><div><div style="font-size:28px;font-weight:900">' + aqi + '</div><div class="muted">US AQI · ' + hum + '</div></div></div>' +
+          '<div style="border-radius:16px;padding:14px;background:var(--surface-alt);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between"><div class="eyebrow" style="color:var(--success)">Daylight</div><div><div style="font-size:28px;font-weight:900">' + dayProgressPct(d) + '%</div><div class="muted">' + (24 - d.getHours()) + 'h left today</div></div></div>' +
+        '</div>';
+      }
+
+      // 16. Print Dash — edge-to-edge 3D print hero
+      if (theme === 'printdash') {
+        const p0 = (CFG.printers && CFG.printers[0]) || { name:'Workshop Printer', model:'P1S' };
+        const pd = PRINTER_DEMO[0];
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(p0.name) + ' · ' + esc(p0.model) + '</span><span style="font-size:26px;font-weight:900">' + tp.h + ':' + tp.m + ' <span class="muted">' + tp.ap + '</span></span></div>' +
+          '<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">' +
+            '<div style="display:flex;align-items:baseline;justify-content:space-between"><div class="time-hero" style="font-size:calc(var(--fs-hero) * 0.88)">' + pd.pct + '%</div><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:var(--success)">Printing</div><div class="muted" style="font-size:14px">' + esc(pd.rem) + '</div></div></div>' +
+            '<div class="bar" style="height:20px"><div style="width:' + pd.pct + '%"></div></div>' +
+            '<div class="muted" style="font-family:monospace">' + esc(pd.job) + ' · Layer ' + pd.layer + ' · ' + pd.fil + '</div>' +
+          '</div>' +
+          '<div class="grid3" style="flex-shrink:0">' +
+            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--warm)">' + pd.nozzle + '°C</div><div class="tele-label">Nozzle</div></div>' +
+            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--accent)">' + pd.bed + '°C</div><div class="tele-label">Bed</div></div>' +
+            '<div class="tele-cell" style="padding:12px;text-align:center"><div class="tele-val" style="font-size:22px;color:var(--success)">' + pd.chamber + '°C</div><div class="tele-label">Chamber</div></div>' +
+          '</div>';
+      }
+
+      // 2. Celestial Sun Arc — full-width arc + towering clock
+      if (theme === 'celestial') {
+        const progress = Math.max(0.05, Math.min(0.95, (d.getHours() - 6 + d.getMinutes() / 60) / 13));
+        const theta = Math.PI - progress * Math.PI;
+        const sunX = 400 + Math.cos(theta) * 330;
+        const sunY = 195 - Math.sin(theta) * 165;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0"><span class="eyebrow">' + esc(dateStr) + '</span><span style="font-weight:800;color:var(--warm)">' + esc(tempStr) + ' · ' + dayProgressPct(d) + '% Day</span></div>' +
+          '<div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">' +
+            '<svg viewBox="0 0 800 215" preserveAspectRatio="xMidYMid meet" style="width:100%;max-height:42%;flex:1;min-height:0">' +
+              '<path d="M 70 195 A 330 165 0 0 1 730 195" fill="none" stroke="var(--border)" stroke-width="6" stroke-dasharray="10 10"/>' +
+              '<path d="M 70 195 A 330 165 0 0 1 ' + sunX.toFixed(1) + ' ' + sunY.toFixed(1) + '" fill="none" stroke="var(--warm)" stroke-width="8" stroke-linecap="round"/>' +
+              '<line x1="25" y1="195" x2="775" y2="195" stroke="var(--border-strong)" stroke-width="3"/>' +
+              '<circle cx="' + sunX.toFixed(1) + '" cy="' + sunY.toFixed(1) + '" r="30" fill="var(--warm)" opacity="0.26"/>' +
+              '<circle cx="' + sunX.toFixed(1) + '" cy="' + sunY.toFixed(1) + '" r="16" fill="var(--warm)"/>' +
+            '</svg>' +
+            '<div style="display:flex;align-items:baseline;justify-content:center;gap:12px"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div><div class="sec-big">:' + tp.s + '</div>' + (tp.ap ? '<div class="ampm">' + tp.ap + '</div>' : '') + '</div></div>' +
           '</div>' + metricsStripHtml(d);
       }
 
-      if (theme === 'utility') {
-        const hi = weatherData && weatherData.daily ? Math.round(weatherData.daily.temperature_2m_max[0]) + '°' : '—';
-        const lo = weatherData && weatherData.daily ? Math.round(weatherData.daily.temperature_2m_min[0]) + '°' : '—';
-        return '<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Utility · ' + esc(CFG.location.name) + '</span><span class="muted" style="font-weight:700">H ' + hi + ' · L ' + lo + '</span></div>' +
-          '<div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px">' +
-            '<div><div class="time-hero">' + tp.h + ':' + tp.m + '</div><div style="margin-top:6px;font-size:16px;font-weight:700;color:var(--text-2)">' + esc(dateStr) + '</div></div>' +
-            '<div style="text-align:right"><div style="font-size:48px;line-height:1">' + (cur ? weatherEmoji(cur.weather_code) : '☀') + '</div><div style="font-size:32px;font-weight:900">' + esc(tempStr) + '</div><div class="muted">' + esc(cur ? weatherText(cur.weather_code) : 'Live') + '</div></div>' +
-          '</div>' + metricsStripHtml(d);
-      }
-
-      // Default hero: mountains or celestial
-      const bgDecor = theme === 'celestial'
-        ? '<svg viewBox="0 0 600 220" preserveAspectRatio="none" style="position:absolute;inset:auto 0 0 0;width:100%;height:48%;opacity:0.26;pointer-events:none"><circle cx="480" cy="60" r="36" fill="var(--warm)"/><circle cx="110" cy="40" r="2.5" fill="var(--text)"/><circle cx="210" cy="64" r="2" fill="var(--text)"/><circle cx="330" cy="30" r="3" fill="var(--accent)"/><path d="M0,180 Q160,120 320,165 T600,150 L600,220 L0,220 Z" fill="var(--accent)" opacity="0.55"/></svg>'
-        : '<svg viewBox="0 0 600 200" preserveAspectRatio="none" style="position:absolute;inset:auto 0 0 0;width:100%;height:46%;opacity:0.24;pointer-events:none"><path d="M0,200 L0,130 L105,70 L215,135 L335,45 L455,125 L540,80 L600,115 L600,200 Z" fill="var(--accent)"/><path d="M0,200 L0,155 L145,105 L285,160 L410,95 L600,155 L600,200 Z" fill="var(--secondary)" opacity="0.65"/></svg>';
+      // 1. Mountains — full-bleed sky & layered alpine ridges with centered giant clock
+      const bgDecor = '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.42;pointer-events:none">' +
+        '<circle cx="640" cy="110" r="54" fill="var(--warm)" opacity="0.85"/>' +
+        '<circle cx="640" cy="110" r="90" fill="var(--warm)" opacity="0.16"/>' +
+        '<path d="M0,330 L120,225 L260,310 L425,175 L595,295 L730,215 L800,275 L800,500 L0,500 Z" fill="var(--secondary)" opacity="0.38"/>' +
+        '<path d="M0,380 L180,268 L355,348 L540,242 L695,340 L800,290 L800,500 L0,500 Z" fill="var(--accent)" opacity="0.48"/>' +
+        '<path d="M0,425 L150,340 L320,400 L490,320 L650,390 L800,340 L800,500 L0,500 Z" fill="#09111F" opacity="0.65"/>' +
+      '</svg>';
       return (CFG.weatherReactiveArt ? bgDecor : '') +
-        '<div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="eyebrow">' + esc(dateStr) + '</span>' + weatherPill + '</div>' +
-        '<div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0">' +
-          '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="time-hero">' + tp.h + ':' + tp.m + '</span><div style="display:flex;flex-direction:column;gap:2px"><span class="ampm">' + (tp.ap || '24H') + '</span><span class="sec-big">' + tp.s + '</span></div></div>' +
-          '<div style="font-size:15px;font-weight:700;color:var(--text-2);margin-top:8px">' + esc(CFG.location.name) + (CFG.location.region ? ', ' + esc(CFG.location.region) : '') + ' · ' + esc(cur ? weatherText(cur.weather_code) : 'Ready') + '</div>' +
+        '<div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0"><div><div style="font-size:16px;font-weight:800">' + esc(dateStr) + '</div><div class="muted" style="font-weight:700">' + esc(CFG.location.name) + ' · ' + esc(condStr) + (hiLo ? ' · ' + hiLo : '') + '</div></div>' + weatherPill + '</div>' +
+        '<div style="position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center">' +
+          '<div style="display:flex;align-items:baseline;justify-content:center;gap:12px"><span class="time-hero" style="text-shadow:0 8px 30px rgba(0,0,0,0.42)">' + tp.h + ':' + tp.m + '</span><div style="display:flex;flex-direction:column;gap:2px"><span class="sec-big" style="color:var(--warm)">:' + tp.s + '</span><span class="ampm">' + (tp.ap || '24H') + '</span></div></div>' +
         '</div>' +
-        '<div style="position:relative;z-index:2">' + metricsStripHtml(d) + '</div>';
+        '<div style="position:relative;z-index:2;flex-shrink:0">' + metricsStripHtml(d) + '</div>';
     }
 
     function renderGlanceStrip() {
@@ -998,11 +1162,11 @@
         const cur = weatherData && weatherData.current;
         const daily = weatherData && weatherData.daily;
         const hourly = weatherData && weatherData.hourly;
-        let html = '<div class="row-col" style="background:var(--hero-bg);border-color:var(--border-strong)">' +
+        let html = '<div class="row-col" style="background:var(--hero-bg);border-color:var(--border-strong);flex-shrink:0">' +
           '<div style="display:flex;justify-content:space-between;align-items:center">' +
             '<div><div class="big-temp">' + (cur ? Math.round(cur.temperature_2m) + unitSuffix() : '—') + '</div>' +
             '<div style="font-size:14px;font-weight:700;color:var(--text-2);margin-top:4px">' + (cur ? weatherEmoji(cur.weather_code) + ' ' + weatherText(cur.weather_code) : 'Tap Sync to fetch live forecast') + '</div></div>' +
-            '<div style="text-align:right;font-size:12px;color:var(--text-2)">' +
+            '<div style="text-align:right;font-size:13px;color:var(--text-2);line-height:1.5">' +
               (CFG.showFeelsLike && cur ? '<div>Feels ' + Math.round(cur.apparent_temperature != null ? cur.apparent_temperature : cur.temperature_2m) + '°</div>' : '') +
               '<div>Humidity ' + (cur ? Math.round(cur.relative_humidity_2m) + '%' : '—') + '</div>' +
               '<div>Wind ' + (cur ? fmtWind(cur.wind_speed_10m) : '—') + '</div>' +
@@ -1016,49 +1180,48 @@
           for (let i = startIdx; i < Math.min(startIdx + 8, hourly.time.length); i++) {
             const hr = new Date(hourly.time[i]).getHours();
             const hLbl = CFG.use24Hour ? (String(hr).padStart(2,'0') + ':00') : ((hr%12||12) + (hr>=12?'p':'a'));
-            html += '<div class="hour-box"><div class="muted" style="font-size:11px">' + hLbl + '</div><div style="font-size:18px;margin:2px 0">' + weatherEmoji(hourly.weather_code[i]) + '</div><div style="font-weight:800">' + Math.round(hourly.temperature_2m[i]) + '°</div></div>';
+            html += '<div class="hour-box"><div class="muted" style="font-size:11px">' + hLbl + '</div><div style="font-size:20px;margin:2px 0">' + weatherEmoji(hourly.weather_code[i]) + '</div><div style="font-weight:800">' + Math.round(hourly.temperature_2m[i]) + '°</div></div>';
           }
           html += '</div>';
         }
 
         if (CFG.showForecast && daily && daily.time) {
-          html += daily.time.slice(0, 7).map((dt, i) => {
+          html += '<div class="fill-list">' + daily.time.slice(0, 7).map((dt, i) => {
             const dayName = i === 0 ? 'Today' : new Date(dt + 'T12:00:00').toLocaleDateString(undefined, { weekday:'short' });
-            return '<div class="row" style="padding:9px 12px"><span style="font-weight:700;min-width:52px">' + esc(dayName) + '</span><span>' + weatherEmoji(daily.weather_code ? daily.weather_code[i] : 0) + '</span><span style="font-weight:800;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_max[i]) + '° / <span class="muted">' + Math.round(daily.temperature_2m_min[i]) + '°</span></span></div>';
-          }).join('');
+            return '<div class="row fill-item" style="padding:8px 14px"><span style="font-weight:800;min-width:56px">' + esc(dayName) + '</span><span style="font-size:18px">' + weatherEmoji(daily.weather_code ? daily.weather_code[i] : 0) + '</span><span style="font-weight:900;font-variant-numeric:tabular-nums">' + Math.round(daily.temperature_2m_max[i]) + '° <span class="muted">/ ' + Math.round(daily.temperature_2m_min[i]) + '°</span></span></div>';
+          }).join('') + '</div>';
         }
         body.innerHTML = html;
       } else if (activeTab === 'calendar') {
         const evs = CFG.calendarEvents || [];
-        body.innerHTML = (evs.length ? evs.map(e =>
-          '<div class="row"><div><div style="font-weight:800;font-size:14px">' + esc(e.title) + '</div><div class="muted">' + esc(e.location || 'Scheduled') + '</div></div><div style="text-align:right"><div style="font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums">' + esc(e.startTime) + '</div><div class="muted">' + esc(e.endTime || '') + '</div></div></div>'
-        ).join('') : '<div class="muted">No events today. Add events in Settings → Agenda.</div>') +
-        '<button class="btn sm" onclick="openSettings(\'agenda\')">+ Manage Agenda</button>';
+        body.innerHTML = '<div class="fill-list">' + (evs.length ? evs.map(e =>
+          '<div class="row fill-item"><div style="min-width:0"><div style="font-weight:800;font-size:15px">' + esc(e.title) + '</div><div class="muted">' + esc(e.location || 'Scheduled') + '</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:900;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums">' + esc(e.startTime) + '</div><div class="muted">' + esc(e.endTime || '') + '</div></div></div>'
+        ).join('') : '<div class="row-col fill-item" style="align-items:center;justify-content:center"><div class="muted">No events today. Add events in Settings → Agenda.</div></div>') + '</div>' +
+        '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'agenda\')">+ Manage Agenda</button>';
       } else if (activeTab === 'smarthome') {
         const sensors = (CFG.haEntities || []).filter(e => e.kind === 'sensor');
         const toggles = (CFG.haEntities || []).filter(e => e.kind === 'toggle');
         body.innerHTML =
-          '<div class="grid2">' + sensors.map(s =>
-            '<div class="row-col"><div class="muted">' + esc(s.label) + '</div><div style="font-size:24px;font-weight:900">' + esc(s.value || '—') + esc(s.unit || '') + '</div></div>'
+          (sensors.length ? '<div class="grid2" style="flex-shrink:0">' + sensors.map(s =>
+            '<div class="row-col"><div class="muted">' + esc(s.label) + '</div><div style="font-size:28px;font-weight:900;color:var(--accent)">' + esc(s.value || '—') + esc(s.unit || '') + '</div></div>'
+          ).join('') + '</div>' : '') +
+          '<div class="auto-fill-grid">' + toggles.map(t =>
+            '<button class="toggle-tile ' + (t.isOn ? 'on' : '') + '" onclick="toggleHaEntity(\'' + esc(t.id) + '\')"><span style="font-size:15px;font-weight:800">' + esc(t.label) + '</span><span style="font-size:15px;font-weight:900;color:' + (t.isOn ? 'var(--accent)' : 'var(--muted)') + '">' + (t.isOn ? 'ON' : 'OFF') + '</span></button>'
           ).join('') + '</div>' +
-          '<div class="grid2">' + toggles.map((t, idx) =>
-            '<button class="toggle-tile ' + (t.isOn ? 'on' : '') + '" onclick="toggleHaEntity(\'' + esc(t.id) + '\')"><span style="font-size:13px;font-weight:800">' + esc(t.label) + '</span><span style="font-size:11px;font-weight:900;color:' + (t.isOn ? 'var(--accent)' : 'var(--muted)') + '">' + (t.isOn ? 'ON' : 'OFF') + '</span></button>'
-          ).join('') + '</div>' +
-          '<button class="btn sm" onclick="openSettings(\'home\')">⚙ Configure Home Assistant</button>';
+          '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'home\')">⚙ Configure Home Assistant</button>';
       } else if (activeTab === 'printers') {
         const ps = (CFG.printers || []).filter(p => p.enabled);
-        body.innerHTML = (ps.length ? ps.map((p, i) => {
+        body.innerHTML = '<div class="fill-list">' + (ps.length ? ps.map((p, i) => {
           const pd = PRINTER_DEMO[i % PRINTER_DEMO.length];
           const col = pd.state === 'PRINTING' ? 'var(--success)' : (pd.state === 'PAUSED' ? 'var(--warm)' : 'var(--accent)');
-          return '<div class="row-col">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:15px">' + esc(p.name) + '</strong> <span class="muted">(' + esc(p.model) + ')</span></div><span style="font-size:11px;font-weight:900;color:' + col + '">' + pd.state + ' · ' + pd.pct + '%</span></div>' +
-            '<div class="bar"><div style="width:' + pd.pct + '%"></div></div>' +
+          return '<div class="row-col fill-item">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:16px">' + esc(p.name) + '</strong> <span class="muted">(' + esc(p.model) + ')</span></div><span style="font-size:13px;font-weight:900;color:' + col + '">' + pd.state + ' · ' + pd.pct + '%</span></div>' +
+            '<div class="bar" style="height:12px"><div style="width:' + pd.pct + '%"></div></div>' +
             '<div class="muted">' + esc(pd.job) + ' · ' + esc(pd.rem) + ' · Layer ' + pd.layer + '</div>' +
             '<div class="grid3" style="font-size:12px"><div class="tele-cell"><div class="tele-label">Nozzle</div><div class="tele-val">' + pd.nozzle + '°C</div></div><div class="tele-cell"><div class="tele-label">Bed</div><div class="tele-val">' + pd.bed + '°C</div></div><div class="tele-cell"><div class="tele-label">Chamber</div><div class="tele-val">' + pd.chamber + '°C</div></div></div>' +
-            '<div class="muted">' + (p.ip ? ('IP ' + esc(p.ip)) : 'Preview telemetry — add LAN IP in Settings → Printers') + '</div>' +
           '</div>';
-        }).join('') : '<div class="muted">No printers enabled.</div>') +
-        '<button class="btn sm" onclick="openSettings(\'printers\')">⚙ Manage Printers</button>';
+        }).join('') : '<div class="row-col fill-item" style="align-items:center;justify-content:center"><div class="muted">No printers enabled.</div></div>') + '</div>' +
+        '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'printers\')">⚙ Manage Printers</button>';
       } else if (activeTab === 'aqi') {
         const ac = aqiData && aqiData.current;
         const aqi = ac ? Math.round(ac.us_aqi) : 28;
@@ -1070,41 +1233,41 @@
         const pct = Math.min(100, (aqi / 200) * 100);
         const circ = 2 * Math.PI * 52;
         body.innerHTML =
-          '<div class="row-col" style="align-items:center;padding:18px">' +
-            '<svg viewBox="0 0 130 130" style="width:140px;height:140px"><circle cx="65" cy="65" r="52" fill="none" stroke="var(--bg)" stroke-width="13"/><circle cx="65" cy="65" r="52" fill="none" stroke="' + col + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-pct/100)).toFixed(1) + '" transform="rotate(-90 65 65)"/><text x="65" y="66" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + aqi + '</text><text x="65" y="84" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">US AQI</text></svg>' +
-            '<div style="font-size:18px;font-weight:900;color:' + col + '">' + status + '</div>' +
+          '<div class="row-col" style="flex:1.4;align-items:center;justify-content:center;padding:18px">' +
+            '<svg viewBox="0 0 130 130" style="width:100%;height:100%;max-width:190px;max-height:190px"><circle cx="65" cy="65" r="52" fill="none" stroke="var(--bg)" stroke-width="13"/><circle cx="65" cy="65" r="52" fill="none" stroke="' + col + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-pct/100)).toFixed(1) + '" transform="rotate(-90 65 65)"/><text x="65" y="66" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + aqi + '</text><text x="65" y="84" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">US AQI</text></svg>' +
+            '<div style="font-size:22px;font-weight:900;color:' + col + '">' + status + '</div>' +
           '</div>' +
-          '<div class="grid3">' +
-            '<div class="row-col"><div class="tele-label">PM2.5</div><div class="tele-val" style="font-size:20px">' + pm25 + '</div><div class="muted">µg/m³</div></div>' +
-            '<div class="row-col"><div class="tele-label">PM10</div><div class="tele-val" style="font-size:20px">' + pm10 + '</div><div class="muted">µg/m³</div></div>' +
-            '<div class="row-col"><div class="tele-label">UV Index</div><div class="tele-val" style="font-size:20px">' + uv + '</div><div class="muted">Live</div></div>' +
+          '<div class="grid3" style="flex:1">' +
+            '<div class="row-col" style="align-items:center;justify-content:center"><div class="tele-label">PM2.5</div><div style="font-size:28px;font-weight:900">' + pm25 + '</div><div class="muted">µg/m³</div></div>' +
+            '<div class="row-col" style="align-items:center;justify-content:center"><div class="tele-label">PM10</div><div style="font-size:28px;font-weight:900">' + pm10 + '</div><div class="muted">µg/m³</div></div>' +
+            '<div class="row-col" style="align-items:center;justify-content:center"><div class="tele-label">UV Index</div><div style="font-size:28px;font-weight:900">' + uv + '</div><div class="muted">Live</div></div>' +
           '</div>';
       } else if (activeTab === 'tasks') {
         const ts = CFG.deskTasks || [];
         const done = ts.filter(t => t.done).length;
         body.innerHTML =
-          '<div class="row-col"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Today\'s Tasks</span><span style="color:var(--accent)">' + done + ' / ' + ts.length + '</span></div><div class="bar"><div style="width:' + (ts.length ? (done/ts.length*100) : 0) + '%"></div></div></div>' +
-          ts.map((t, i) => '<button class="row" style="text-align:left;cursor:pointer;color:var(--text)" onclick="toggleTask(' + i + ')"><span style="font-weight:700;' + (t.done ? 'text-decoration:line-through;opacity:0.55' : '') + '">' + (t.done ? '☑ ' : '☐ ') + esc(t.text) + '</span></button>').join('') +
-          '<button class="btn sm" onclick="openSettings(\'desk\')">+ Edit Tasks</button>';
+          '<div class="row-col" style="flex-shrink:0"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Today\'s Tasks</span><span style="color:var(--accent)">' + done + ' / ' + ts.length + '</span></div><div class="bar"><div style="width:' + (ts.length ? (done/ts.length*100) : 0) + '%"></div></div></div>' +
+          '<div class="fill-list">' + ts.map((t, i) => '<button class="row fill-item" style="text-align:left;cursor:pointer;color:var(--text);font-size:15px" onclick="toggleTask(' + i + ')"><span style="font-weight:700;' + (t.done ? 'text-decoration:line-through;opacity:0.55' : '') + '">' + (t.done ? '☑ ' : '☐ ') + esc(t.text) + '</span></button>').join('') + '</div>' +
+          '<button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'desk\')">+ Edit Tasks</button>';
       } else if (activeTab === 'habits') {
-        body.innerHTML = (CFG.deskHabits || []).map((h, i) => {
+        body.innerHTML = '<div class="fill-list">' + (CFG.deskHabits || []).map((h, i) => {
           const hist = Array.isArray(h.history) ? h.history.slice(-6) : [false,false,false,false,false,false];
           const streak = hist.filter(Boolean).length + (h.todayDone ? 1 : 0);
-          return '<button class="row" style="cursor:pointer;color:var(--text);text-align:left" onclick="toggleHabit(' + i + ')">' +
-            '<div><div style="font-weight:800">' + esc(h.name) + '</div><div class="muted">' + streak + '/7 days this week</div></div>' +
+          return '<button class="row fill-item" style="cursor:pointer;color:var(--text);text-align:left" onclick="toggleHabit(' + i + ')">' +
+            '<div><div style="font-weight:800;font-size:16px">' + esc(h.name) + '</div><div class="muted">' + streak + '/7 days this week</div></div>' +
             '<div class="habit-dots">' + hist.map(v => '<span class="hdot ' + (v ? 'on' : '') + '"></span>').join('') + '<span class="hdot ' + (h.todayDone ? 'on' : '') + '" style="border-color:var(--accent)"></span></div>' +
           '</button>';
-        }).join('') + '<button class="btn sm" onclick="openSettings(\'desk\')">+ Edit Habits</button>';
+        }).join('') + '</div><button class="btn sm" style="flex-shrink:0" onclick="openSettings(\'desk\')">+ Edit Habits</button>';
       } else if (activeTab === 'focus') {
         const total = (focusMode === 'work' ? (CFG.focusMinutes || 25) : (CFG.focusBreakMinutes || 5)) * 60;
         const mm = String(Math.floor(focusSec / 60)).padStart(2, '0');
         const ss = String(focusSec % 60).padStart(2, '0');
         const circ = 2 * Math.PI * 56;
         body.innerHTML =
-          '<div class="row-col" style="align-items:center;padding:18px;gap:14px">' +
+          '<div class="row-col" style="flex:1;align-items:center;justify-content:space-between;padding:20px;gap:14px">' +
             '<div style="display:flex;gap:8px"><button class="btn sm ' + (focusMode==='work'?'primary':'') + '" onclick="setFocusMode(\'work\')">Work ' + (CFG.focusMinutes||25) + 'm</button><button class="btn sm ' + (focusMode==='break'?'primary':'') + '" onclick="setFocusMode(\'break\')">Break ' + (CFG.focusBreakMinutes||5) + 'm</button></div>' +
-            '<svg viewBox="0 0 140 140" style="width:168px;height:168px"><circle cx="70" cy="70" r="56" fill="none" stroke="var(--bg)" stroke-width="11"/><circle cx="70" cy="70" r="56" fill="none" stroke="' + (focusMode==='work'?'var(--accent)':'var(--success)') + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-focusSec/Math.max(1,total))).toFixed(1) + '" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + mm + ':' + ss + '</text></svg>' +
-            '<div style="display:flex;gap:8px"><button class="btn primary" onclick="focusRunning=!focusRunning;renderPanel()">' + (focusRunning ? 'Pause' : 'Start') + '</button><button class="btn" onclick="setFocusMode(focusMode)">Reset</button></div>' +
+            '<div class="ring-box"><svg viewBox="0 0 140 140" style="width:100%;height:100%;max-width:250px;max-height:250px"><circle cx="70" cy="70" r="56" fill="none" stroke="var(--bg)" stroke-width="11"/><circle cx="70" cy="70" r="56" fill="none" stroke="' + (focusMode==='work'?'var(--accent)':'var(--success)') + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ*(1-focusSec/Math.max(1,total))).toFixed(1) + '" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" fill="var(--text)" font-size="30" font-weight="900">' + mm + ':' + ss + '</text></svg></div>' +
+            '<div style="display:flex;gap:10px"><button class="btn primary" style="min-width:110px" onclick="focusRunning=!focusRunning;renderPanel()">' + (focusRunning ? 'Pause' : 'Start') + '</button><button class="btn" onclick="setFocusMode(focusMode)">Reset</button></div>' +
           '</div>';
       } else if (activeTab === 'quote') {
         let q;
@@ -1115,30 +1278,30 @@
           q = list[quoteIdx % list.length];
         }
         body.innerHTML =
-          '<div class="row-col" style="padding:22px;justify-content:space-between;min-height:220px;background:var(--hero-bg);border-color:var(--border-strong)">' +
+          '<div class="row-col" style="flex:1;padding:24px;justify-content:space-between;background:var(--hero-bg);border-color:var(--border-strong)">' +
             '<div class="eyebrow">' + esc((CFG.quoteCategory || 'stoic').toUpperCase()) + '</div>' +
-            '<div style="font-size:21px;font-weight:700;line-height:1.45;font-style:italic">“' + esc(q.t) + '”</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-weight:800">— ' + esc(q.a) + '</span><button class="btn sm" onclick="quoteIdx++;renderPanel()">Next</button></div>' +
+            '<div style="font-size:26px;font-weight:700;line-height:1.4;font-style:italic">“' + esc(q.t) + '”</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-weight:800;font-size:14px">— ' + esc(q.a) + '</span><button class="btn sm" onclick="quoteIdx++;renderPanel()">Next</button></div>' +
           '</div>';
       } else if (activeTab === 'media') {
         const tr = SAMPLE_TRACKS[mediaIdx % SAMPLE_TRACKS.length];
         body.innerHTML =
           '<div class="media-hero">' +
-            '<div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">' + esc(tr.app.toUpperCase()) + ' · ' + (mediaPlaying ? 'PLAYING' : 'PAUSED') + '</div>' +
-            '<div><div style="font-size:24px;font-weight:900;line-height:1.15">' + esc(tr.title) + '</div><div style="font-size:14px;opacity:0.85;margin-top:4px">' + esc(tr.artist) + '</div></div>' +
+            '<div style="font-size:12px;font-weight:800;letter-spacing:0.14em;opacity:0.85">' + esc(tr.app.toUpperCase()) + ' · ' + (mediaPlaying ? 'PLAYING' : 'PAUSED') + '</div>' +
+            '<div><div style="font-size:30px;font-weight:900;line-height:1.15">' + esc(tr.title) + '</div><div style="font-size:16px;opacity:0.88;margin-top:6px">' + esc(tr.artist) + '</div></div>' +
             '<div style="display:flex;gap:10px;align-items:center">' +
               '<button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none" onclick="mediaIdx=(mediaIdx+SAMPLE_TRACKS.length-1)%SAMPLE_TRACKS.length;renderPanel()">⏮</button>' +
-              '<button class="btn" style="background:#fff;color:#0F172A;border:none;min-width:86px" onclick="mediaPlaying=!mediaPlaying;renderPanel()">' + (mediaPlaying ? '❚❚ Pause' : '▶ Play') + '</button>' +
+              '<button class="btn" style="background:#fff;color:#0F172A;border:none;min-width:96px" onclick="mediaPlaying=!mediaPlaying;renderPanel()">' + (mediaPlaying ? '❚❚ Pause' : '▶ Play') + '</button>' +
               '<button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none" onclick="mediaIdx=(mediaIdx+1)%SAMPLE_TRACKS.length;renderPanel()">⏭</button>' +
             '</div>' +
           '</div>';
       } else if (activeTab === 'notifications') {
         body.innerHTML =
-          '<div class="row"><span class="muted">Privacy: <strong>' + (CFG.notificationsPrivacyMode ? 'ON' : 'OFF') + '</strong> · DND: <strong>' + (CFG.notificationsDnd ? 'ON' : 'OFF') + '</strong></span><button class="btn sm danger" onclick="notifications=[];renderPanel()">Clear All</button></div>' +
-          (notifications.length ? notifications.map(n =>
-            '<div class="row-col"><div style="display:flex;justify-content:space-between"><strong>' + esc(n.app) + ' · ' + esc(n.title) + '</strong><span class="muted">' + esc(n.time) + '</span></div><div class="muted" style="color:var(--text-2)">' + esc(CFG.notificationsPrivacyMode ? 'Message content hidden (privacy mode)' : n.body) + '</div></div>'
-          ).join('') : '<div class="muted">No recent alerts. Webhook port ' + esc(CFG.webSettingsPort) + '.</div>') +
-          '<div class="field-row"><button class="btn sm" onclick="showAlert(\'TEST CALL\',\'Alex Rivera\',\'Incoming Mobile Call\',null,null)">Test Call</button><button class="btn sm" onclick="showAlert(\'PRINT COMPLETE\',\'Workshop Printer\',\'Enclosure_Top_v4 finished 100%\',\'Open Printers\',\'printers\')">Test Print</button><button class="btn sm" onclick="showAlert(\'WELLNESS\',\'Stretch & Water\',\'Stand up for 2 minutes and hydrate.\',null,null)">Test Wellness</button></div>';
+          '<div class="row" style="flex-shrink:0"><span class="muted">Privacy: <strong>' + (CFG.notificationsPrivacyMode ? 'ON' : 'OFF') + '</strong> · DND: <strong>' + (CFG.notificationsDnd ? 'ON' : 'OFF') + '</strong></span><button class="btn sm danger" onclick="notifications=[];renderPanel()">Clear All</button></div>' +
+          '<div class="fill-list">' + (notifications.length ? notifications.map(n =>
+            '<div class="row-col fill-item"><div style="display:flex;justify-content:space-between"><strong>' + esc(n.app) + ' · ' + esc(n.title) + '</strong><span class="muted">' + esc(n.time) + '</span></div><div class="muted" style="color:var(--text-2)">' + esc(CFG.notificationsPrivacyMode ? 'Message content hidden (privacy mode)' : n.body) + '</div></div>'
+          ).join('') : '<div class="row-col fill-item" style="align-items:center;justify-content:center"><div class="muted">No recent alerts. Webhook port ' + esc(CFG.webSettingsPort) + '.</div></div>') + '</div>' +
+          '<div class="field-row" style="flex-shrink:0"><button class="btn sm" onclick="showAlert(\'TEST CALL\',\'Alex Rivera\',\'Incoming Mobile Call\',null,null)">Test Call</button><button class="btn sm" onclick="showAlert(\'PRINT COMPLETE\',\'Workshop Printer\',\'Enclosure_Top_v4 finished 100%\',\'Open Printers\',\'printers\')">Test Print</button><button class="btn sm" onclick="showAlert(\'WELLNESS\',\'Stretch & Water\',\'Stand up for 2 minutes and hydrate.\',null,null)">Test Wellness</button></div>';
       }
     }
 
@@ -1551,7 +1714,15 @@
     }
 
     // Boot
-    applyTheme(); renderTabs(); renderPanel(); updateClock(); refreshWeather(); restartAutoCycle(); restartWeatherTimer();
+    applyTheme(); measureClockVars(); renderTabs(); renderPanel(); updateClock(); refreshWeather(); restartAutoCycle(); restartWeatherTimer();
+    window.addEventListener('resize', () => { measureClockVars(); updateClock(); });
+    if (typeof ResizeObserver !== 'undefined') {
+      try {
+        const ro = new ResizeObserver(() => { measureClockVars(); });
+        const cc = document.getElementById('clockCard');
+        if (cc) ro.observe(cc);
+      } catch {}
+    }
     setInterval(updateClock, 1000);
     setInterval(() => {
       if (focusRunning && focusSec > 0) {
